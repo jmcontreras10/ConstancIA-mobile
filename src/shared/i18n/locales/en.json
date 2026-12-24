@@ -1,0 +1,24 @@
+{
+  "tabs": {
+    "home": "Home",
+    "plan": "Plan",
+    "train": "Train",
+    "progress": "Progress",
+    "profile": "Profile"
+  },
+  "home": {
+    "empty": "Your day will appear here."
+  },
+  "plan": {
+    "empty": "Your training plans will appear here."
+  },
+  "train": {
+    "empty": "You will start your workouts here."
+  },
+  "progress": {
+    "empty": "Your progress will appear here."
+  },
+  "profile": {
+    "language": "Language"
+  }
+}

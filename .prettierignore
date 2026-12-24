@@ -1,0 +1,6 @@
+.expo/
+coverage/
+dist/
+package-lock.json
+# Written by hand, and wrapped as the author prefers
+*.md
