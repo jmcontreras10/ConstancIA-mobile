@@ -15,7 +15,14 @@
     "android": {
       "package": "fit.constancia.app"
     },
-    "plugins": ["expo-router", "expo-status-bar", "expo-sqlite", "expo-font", "expo-asset"],
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-sqlite",
+      "expo-font",
+      "expo-asset",
+      "@react-native-community/datetimepicker"
+    ],
     "experiments": {
       "typedRoutes": true
     }

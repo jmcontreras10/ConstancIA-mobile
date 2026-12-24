@@ -31,6 +31,6 @@ The app opens on the phone with its five tabs, and a selector in Profile switche
 - [x] All five tabs open, and Train is larger and in the center.
 - [x] Switching the language changes every visible text without restarting.
 - [x] The app follows the phone's light or dark setting, and every tab is readable in both.
-- [ ] CI runs on the pull request, and types, lint and tests pass.
+- [x] CI runs on the pull request, and types, lint and tests pass.
 
 Then stop and wait for the review. Do not start the next milestone.

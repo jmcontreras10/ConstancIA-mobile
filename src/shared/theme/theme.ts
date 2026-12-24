@@ -1,15 +1,15 @@
-/**
- * Neutral colors until the main color and visual character are chosen
- * (ARCHITECTURE.md, section 7). Choosing them later changes only this file.
- */
+/** The Midnight palette: plain grays, with a very dark blue as the main color. */
 const light = {
   background: '#FFFFFF',
-  surface: '#F4F4F5',
+  surface: '#F5F5F6',
   border: '#D4D4D8',
   text: '#18181B',
-  textMuted: '#52525B',
-  accent: '#27272A',
+  textMuted: '#55555E',
+  accent: '#172554',
   onAccent: '#FFFFFF',
+  /** Something already logged. Never used as decoration. */
+  success: '#15803D',
+  error: '#B42318',
 };
 
 export type ThemeColors = typeof light;
@@ -19,15 +19,17 @@ const dark: ThemeColors = {
   surface: '#1C1C1F',
   border: '#3F3F46',
   text: '#FAFAFA',
-  textMuted: '#A1A1AA',
-  accent: '#E4E4E7',
-  onAccent: '#18181B',
+  textMuted: '#A9A9B2',
+  accent: '#A9C1F5',
+  onAccent: '#111C3D',
+  success: '#4ADE80',
+  error: '#FF9A8F',
 };
 
 export const colors = { light, dark };
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
 
-export const fontSizes = { caption: 11, body: 16, title: 28 };
+export const fontSizes = { caption: 11, small: 14, body: 16, title: 28 };
 
 export const radii = { md: 12, full: 999 };

@@ -41,7 +41,7 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
         const tab = tabs[route.name as keyof typeof tabs];
         const focused = state.index === index;
         const isTrain = route.name === 'train';
-        const color = focused ? colors.text : colors.textMuted;
+        const color = focused ? colors.accent : colors.textMuted;
 
         const onPress = () => {
           const event = emitter.emit({

@@ -1,24 +1,69 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
-import { useEffect } from 'react';
-import { I18nextProvider } from 'react-i18next';
+import { useEffect, useState } from 'react';
+import { I18nextProvider, useTranslation } from 'react-i18next';
+import { StyleSheet, Text, View } from 'react-native';
 
+import { Button } from '@/shared/components/Button';
 import { i18n } from '@/shared/i18n';
+import { useProfile } from '@/shared/profile/useProfile';
+import { fontSizes, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
 export default function RootLayout() {
   const { colors } = useTheme();
+  const { status, data: profile, reload } = useProfile();
+  const [languageReady, setLanguageReady] = useState(false);
+  const savedLanguage = profile?.language;
 
   // The color behind every screen, seen for a moment when the app opens or the theme changes.
   useEffect(() => {
     void SystemUI.setBackgroundColorAsync(colors.background);
   }, [colors.background]);
 
+  // The saved language, applied before the first screen and each time it changes.
+  useEffect(() => {
+    if (status !== 'ready') return;
+    const applied = savedLanguage ? i18n.changeLanguage(savedLanguage) : Promise.resolve();
+    void applied.then(() => setLanguageReady(true));
+  }, [status, savedLanguage]);
+
   return (
     <I18nextProvider i18n={i18n}>
       <StatusBar style="auto" />
-      <Stack screenOptions={{ headerShown: false }} />
+      {status === 'error' ? (
+        <LoadError onRetry={() => void reload()} />
+      ) : languageReady ? (
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Protected guard={Boolean(profile)}>
+            <Stack.Screen name="(tabs)" />
+          </Stack.Protected>
+          <Stack.Protected guard={!profile}>
+            <Stack.Screen name="onboarding" />
+          </Stack.Protected>
+        </Stack>
+      ) : (
+        <View style={[styles.fill, { backgroundColor: colors.background }]} />
+      )}
     </I18nextProvider>
   );
 }
+
+function LoadError({ onRetry }: { onRetry: () => void }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+
+  return (
+    <View style={[styles.fill, styles.error, { backgroundColor: colors.background }]}>
+      <Text style={[styles.message, { color: colors.text }]}>{t('errors.load')}</Text>
+      <Button title={t('errors.retry')} onPress={onRetry} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  error: { justifyContent: 'center', gap: spacing.md, padding: spacing.lg },
+  message: { fontSize: fontSizes.body, textAlign: 'center' },
+});
