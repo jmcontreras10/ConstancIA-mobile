@@ -16,8 +16,8 @@ Every screen is reviewed in light and dark. Technical choices that are still pen
 
 | # | Milestone | Spec | Needs | Status |
 |---|---|---|---|---|
-| 1 | [App shell and languages](01-app-shell-and-languages.md) | 2, 4, 11 | – | In review |
-| 2 | [Onboarding and Profile](02-onboarding-and-profile.md) | 3, 9, 10, 11 | 1 | To do |
+| 1 | [App shell and languages](01-app-shell-and-languages.md) | 2, 4, 11 | – | Approved |
+| 2 | [Onboarding and Profile](02-onboarding-and-profile.md) | 3, 9, 10, 11 | 1 | In review |
 | 3 | [Home: today](03-home-today.md) | 5.1, 12.1, 12.3 | 2 | To do |
 | 4 | [Home: summary](04-home-summary.md) | 5.3 | 3 | To do |
 | 5 | [Exercises and the picker](05-exercises.md) | 6.3, 12.1 | 2 | To do |

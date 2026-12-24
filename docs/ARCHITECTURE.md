@@ -15,6 +15,7 @@ Decided on December 24, 2026, except where marked **pending**. A pending choice 
 | Zod | Validating documents, with their types taken from the same definition |
 | i18next, with react-i18next | English and Spanish, and updating the screens when the language changes |
 | expo-crypto | UUIDs |
+| @react-native-community/datetimepicker | The phone's own date picker |
 | Ionicons, from @expo/vector-icons | Icons |
 | Jest and Testing Library, with jest-expo | Tests |
 | ESLint and Prettier, with eslint-config-expo | Code quality and format |
@@ -53,6 +54,8 @@ flowchart TD
 - Business functions receive data and return results. They do not load anything themselves.
 - Each document has one Zod schema. Its TypeScript type is inferred from the schema, never written separately.
 - A repository validates each document with its schema before saving it.
+- Screens learn that data changed from SQLite's change notice: when a table changes, the hooks that show it read again.
+- The database has a version. Each change to the shape of the data is a new step in `migrations.ts`, and every phone runs the ones it is missing. A published step is never edited.
 - The layers stay light: no extra classes or interfaces unless something needs them.
 
 ## 2. Folders
@@ -78,6 +81,9 @@ src/
 
 - **Bottom bar:** a custom one, with Train larger and in the center. Every tab shows an icon and its name.
 - **Styles:** React Native's `StyleSheet`, with a theme file for colors, spacing and text sizes. Screens take these values from the theme and never write a color directly.
+- **Character:** sober. Plain surfaces, plenty of space, and color only for what matters.
+- **Color:** the Midnight palette, plain grays with a very dark blue as the main color: `#172554` in light and `#A9C1F5` in dark. Green only means "logged", and red only means an error.
+- **Saving in Profile:** the written fields share one Save button, which appears when something changed. The language and the preferred units are saved when tapped.
 - **Light and dark:** both exist from the first milestone and follow the phone's setting. Every screen is reviewed in both.
 - **Spanish:** the app speaks to the user as "tú".
 - **App icon:** a placeholder for now.
@@ -112,9 +118,6 @@ Each choice must be settled before the milestone in the last column starts.
 
 | # | Choice | Proposal | Blocks |
 |---|---|---|---|
-| 11 | How screens learn that data changed | SQLite's change notice, and the screen reads again | 2 |
-| 13 | Visual character | Sober | 2 |
-| 14 | Main color | Blue, since green already means "logged" | 2 |
 | 15 | Where the exercise list lives | In Plan, with an Exercises button | 5 |
 | 16 | What the weight box shows when a set starts | The last weight in gray, accepted with one tap | 6 |
 | 17 | What happens to a half-created plan if the app closes | It is kept as a draft. This adds a status to the spec | 8 |
@@ -123,5 +126,3 @@ Each choice must be settled before the milestone in the last column starts.
 | – | How the app is installed on a phone | To be proposed | 7 |
 
 The numbers are the ones used when the questions were asked.
-
-Until 13 and 14 are settled, milestone 1 uses neutral colors in the theme file, so choosing them later changes only that file.

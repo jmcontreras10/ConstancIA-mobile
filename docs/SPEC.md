@@ -29,13 +29,13 @@ The first version is a simple demo. It runs entirely on the phone, with no login
 It appears only once, when the newly installed app is opened. It is one short screen with:
 
 - **Name** (required).
-- **Date of birth** (required).
-- **Height** (required). The user picks cm or inches next to the number, and that becomes the default unit for lengths. See section 10.
+- **Date of birth** (required). From January 1, 1900 until today.
+- **Height** (required), from 50 to 250 cm or the same in inches. The user picks cm or inches next to the number, and that becomes the default unit for lengths. See section 10.
 - **About you:** a free-text description (optional).
 
 Before these fields, the user picks the **language**, English or Spanish. English is preselected. See section 11.
 
-When it is done, Home opens. All of this data, including the language, can be edited later in Profile.
+Nothing is saved until the user finishes, so closing the app halfway starts it over. When it is done, Home opens. All of this data, including the language, can be edited later in Profile.
 
 **Done when:**
 
@@ -473,7 +473,7 @@ All of them use one shared type, `Quantity`: a number with its unit. See 10.1.
 - **When logging:** a unit selector sits next to the number. It can be changed for each body weight, each set and each measurement.
 - **When saving:** the number and the unit are stored exactly as entered. They are never replaced by a conversion.
 - **Selector's starting unit:** the last unit used for that exercise, for that body measurement or for weighing in. With no entries, the one preferred in Profile.
-- **Preferred units:** one for length and one for weight, used as defaults. Onboarding has no separate question for them. Length takes the unit picked for height. Both can be changed in Profile.
+- **Preferred units:** one for length and one for weight, used as defaults. Onboarding has no separate question for them. Length takes the unit picked for height, and weight starts as kg. Both can be changed in Profile. After onboarding, changing the unit of the height does not change the preferred one.
 - **Independent choices:** weight and length units are never tied together. Any mix is allowed, such as kg with inches, and the app never guesses one from the other. There is no metric or imperial mode.
 - **Weight before the first entry:** the selector starts in kg, and the user can change it right there.
 - **When showing an entry:** it appears as saved, in its original unit.

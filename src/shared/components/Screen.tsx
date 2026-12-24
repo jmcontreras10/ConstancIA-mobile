@@ -7,7 +7,7 @@ import { useTheme } from '@/shared/theme/useTheme';
 
 type Props = { title: string; children: ReactNode };
 
-/** The common frame of every tab: background, safe area and title. */
+/** The common frame of every screen: background, safe area and title. */
 export function Screen({ title, children }: Props) {
   const { colors } = useTheme();
 
@@ -16,7 +16,11 @@ export function Screen({ title, children }: Props) {
       edges={['top', 'left', 'right']}
       style={[styles.screen, { backgroundColor: colors.background }]}
     >
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={styles.content}
+      >
         <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
           {title}
         </Text>
@@ -28,6 +32,6 @@ export function Screen({ title, children }: Props) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { padding: spacing.lg, gap: spacing.md },
+  content: { padding: spacing.lg, gap: spacing.lg },
   title: { fontSize: fontSizes.title, fontWeight: '700' },
 });

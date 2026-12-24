@@ -13,10 +13,6 @@ A new install shows onboarding once. Profile shows the saved data and lets the u
 - Build onboarding: language, name, date of birth, height and description.
 - Build Profile with the same fields, plus the preferred units.
 
-## To settle first
-
-How screens learn that data changed (11), the visual character (13) and the main color (14). See section 7 of [ARCHITECTURE.md](../ARCHITECTURE.md).
-
 ## Not in this milestone
 
 - The setting for chosen measurements comes in milestone 11.
@@ -31,16 +27,16 @@ How screens learn that data changed (11), the visual character (13) and the main
 
 From the spec:
 
-- [ ] Without a name, date of birth or height the user cannot continue, and the app says what is missing.
-- [ ] A date of birth in the future is rejected.
-- [ ] After closing and reopening the app, onboarding does not appear again.
-- [ ] Every onboarding field can be changed in Profile, and the new value is still there after reopening the app.
-- [ ] On a new install, onboarding opens in English even if the phone is set to Spanish.
-- [ ] Choosing Spanish in onboarding shows the rest of the app in Spanish.
-- [ ] Changing the language in Profile updates every screen and changes no saved entry.
+- [x] Without a name, date of birth or height the user cannot continue, and the app says what is missing.
+- [x] A date of birth in the future is rejected.
+- [x] After closing and reopening the app, onboarding does not appear again.
+- [x] Every onboarding field can be changed in Profile, and the new value is still there after reopening the app.
+- [x] On a new install, onboarding opens in English even if the phone is set to Spanish.
+- [x] Choosing Spanish in onboarding shows the rest of the app in Spanish.
+- [x] Changing the language in Profile updates every screen and changes no saved entry.
 
 Also:
 
-- [ ] After onboarding with the height in inches, the preferred length unit is inches.
+- [x] After onboarding with the height in inches, the preferred length unit is inches.
 
 Then stop and wait for the review. Do not start the next milestone.

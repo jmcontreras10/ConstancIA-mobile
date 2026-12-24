@@ -19,6 +19,37 @@
     "empty": "Your progress will appear here."
   },
   "profile": {
-    "language": "Language"
+    "name": "Name",
+    "dateOfBirth": "Date of birth",
+    "height": "Height",
+    "description": "About you (optional)",
+    "language": "Language",
+    "weightUnit": "Preferred weight unit",
+    "lengthUnit": "Preferred length unit",
+    "save": "Save changes",
+    "errors": {
+      "name": "Enter your name.",
+      "dateOfBirth": "Choose your date of birth.",
+      "dateOfBirthRange": "Choose a date from 1900 until today.",
+      "height": "Enter your height.",
+      "heightRange": "Enter a height from {{min}} to {{max}} {{unit}}."
+    }
+  },
+  "onboarding": {
+    "title": "Welcome",
+    "finish": "Start"
+  },
+  "units": {
+    "of": "{{label}}: unit"
+  },
+  "date": {
+    "choose": "Choose a date",
+    "done": "Done"
+  },
+  "errors": {
+    "saveTitle": "Not saved",
+    "saveMessage": "Something went wrong. Try again.",
+    "load": "Your data could not be opened.",
+    "retry": "Try again"
   }
 }

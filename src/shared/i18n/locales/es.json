@@ -19,6 +19,37 @@
     "empty": "Aquí verás tu progreso."
   },
   "profile": {
-    "language": "Idioma"
+    "name": "Nombre",
+    "dateOfBirth": "Fecha de nacimiento",
+    "height": "Estatura",
+    "description": "Sobre ti (opcional)",
+    "language": "Idioma",
+    "weightUnit": "Unidad de peso preferida",
+    "lengthUnit": "Unidad de longitud preferida",
+    "save": "Guardar cambios",
+    "errors": {
+      "name": "Escribe tu nombre.",
+      "dateOfBirth": "Elige tu fecha de nacimiento.",
+      "dateOfBirthRange": "Elige una fecha entre 1900 y hoy.",
+      "height": "Escribe tu estatura.",
+      "heightRange": "Escribe una estatura de {{min}} a {{max}} {{unit}}."
+    }
+  },
+  "onboarding": {
+    "title": "Te damos la bienvenida",
+    "finish": "Empezar"
+  },
+  "units": {
+    "of": "{{label}}: unidad"
+  },
+  "date": {
+    "choose": "Elige una fecha",
+    "done": "Listo"
+  },
+  "errors": {
+    "saveTitle": "No se guardó",
+    "saveMessage": "Algo salió mal. Inténtalo de nuevo.",
+    "load": "No se pudieron abrir tus datos.",
+    "retry": "Intentar de nuevo"
   }
 }
