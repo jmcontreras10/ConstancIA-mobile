@@ -5,9 +5,9 @@ import { Screen } from '@/shared/components/Screen';
 import { useLanguage } from '@/shared/i18n';
 import { LanguageSelector } from '@/shared/profile/LanguageSelector';
 import { ProfileFields } from '@/shared/profile/ProfileFields';
-import { useSave } from '@/shared/profile/useProfile';
 import { useProfileForm } from '@/shared/profile/useProfileForm';
 import { profileRepo } from '@/shared/repositories/profileRepo';
+import { useSave } from '@/shared/repositories/useSave';
 import { units } from '@/shared/types/quantity';
 
 /** Nothing is saved until the end. Once it is, the app shows Home instead (app/_layout.tsx). */

@@ -15,6 +15,12 @@ export function fromLocalDay(day: LocalDay): Date {
   return new Date(year, month - 1, date, 12);
 }
 
+export function previousDay(day: LocalDay): LocalDay {
+  const date = fromLocalDay(day);
+  date.setDate(date.getDate() - 1);
+  return toLocalDay(date);
+}
+
 export function formatLocalDay(day: LocalDay, language: string): string {
   return fromLocalDay(day).toLocaleDateString(language, {
     year: 'numeric',

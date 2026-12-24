@@ -3,17 +3,11 @@ import { randomUUID } from 'expo-crypto';
 import { type Profile, profileSchema } from '@/shared/types/profile';
 
 import { getDatabase } from './database';
+import { createQueue } from './inOrder';
 
 export type NewProfile = Omit<Profile, '_id'>;
 
-// Writes wait for the one before, so two quick changes never overwrite each other.
-let lastWrite: Promise<unknown> = Promise.resolve();
-
-function inOrder<T>(write: () => Promise<T>): Promise<T> {
-  const result = lastWrite.then(write);
-  lastWrite = result.catch(() => {});
-  return result;
-}
+const inOrder = createQueue();
 
 async function get(): Promise<Profile | null> {
   const db = await getDatabase();

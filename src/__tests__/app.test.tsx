@@ -56,7 +56,7 @@ async function chooseDate(label: string, date: Date) {
 
 beforeEach(async () => {
   mockedColorScheme.mockReturnValue('light');
-  await (await getDatabase()).execAsync('DELETE FROM profile');
+  await (await getDatabase()).execAsync('DELETE FROM profile; DELETE FROM dailyLogs');
 });
 
 describe('onboarding', () => {
@@ -126,7 +126,7 @@ describe('with a saved profile', () => {
     ['Train', en.train.empty],
     ['Progress', en.progress.empty],
     ['Profile', en.profile.language],
-    ['Home', en.home.empty],
+    ['Home', en.log.steps.name],
   ])('opens %s from the bottom bar', async (name, text) => {
     await openApp('Home');
     if (name === 'Home') await fireEvent.press(tab('Plan'));
@@ -152,7 +152,9 @@ describe('with a saved profile', () => {
     expect(field(es.profile.height).props.value).toBe('174,5');
     expect(screen.queryByRole('button', { name: es.profile.save })).toBeNull();
     expect(await profileRepo.get()).toEqual({ ...before, language: 'es' });
-    for (const key of ['home', 'plan', 'train', 'progress'] as const) {
+    await fireEvent.press(tab(es.tabs.home));
+    expect(await screen.findByText(es.log.steps.name)).toBeOnTheScreen();
+    for (const key of ['plan', 'train', 'progress'] as const) {
       await fireEvent.press(tab(es.tabs[key]));
       expect(heading(es.tabs[key])).toBeOnTheScreen();
       expect(screen.getByText(es[key].empty)).toBeOnTheScreen();

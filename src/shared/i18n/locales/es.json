@@ -6,8 +6,51 @@
     "progress": "Progreso",
     "profile": "Perfil"
   },
-  "home": {
-    "empty": "Aquí verás tu día."
+  "log": {
+    "weight": {
+      "name": "Peso",
+      "time": "al despertar",
+      "hint": "Mejor en ayunas y después de ir al baño."
+    },
+    "sleep": {
+      "name": "Sueño",
+      "time": "en la mañana"
+    },
+    "nutrition": {
+      "name": "Nutrición",
+      "time": "después de tu última comida",
+      "hint": "Puedes guardar solo uno y agregar el otro después.",
+      "kcalMissing": "faltan calorías",
+      "proteinMissing": "falta proteína"
+    },
+    "steps": {
+      "name": "Pasos",
+      "time": "en la noche"
+    },
+    "pending": "Sin registrar · {{time}}",
+    "date": "Fecha",
+    "yesterday": "Ayer",
+    "save": "Guardar",
+    "savedDay": "Se guardó para el {{date}}.",
+    "removedDay": "Se borró del {{date}}.",
+    "removeHint": "Si lo guardas vacío, se borra este registro.",
+    "fields": {
+      "weight": "Peso corporal",
+      "sleep": "Tiempo dormido",
+      "hours": "Horas",
+      "minutes": "Minutos",
+      "kcal": "Calorías (kcal)",
+      "proteinG": "Proteína (g)",
+      "steps": "Pasos del día"
+    },
+    "errors": {
+      "empty": "Escribe un valor para guardar.",
+      "weight": "Escribe un peso de {{min}} a {{max}} {{unit}}.",
+      "sleep": "Escribe de 1 minuto a 24 horas, con minutos de 0 a 59.",
+      "kcal": "Escribe un número entero de {{min}} a {{max}}.",
+      "proteinG": "Escribe un número entero de {{min}} a {{max}}.",
+      "steps": "Escribe un número entero de {{min}} a {{max}}."
+    }
   },
   "plan": {
     "empty": "Aquí verás tus planes de entrenamiento."
@@ -51,5 +94,8 @@
     "saveMessage": "Algo salió mal. Inténtalo de nuevo.",
     "load": "No se pudieron abrir tus datos.",
     "retry": "Intentar de nuevo"
+  },
+  "navigation": {
+    "back": "Volver"
   }
 }

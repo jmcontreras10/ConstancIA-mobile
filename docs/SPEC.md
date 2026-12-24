@@ -68,6 +68,9 @@ A single-column checklist with four rows, one per item. Each row shows its name,
 - **Gray:** not logged yet. **Green:** logged, with the value and a check icon.
 - The suggested time is only a hint. The rows can be filled in at any time, in any order.
 - There is one entry per row per day. Tapping a green row edits it.
+- **Nutrition** can be saved with only the calories or only the protein, and the other value added later, on the same day or for an earlier one. The row stays gray until both are logged, and shows what is there and what is missing.
+- **Removing an entry:** clearing its value and saving removes it, and the row goes back to gray. A form that is empty and had nothing saved asks for a value instead.
+- **Limits,** to catch typing mistakes: weight from 20 to 400 kg or the same in lb, sleep from 1 minute to 24 hours, calories up to 20,000, protein up to 1,000 g and steps up to 200,000. Everything except weight is a whole number.
 - Home shows only the current day. Every form has an optional date field for logging or correcting an earlier day. See section 12.
 - Sleep counts toward the day the person wakes up.
 

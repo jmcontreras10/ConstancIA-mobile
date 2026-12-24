@@ -2,13 +2,13 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
-import { I18nextProvider, useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { I18nextProvider } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
 
-import { Button } from '@/shared/components/Button';
+import { LoadError } from '@/shared/components/LoadError';
 import { i18n } from '@/shared/i18n';
 import { useProfile } from '@/shared/profile/useProfile';
-import { fontSizes, spacing } from '@/shared/theme/theme';
+import { spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
 export default function RootLayout() {
@@ -33,11 +33,14 @@ export default function RootLayout() {
     <I18nextProvider i18n={i18n}>
       <StatusBar style="auto" />
       {status === 'error' ? (
-        <LoadError onRetry={() => void reload()} />
+        <View style={[styles.fill, styles.error, { backgroundColor: colors.background }]}>
+          <LoadError onRetry={() => void reload()} />
+        </View>
       ) : languageReady ? (
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Protected guard={Boolean(profile)}>
             <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="log/[item]" />
           </Stack.Protected>
           <Stack.Protected guard={!profile}>
             <Stack.Screen name="onboarding" />
@@ -50,20 +53,7 @@ export default function RootLayout() {
   );
 }
 
-function LoadError({ onRetry }: { onRetry: () => void }) {
-  const { t } = useTranslation();
-  const { colors } = useTheme();
-
-  return (
-    <View style={[styles.fill, styles.error, { backgroundColor: colors.background }]}>
-      <Text style={[styles.message, { color: colors.text }]}>{t('errors.load')}</Text>
-      <Button title={t('errors.retry')} onPress={onRetry} />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  error: { justifyContent: 'center', gap: spacing.md, padding: spacing.lg },
-  message: { fontSize: fontSizes.body, textAlign: 'center' },
+  error: { justifyContent: 'center', padding: spacing.lg },
 });

@@ -9,6 +9,11 @@ export type Migration = (db: SQLiteDatabase) => Promise<void>;
 
 export const migrations: Migration[] = [
   (db) => db.execAsync('CREATE TABLE profile (id TEXT PRIMARY KEY NOT NULL, doc TEXT NOT NULL)'),
+  (db) =>
+    db.execAsync(`
+      CREATE TABLE dailyLogs (id TEXT PRIMARY KEY NOT NULL, doc TEXT NOT NULL);
+      CREATE UNIQUE INDEX dailyLogsByDate ON dailyLogs (json_extract(doc, '$.date'));
+    `),
 ];
 
 /** The version is saved with each step, so a failed step is undone and tried again next time. */

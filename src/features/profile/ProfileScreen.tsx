@@ -6,9 +6,10 @@ import { OptionSelector } from '@/shared/components/OptionSelector';
 import { Screen } from '@/shared/components/Screen';
 import { LanguageSelector } from '@/shared/profile/LanguageSelector';
 import { ProfileFields } from '@/shared/profile/ProfileFields';
-import { useProfile, useSave } from '@/shared/profile/useProfile';
+import { useProfile } from '@/shared/profile/useProfile';
 import { useProfileForm } from '@/shared/profile/useProfileForm';
 import { type NewProfile, profileRepo } from '@/shared/repositories/profileRepo';
+import { useSave } from '@/shared/repositories/useSave';
 import type { Profile } from '@/shared/types/profile';
 import { units } from '@/shared/types/quantity';
 
