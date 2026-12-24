@@ -14,9 +14,19 @@ The first version will run entirely on the phone, with no login and no server, i
 
 React Native, Expo and TypeScript, with SQLite for local storage.
 
+## Run it
+
+You need Node 22.13 or newer (CI uses 24) and the Expo Go app on your phone.
+
+1. `npm install`
+2. `npm start`
+3. With the phone on the same Wi-Fi, scan the QR code: with the Camera app on iOS, or from Expo Go on Android.
+
+`npm run typecheck`, `npm run lint` and `npm test` run the same checks as CI.
+
 ## Status
 
-The specification is approved. The app has not been built yet.
+The specification is approved, and the app is being built one milestone at a time.
 
 - [Specification](docs/SPEC.md)
 - [Architecture](docs/ARCHITECTURE.md)

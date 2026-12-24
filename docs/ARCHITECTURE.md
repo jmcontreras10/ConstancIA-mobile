@@ -13,12 +13,17 @@ Decided on December 24, 2026, except where marked **pending**. A pending choice 
 | Expo Router | Navigation between screens |
 | expo-sqlite | Local storage |
 | Zod | Validating documents, with their types taken from the same definition |
-| i18next | English and Spanish |
+| i18next, with react-i18next | English and Spanish, and updating the screens when the language changes |
 | expo-crypto | UUIDs |
-| Jest and Testing Library | Tests |
-| ESLint and Prettier | Code quality and format |
+| Ionicons, from @expo/vector-icons | Icons |
+| Jest and Testing Library, with jest-expo | Tests |
+| ESLint and Prettier, with eslint-config-expo | Code quality and format |
 | npm | Installing packages |
 | GitHub Actions | CI on every pull request |
+
+Expo Router, the icons and the test tools also need a few companion packages, such as react-native-screens and react-native-safe-area-context. `react-dom` is only there to keep its version equal to React's: the app has no web version.
+
+ESLint stays on version 9 until the plugins in eslint-config-expo support version 10.
 
 ## 1. Layers
 
@@ -71,12 +76,17 @@ src/
 
 ## 3. Interface
 
-- **Bottom bar:** a custom one, with Train larger and in the center.
+- **Bottom bar:** a custom one, with Train larger and in the center. Every tab shows an icon and its name.
 - **Styles:** React Native's `StyleSheet`, with a theme file for colors, spacing and text sizes. Screens take these values from the theme and never write a color directly.
 - **Light and dark:** both exist from the first milestone and follow the phone's setting. Every screen is reviewed in both.
+- **Spanish:** the app speaks to the user as "tú".
+- **App icon:** a placeholder for now.
 
 ## 4. Running it on a phone
 
+- **App ID:** `fit.constancia.app`, on both iOS and Android. It cannot change once the app is published in a store.
+- **Links:** they start with `constancia://`.
+- **Devices:** phones only, in portrait.
 - **Platforms:** each milestone is checked on iOS first. Android is checked later.
 - **Development:** Expo Go, which opens the app without installing it.
 - **Everyday use:** from milestone 7, the app is installed on the phone, so it works without the development server.

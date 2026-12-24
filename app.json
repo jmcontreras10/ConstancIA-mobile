@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "ConstancIA",
+    "slug": "constancia",
+    "version": "1.0.0",
+    "platforms": ["ios", "android"],
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "constancia",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "fit.constancia.app",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "fit.constancia.app"
+    },
+    "plugins": ["expo-router", "expo-status-bar", "expo-sqlite", "expo-font", "expo-asset"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
