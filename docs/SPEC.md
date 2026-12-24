@@ -1,0 +1,647 @@
+# ConstancIA
+
+Reviewed and approved on December 24, 2026.
+
+## 1. What it is
+
+ConstancIA is a small mobile app for tracking gym progress. It brings together in one place:
+
+- **Training:** how much weight is lifted in each session.
+- **Daily log:** body weight, calories, protein, sleep and steps.
+- **Measurements:** the ones the user chooses, such as biceps, waist or thigh.
+- **Photos:** front, side and back, to compare progress.
+
+The first version is a simple demo. It runs entirely on the phone, with no login and no server.
+
+## 2. Why React Native
+
+- **One codebase.** The same app runs on iOS and Android.
+- **It fits what we track.** There are libraries for using the camera, storing photos and keeping a database on the phone, which is what a local app needs.
+- **Fast to test.** Changes show up on the phone almost instantly, which helps when tuning screens that are used in the middle of a workout.
+- **It uses TypeScript and React.** Both are widely known, so it is easier for other people to read the code and contribute.
+
+**Built with Expo.** The app uses React Native with Expo, which already includes SQLite, the camera and file storage.
+
+**The trade-off.** Some features that are specific to one platform may need native code. The demo needs none of them.
+
+## 3. Onboarding
+
+It appears only once, when the newly installed app is opened. It is one short screen with:
+
+- **Name** (required).
+- **Date of birth** (required).
+- **Height** (required). The user picks cm or inches next to the number, and that becomes the default unit for lengths. See section 10.
+- **About you:** a free-text description (optional).
+
+Before these fields, the user picks the **language**, English or Spanish. English is preselected. See section 11.
+
+When it is done, Home opens. All of this data, including the language, can be edited later in Profile.
+
+**Done when:**
+
+- [ ] Without a name, date of birth or height the user cannot continue, and the app says what is missing.
+- [ ] A date of birth in the future is rejected.
+- [ ] After closing and reopening the app, onboarding does not appear again.
+- [ ] Every onboarding field can be changed in Profile, and the new value is still there after reopening the app.
+
+## 4. Navigation
+
+A bottom bar with five buttons: **Home · Plan · Train · Progress · Profile**. Home is the main screen. Train sits in the center and is larger than the others. Profile holds the settings: the onboarding data, the language and the preferred units.
+
+Daily data, measurements and photos are logged only from Home.
+
+## 5. Home
+
+It has three parts, from top to bottom: today, this month and the summary.
+
+### 5.1 Today
+
+A single-column checklist with four rows, one per item. Each row shows its name, its status and an arrow. Tapping a row opens a full-screen form.
+
+| Row | What is logged | Suggested time |
+|---|---|---|
+| Weight | In kg or lb, fasted and after using the bathroom | On waking up |
+| Sleep | Hours and minutes slept | In the morning |
+| Nutrition | Total calories and protein for the day | After the last meal |
+| Steps | Estimated steps for the day | In the evening |
+
+- **Gray:** not logged yet. **Green:** logged, with the value and a check icon.
+- The suggested time is only a hint. The rows can be filled in at any time, in any order.
+- There is one entry per row per day. Tapping a green row edits it.
+- Home shows only the current day. Every form has an optional date field for logging or correcting an earlier day. See section 12.
+- Sleep counts toward the day the person wakes up.
+
+### 5.2 This month
+
+Two more rows, logged monthly, in their own group below the daily ones. They look and work the same way.
+
+- **Measurements:** the ones the user chose, in cm or inches, with a tape measure. See section 13.
+- **Photos:** front, side and back.
+
+They turn green when complete and go back to gray at the start of the next month. They can be logged more than once a month.
+
+### 5.3 Summary
+
+A selector changes the period: **week, month, quarter or year**. These mean the last 7, 30, 90 or 365 days.
+
+| Metric | What it shows |
+|---|---|
+| Weight | Highest, lowest and trend |
+| Calories | Daily average |
+| Protein | Daily average |
+| Sleep | Nightly average |
+| Steps | Daily average |
+
+- **Trend:** how much weight goes up or down per week, based on the line that best fits every entry in the period. It needs at least 4 days with a weight.
+- **Averages:** use only the days with an entry. An empty day does not count as zero.
+
+**Home is done when:**
+
+- [ ] After saving a weight, its row turns from gray to green and shows the value.
+- [ ] When a new day starts, all four rows go back to gray and earlier data is kept.
+- [ ] If one of the three photos or one of the chosen measurements is missing, its row stays gray and shows how many are done.
+- [ ] With 120 g and 140 g of protein on two days and five empty days, the weekly average is 130 g.
+- [ ] Changing the period recalculates every metric.
+- [ ] A metric without enough data says so instead of showing 0.
+
+## 6. Plan
+
+A plan organizes training over a period of time: which sessions to do, with which exercises and toward which goals.
+
+### 6.1 Plan list
+
+Each plan is a card with its name, status, start date and end date. While it is active, the card shows the estimated end date. Once closed, it shows the date the plan actually ended.
+
+| Status | Meaning |
+|---|---|
+| Active | The current plan. There can be only one |
+| Finished | Completed, on the estimated date or earlier |
+| Canceled | Abandoned |
+
+- The active plan comes first, with closed plans below it from newest to oldest.
+- Creating a plan while another is active replaces it. The current plan stays active until the new one starts, and the user chooses whether it closes as Finished or Canceled. See section 12.2.
+- When the estimated date passes, the plan does not close by itself. The app asks whether to finish it or continue with a new one.
+- A closed plan can be viewed but not edited.
+
+### 6.2 Creating a plan
+
+1. **Details:** name, start date and estimated end date.
+2. **Goals:** see 6.5.
+3. **Sessions:** one or more. Each has a name, such as "Legs", and a list of exercises.
+
+Everything can be changed while the plan is being created. Once the user taps **Start plan**, it is locked: changing it means closing it and opening a new one with new dates. See section 12.
+
+### 6.3 Exercises
+
+The app comes with a starter list of exercises. Each one has:
+
+- **Name.**
+- **Description.**
+- **Muscle group**, for filtering the list.
+- **Link to a video or image** (optional). Opening it requires an internet connection.
+
+Users can also create their own, with a required name and everything else optional. Two exercises cannot share a name, so that an exercise's history is not split.
+
+The starter list also has **cardio**, such as running, swimming and cycling. These use the Time method and have their own Cardio group in the filter. Distance is not logged in the demo.
+
+**Exercise picker.** One reusable component finds or creates an exercise. It searches by name as the user types, can filter by muscle group, and offers to create the exercise if it does not exist. The same component is used when creating a plan, in a free workout and when adding an exercise during a planned one.
+
+### 6.4 How each exercise is counted
+
+When an exercise is added to a session, its name and description are already filled in. The user picks a method:
+
+| Method | What is asked | Example |
+|---|---|---|
+| Classic | Sets and reps | 4 sets of 10 |
+| Custom | Reps for each set | 12, 10, 8 and 6 |
+| Time | Sets and duration | Plank: 3 sets of 45 seconds |
+
+- Methods that use reps also accept a range, such as 8 to 12.
+- In Custom, a set can be marked as a **drop**: it is done right after the previous one, with no rest and less weight.
+- The plan does not ask for the weight to lift. That is logged while training.
+
+### 6.5 Goals
+
+All goals are optional and are compared with the daily data from Home.
+
+| Goal | What is set | How it is measured |
+|---|---|---|
+| Weight | Starting weight and target weight | How much is left, based on the average of the last 7 days |
+| Sleep | A range of hours, such as 7 to 8 | Nightly average during the plan |
+| Calories | A daily range | Daily average during the plan |
+| Protein | A daily range | Daily average during the plan |
+
+- The starting weight is prefilled with the latest entry and can be changed.
+- Sleep, calories and protein show the average and whether it is **below, within or above** the range.
+- Averages follow the Home rule: an empty day does not count as zero.
+- When the plan closes, its results are calculated up to its closing date.
+
+**Plan is done when:**
+
+- [ ] There are never two active plans at once.
+- [ ] An end date earlier than the start date is rejected.
+- [ ] If a plan estimated to end on March 30 is finished on March 15, its card shows March 15.
+- [ ] A plan can have several sessions, and the same exercise can be in more than one.
+- [ ] An exercise that uses the Time method asks for duration, not reps.
+- [ ] An exercise created by the user is available for other sessions and other plans.
+- [ ] With a goal of 7 to 8 hours and an average of 6 h 40 min, the sleep goal says "below".
+- [ ] A goal that was not set does not appear, and one without data says so.
+
+## 7. Train
+
+This is where the work actually done at the gym is logged. The plan says what was intended; the workout stores what was done.
+
+### 7.1 Starting
+
+For each workout, the user chooses:
+
+- **Follow my plan:** pick any session from the active plan. There are no fixed days. Each session shows when it was last done.
+- **Free workout:** a session made on the fly. It starts empty, and the user adds each exercise with the exercise picker from section 6.3. No plan is needed.
+
+The date defaults to today, but an earlier day can be chosen to log something that was forgotten.
+
+### 7.2 Logging
+
+- **Every set has its own row with its own boxes**, whichever method the plan used:
+  - **Exercises with reps:** weight, in kg or lb, and reps done.
+  - **Timed exercises:** time done, and an optional weight, such as a weighted plank.
+- The plan is the guide and the row is the record. The planned reps or time appear next to the boxes, and the user enters what was really done. If a set planned for 10 reps reaches failure at 7, 7 is saved.
+- Each exercise in a workout has a **Per side** checkbox. Checked means the weight is for one side, such as one dumbbell. Unchecked means it is the combined weight. The user decides, and the app shows the label next to the weight.
+- The checkbox is only a label: the app never doubles or changes the number.
+- An **info icon** next to Per side opens a short explanation from the bottom of the screen, since phones have no hover: "Turn this on if the weight is for one side only. With a 20 kg dumbbell in each hand, enter 20 and turn it on."
+- The checkbox starts as it was the last time that exercise was done.
+- When following the plan, the session's exercises and sets are already listed. They are read from the plan, not copied. See section 9.4.
+- Each exercise in a workout, planned or free, has an optional **comment**, written while logging its weights, such as "last set was hard".
+- While following the plan, the user can **add**, **skip** or **replace** an exercise, for example when the gym does not have the machine. This affects only today's workout. The plan does not change.
+- **Replace** opens the exercise picker. The new exercise takes the place of the planned one and keeps its sets and reps as the guide. What is logged counts in the history of the exercise actually done.
+- A small **History** button on each exercise opens a drawer with its past workouts, planned or free, from newest to oldest. Each line has the date and every set, such as "Dec 22: 20 kg × 10, 20 kg × 9, 50 lb × 7".
+- A workout can have a name and a note, both optional.
+- Only one workout can be in progress. If the app is closed, it is still there on return.
+
+### 7.3 Finishing
+
+The app shows a summary with the sets and the **total load**: the sum of weight × reps across every set, using each weight as entered.
+
+The total load is compared with something familiar, such as "Today you lifted the equivalent of an elephant". The app picks the heaviest object that does not exceed the load and, if it fits several times, says so: "2 cars".
+
+| Reference | Approximate weight |
+|---|---|
+| Grand piano | 450 kg |
+| Car | 1,400 kg |
+| Asian elephant | 4,000 kg |
+| African elephant | 6,000 kg |
+| Humpback whale | 30,000 kg |
+
+A whale is too much for a single day, so it appears as a monthly achievement that adds up every workout.
+
+A workout with no weight, such as 30 minutes of swimming, shows the total time of its sets instead of a load and a comparison.
+
+**Duration.** Every workout saves the date and time it started and the date and time it finished. The app shows how long it took, in minutes, in the summary and in the history. A workout logged for an earlier day has no duration.
+
+If the user forgot to tap Finish, the finish time can be corrected in the summary.
+
+### 7.4 History
+
+A single list of every workout, from newest to oldest. Each one shows its plan session or the label **Free**.
+
+**Train is done when:**
+
+- [ ] A free workout can be done and saved without any plan.
+- [ ] A free workout does not change the active plan.
+- [ ] In a free workout, typing "row" in the exercise picker finds "Dumbbell row", and it can be added.
+- [ ] In both a planned and a free workout, a comment written on an exercise is still there when the workout is opened from the history.
+- [ ] A planned workout opened from the history shows what the plan asked for next to what was done, even after that plan is closed.
+- [ ] With 4 sets of 10 planned, I can save 10, 10, 9 and 7 reps, each with its own weight.
+- [ ] A plank set can be saved as 45 seconds with 10 kg, or as 45 seconds with no weight.
+- [ ] I can save 30 minutes of swimming as a free workout, and it appears in the history.
+- [ ] A workout started at 6:00 p.m. and finished at 6:52 p.m. shows 52 minutes.
+- [ ] Tapping the info icon explains Per side without leaving the workout.
+- [ ] If I replace leg press with squats today, the sets count for squats, the workout shows that they replaced leg press, and the plan still asks for leg press next time.
+- [ ] If I bench press 60 kg in a free workout, I see those 60 kg in its History drawer the next time I do it in my plan.
+- [ ] If the plan asked for 4 sets and 3 were done, 3 are saved.
+- [ ] If I log 20 kg with Per side checked, the entry shows "20 kg per side" and 10 reps add 200 kg to the total load.
+- [ ] Replacing a plan does not change workouts that were already saved.
+- [ ] If the app is closed mid-workout, the logged sets are kept.
+
+## 8. Progress
+
+This is a visual view of what is logged in Home and Train. Nothing is logged on this screen.
+
+At the top is the same selector as in Home: week, month, quarter or year.
+
+**Unit switch.** Every report that shows weights has a kg/lb switch, and every report that shows lengths has a cm/in switch. It changes only what is displayed, never the saved entries or the preferred units in Profile. Each report opens in the preferred unit.
+
+### 8.1 Body and habits
+
+| Metric | Chart | What it shows |
+|---|---|---|
+| Body weight | Smoothed curve | The trend, with each entry as a faint dot |
+| Calories and protein | Bars | The total for each day |
+| Sleep | Bars | The hours slept each night |
+| Steps | Bars | The steps for each day |
+| Measurements | Line | Each chosen measurement on its own |
+| Photos | Two photos side by side | The same pose in two different months |
+
+- **Weight curve:** each point is the average of the weights logged in the last 7 days, so one high or low day does not make the chart jump.
+- **Long periods:** for quarter and year, each bar is the average of one week.
+- **Goals:** if the active plan has a goal, the chart shows it as a band or a line.
+- **Exact value:** tapping a point or a bar shows the value and its date.
+- **Empty days:** are left blank, not shown as zero.
+
+### 8.2 Training
+
+- **Weight lifted per exercise:** pick an exercise to see the heaviest weight of each workout, with its reps. Timed exercises show the longest duration.
+- **Records:** the heaviest weight for each exercise and the date it was reached.
+- **Total load per week:** how much was lifted across every workout.
+- **Workouts per week:** how many were done, planned or free.
+- **History:** the full list from section 7.4.
+
+### 8.3 Consistency
+
+Shows how regularly data is logged: a calendar of the month marking the days when all four daily rows in Home were filled in, and the percentage of complete days.
+
+**Progress is done when:**
+
+- [ ] After an entry is saved in Home, its chart includes it.
+- [ ] With weights of 74, 76 and 75 kg over the last three days and no other entry that week, the curve ends at 75 kg.
+- [ ] The weight axis adjusts to the data. Bar axes always start at zero.
+- [ ] A record set in a free workout counts the same as one from the plan.
+- [ ] With 3 sets of 10 reps at 60 kg, the total load is 1,800 kg.
+- [ ] Switching the body weight chart from kg to lb shows 75 kg as 165.3 lb. The saved entry still says 75 kg, and the preferred unit is still kg.
+- [ ] A chart without data explains what to log to start seeing it.
+
+## 9. Data
+
+### 9.1 Where it is stored
+
+Information is modeled as **documents**, MongoDB style. In the local app, those documents are stored as JSON in SQLite, on the phone. If there is a backend later, they can move to MongoDB in the same shape.
+
+### 9.2 Collections
+
+| Collection | One document per | Contains |
+|---|---|---|
+| `profile` | User | Name, date of birth, height, language, preferred units, chosen measurements and description |
+| `dailyLogs` | Day | Weight, sleep, calories, protein and steps |
+| `measurements` | Day measured | Each value with its type, side and unit |
+| `photos` | Photo | Date, pose and file name |
+| `exercises` | Exercise | Name, description, muscle group, link and whether the user created it |
+| `plans` | Plan | Dates, status, goals, and sessions with their exercises |
+| `workouts` | Workout | What was done: exercises, sets and comments, with a reference to the plan session if there was one |
+
+### 9.3 Examples
+
+One day. Missing data is left out:
+
+```json
+{
+  "_id": "d1",
+  "date": "2026-12-23",
+  "weight": { "value": 74.5, "unit": "kg" },
+  "sleepMinutes": 440,
+  "nutrition": { "kcal": 2300, "proteinG": 145 }
+}
+```
+
+A plan, with the three counting methods:
+
+```json
+{
+  "_id": "p1",
+  "name": "Strength",
+  "status": "active",
+  "startDate": "2027-01-04",
+  "estimatedEndDate": "2027-03-28",
+  "endDate": null,
+  "goals": {
+    "weight": { "start": { "value": 74.5, "unit": "kg" }, "target": { "value": 77, "unit": "kg" } },
+    "sleepMinutes": { "min": 420, "max": 480 },
+    "proteinG": { "min": 140, "max": 160 }
+  },
+  "sessions": [
+    {
+      "_id": "s1",
+      "name": "Push",
+      "exercises": [
+        { "exerciseId": "e1", "method": "classic", "sets": 4, "reps": { "min": 8, "max": 12 } },
+        { "exerciseId": "e2", "method": "custom", "sets": [{ "reps": 10 }, { "reps": 8, "drop": true }] },
+        { "exerciseId": "e3", "method": "time", "sets": 3, "seconds": 45 }
+      ]
+    }
+  ]
+}
+```
+
+A free workout:
+
+```json
+{
+  "_id": "w1",
+  "date": "2026-12-22",
+  "status": "finished",
+  "startedAt": "2026-12-22T22:48:00Z",
+  "finishedAt": "2026-12-22T23:40:00Z",
+  "planId": null,
+  "sessionId": null,
+  "name": "Back",
+  "exercises": [
+    {
+      "exerciseId": "e4",
+      "perSide": true,
+      "comment": "Last set was hard",
+      "sets": [
+        { "weight": { "value": 20, "unit": "kg" }, "reps": 10 },
+        { "weight": { "value": 50, "unit": "lb" }, "reps": 8 }
+      ]
+    },
+    { "exerciseId": "e3", "sets": [{ "seconds": 45, "weight": { "value": 10, "unit": "kg" } }, { "seconds": 40 }] }
+  ]
+}
+```
+
+A workout that follows the plan above. It points to the plan and its session, and holds only what was done. The plan asked for 4 sets of 8 to 12 reps, and the last set stopped at 7:
+
+```json
+{
+  "_id": "w2",
+  "date": "2027-01-04",
+  "status": "finished",
+  "startedAt": "2027-01-04T22:10:00Z",
+  "finishedAt": "2027-01-04T23:15:00Z",
+  "planId": "p1",
+  "sessionId": "s1",
+  "exercises": [
+    {
+      "exerciseId": "e1",
+      "perSide": false,
+      "comment": "Reached failure on the last set",
+      "sets": [
+        { "weight": { "value": 60, "unit": "kg" }, "reps": 10 },
+        { "weight": { "value": 60, "unit": "kg" }, "reps": 10 },
+        { "weight": { "value": 60, "unit": "kg" }, "reps": 9 },
+        { "weight": { "value": 60, "unit": "kg" }, "reps": 7 }
+      ]
+    }
+  ]
+}
+```
+
+### 9.4 Rules
+
+- **Together or apart:** sessions live inside the plan and sets inside the workout, because they are always read together. Exercises live apart, because they are reused.
+- **Reference, do not copy:** a workout stores `planId`, `sessionId` and each `exerciseId`, plus what was actually done. What was planned is read from the plan. This is safe because a plan is locked once it starts, and changing it creates a new plan with its own id.
+- **What is referenced is never deleted.** Closed plans stay, and so do exercises. If an exercise is renamed, its history shows the new name.
+- **An exercise appears once in each session,** so `exerciseId` is enough to match what was planned with what was done.
+- **A replacement remembers what it replaced:** the exercise done also stores `replacesExerciseId`. A skipped exercise is simply missing from the workout.
+- **Start and finish times:** a workout stores `startedAt` and `finishedAt`, the exact date and time of each, in UTC. The duration in minutes is calculated from them. A workout logged for an earlier day leaves both out, because the real times are not known.
+- **Identifiers** are generated on the phone and are unique (UUID). They are shortened in the examples.
+- **Dates** are `YYYY-MM-DD` text using the local day, so a late-night entry does not move to another day.
+- **Calculated values are not stored.** Averages, trend, records, total load, workout duration and goal progress come from the entries.
+- **Photos** are stored as files on the phone. The document holds only the file name.
+- **Flexibility has limits.** The app validates each document before saving it, so there are no negative reps, for example.
+
+### 9.5 Persistence
+
+Everything the user saves stays on the phone after the app is closed and opened again.
+
+- **What persists:** profile, settings, daily entries, measurements, photos, exercises, plans and workouts.
+- **When it is saved:** at the moment the user confirms, not when the app closes. Each set of a workout is saved as it is logged.
+- **App updates:** installing a new version keeps the data.
+- **Not covered in the demo:** if the app is deleted or the phone is lost, the data can be lost. Exporting a copy comes after the demo.
+
+**Persistence is done when:**
+
+- [ ] After force-closing the app and opening it again, every saved entry, plan, workout and photo is still there.
+- [ ] After restarting the phone, the data is still there.
+- [ ] After reopening, the active plan, the language and the preferred units are the same as before.
+- [ ] All of this works in airplane mode.
+
+## 10. Units
+
+A unit is not a fixed app setting. Every weight and every body measurement carries its own, because some machines are in kilograms and others in pounds, and some people measure in centimeters and others in inches.
+
+All of them use one shared type, `Quantity`: a number with its unit. See 10.1.
+
+```json
+{ "value": 165, "unit": "lb" }
+```
+
+| Quantity | Units | Used in |
+|---|---|---|
+| Weight | kg, lb | Body weight, sets, weight goal |
+| Length | cm, in | Body measurements, height |
+
+- **When logging:** a unit selector sits next to the number. It can be changed for each body weight, each set and each measurement.
+- **When saving:** the number and the unit are stored exactly as entered. They are never replaced by a conversion.
+- **Selector's starting unit:** the last unit used for that exercise, for that body measurement or for weighing in. With no entries, the one preferred in Profile.
+- **Preferred units:** one for length and one for weight, used as defaults. Onboarding has no separate question for them. Length takes the unit picked for height. Both can be changed in Profile.
+- **Independent choices:** weight and length units are never tied together. Any mix is allowed, such as kg with inches, and the app never guesses one from the other. There is no metric or imperial mode.
+- **Weight before the first entry:** the selector starts in kg, and the user can change it right there.
+- **When showing an entry:** it appears as saved, in its original unit.
+- **When calculating:** averages, trends, charts, records, goals and total load are converted to the preferred unit for display only. In Progress, each report can be switched to the other unit. See section 8. The app uses 1 lb = 0.45359237 kg and 1 in = 2.54 cm, and rounds at the end.
+- **When a preferred unit changes in Profile:** calculations and charts change, but saved entries do not.
+
+**Units are done when:**
+
+- [ ] If I save 165 lb, the database holds 165 and `lb`, and opening the entry shows 165 lb.
+- [ ] If I save a waist of 33 in, the database holds 33 and `in`, and opening the entry shows 33 in.
+- [ ] In the same workout I can do one set in kg and another in lb.
+- [ ] With kg preferred, a weight of 74 kg and another of 165 lb average 74.4 kg.
+- [ ] With cm preferred, the waist chart shows 33 in as 83.8 cm.
+- [ ] 120 lb counts as less than 55 kg when finding the record.
+- [ ] I can enter my height in inches and my weight in kg, and choosing one never changes the other.
+- [ ] Switching a preferred unit and switching it back changes no saved entry.
+
+### 10.1 Architecture decision: one `Quantity` type
+
+**Decision.** Any value that can be entered in more than one unit is stored as a `Quantity`. There is no separate object for body weight, set weight, waist or height.
+
+```ts
+type Units = {
+  weight: "kg" | "lb";
+  length: "cm" | "in";
+};
+
+type Quantity<K extends keyof Units> = {
+  value: number;
+  unit: Units[K];
+};
+
+type Weight = Quantity<"weight">;
+type Length = Quantity<"length">;
+```
+
+**Why.** The code is reused instead of repeated, and the data keeps the same shape everywhere.
+
+**What it means in practice**
+
+- One input component, one conversion function, one formatter and one validation rule serve the whole app.
+- TypeScript stops a length from being used where a weight is expected.
+- Adding a unit, or a new kind of quantity, happens in one place.
+- Values with a single unit stay as plain numbers with the unit in their name, such as `sleepMinutes` and `proteinG`.
+
+**The decision is applied when:**
+
+- [ ] Body weight, set weight, weight goal, height and body measurements all use `Quantity`.
+- [ ] The conversion factors appear only once in the code.
+
+## 11. Languages
+
+The app is internationalized (i18n) from the first version. It supports English and Spanish, and **English is the default**.
+
+- **Choosing:** onboarding asks for the language first, so the rest of onboarding already appears in it.
+- **Changing:** the language can be changed at any time in Profile, and the app updates without restarting.
+- **App text:** every label, message and error comes from a translation file per language. No text is written directly in the screens.
+- **Starter exercises:** their names and descriptions come in both languages.
+- **What the user writes:** names, notes and custom exercises stay exactly as typed. They are never translated.
+- **Dates and numbers:** follow the language, such as 74.5 in English and 74,5 in Spanish. Both the point and the comma are accepted when typing.
+- **Saved data:** does not depend on the language. Changing it alters only what is shown.
+
+**Languages are done when:**
+
+- [ ] On a new install, onboarding opens in English even if the phone is set to Spanish.
+- [ ] Choosing Spanish in onboarding shows the rest of the app in Spanish.
+- [ ] Changing the language in Profile updates every screen and changes no saved entry.
+- [ ] No screen shows mixed languages, except for text the user wrote.
+- [ ] A starter exercise keeps a single history when the language changes.
+- [ ] Typing 74.5 or 74,5 saves the same weight in either language.
+
+## 12. Editing and past days
+
+### 12.1 What can be edited
+
+| Data | Editable | How |
+|---|---|---|
+| Weight, sleep, nutrition and steps | Yes, for any day | From its row in Home |
+| Measurements and photos | Yes | From its row in Home |
+| Plan being created | Yes, all of it | Sessions, exercises, sets, goals and dates |
+| Active plan | No | Changing it means replacing it. See 12.2 |
+| Closed plan | No | It can only be viewed |
+| Workout in progress | Yes | While training |
+| Finished workout | Yes | From History, to fix a weight or a rep |
+| Exercises the user created | Yes | From the exercise list |
+| Starter exercises | No | They come with the app |
+| Profile, language and preferred units | Yes | From Profile |
+
+### 12.2 Changing an active plan
+
+- A plan is locked once it starts. To change it, the user closes it and opens a new one with new dates.
+- The app makes this one step: **Change plan** opens a new plan already filled in with the current sessions, exercises and goals.
+- The current plan closes only when the new one starts, and the user chooses whether it is marked Finished or Canceled. Leaving halfway changes nothing.
+- Workouts already logged stay with the plan they were done in.
+
+### 12.3 Logging an earlier day
+
+Home shows only the current day. To log or correct another day, the user changes the date inside the form.
+
+- **Date field:** every daily form has one. It is optional and set to today. Future dates are not allowed.
+- **Day with data:** choosing it loads the saved value, ready to correct.
+- **Day without data:** choosing it shows an empty form, ready to fill in.
+- **Yesterday shortcut:** one tap selects the previous day, the most common case.
+- **After midnight:** Home moves to the new day. A form that was already open keeps the date it was opened with.
+- **When saving another day:** the app confirms which date was saved, and today's rows do not change.
+
+**Editing is done when:**
+
+- [ ] If I logged the wrong weight on Monday, on Thursday I can choose Monday, see that weight and correct it.
+- [ ] At 12:10 a.m., I can log yesterday's steps, and today's Steps row stays gray.
+- [ ] A form opened at 11:58 p.m. and saved at 12:01 a.m. is saved for the day it was opened.
+- [ ] Correcting a past day updates the averages, charts and goals that include it.
+- [ ] An active plan has no way to edit its sessions, exercises, sets, goals or dates in place.
+- [ ] Replacing a plan leaves the old one closed with its real end date and the new one as the only active plan.
+- [ ] While creating a plan, I can change or remove any exercise or set before starting it.
+
+## 13. Body measurements
+
+The user decides which measurements to track. The app offers a list and never requires all of them.
+
+### 13.1 Available measurements
+
+| Measurement | Where to measure | Mostly shows |
+|---|---|---|
+| Neck | Widest point, below the Adam's apple | Upper body size |
+| Shoulders | Widest point, around both shoulders | Upper body size |
+| Chest | At nipple level | Chest and back |
+| Biceps | Widest point, arm flexed | Arm muscle |
+| Forearm | Widest point, arm relaxed | Arm muscle |
+| Waist | At navel level | Fat around the middle |
+| Hips | Widest point of the glutes | Glutes and fat |
+| Thigh | Midway between hip crease and kneecap | Leg muscle |
+| Calf | Widest point | Leg muscle |
+
+- **Preselected:** biceps, chest, waist, thigh and calf. The user can change this before saving anything.
+- **Left out:** wrist, ankle and head, because they are mostly bone and change very little.
+
+### 13.2 Choosing
+
+- The list appears the first time the Measurements row is opened, not in onboarding.
+- The choice can be changed at any time, from the form or from Profile.
+- Turning a measurement off hides it from the form and from Progress. Its saved values are kept and return if it is turned on again.
+- The row turns green when every chosen measurement has been logged that month. With none chosen, the row is hidden.
+
+### 13.3 Measuring
+
+- **Side:** biceps, forearm, thigh and calf are measured on the right side by default. The user can switch sides or log both.
+- **Help:** each measurement shows where to place the tape.
+- **Reminder in the form:** measure in the morning, before eating or training, always at the same point.
+
+A measurement day is stored like this:
+
+```json
+{
+  "_id": "m1",
+  "date": "2026-12-24",
+  "values": [
+    { "type": "waist", "size": { "value": 84.5, "unit": "cm" } },
+    { "type": "thigh", "side": "right", "size": { "value": 58, "unit": "cm" } }
+  ]
+}
+```
+
+**Measurements are done when:**
+
+- [ ] I can choose only waist and calf, and the form asks for just those two.
+- [ ] After logging both, the row is green, even though the list has more measurements.
+- [ ] Turning off calf and turning it on again brings back its history.
+- [ ] Left and right values for the same measurement are saved and charted separately.
+
+Sources: measuring points adapted from [ExRx](https://exrx.net/Testing/Circumferences) and [University Hospital Southampton](https://www.uhs.nhs.uk/Media/Southampton-Clinical-Research/Procedures/BRCProcedures/Procedure-for-adult-circumference-measurements.pdf); frequency and conditions from [MacroFactor](https://help.macrofactorapp.com/en/articles/118-tips-for-taking-good-body-measurements).

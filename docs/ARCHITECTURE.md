@@ -1,0 +1,117 @@
+# ConstancIA architecture
+
+How the app is built. `SPEC.md` says what it does.
+
+Decided on December 24, 2026, except where marked **pending**. A pending choice is not made in code: it is asked first, then written here.
+
+## Base stack
+
+| Tool | Used for |
+|---|---|
+| Expo SDK 58, with React Native | The base of the app. Move to SDK 59 once it is stable |
+| TypeScript, strict | Finding type errors before opening the app |
+| Expo Router | Navigation between screens |
+| expo-sqlite | Local storage |
+| Zod | Validating documents, with their types taken from the same definition |
+| i18next | English and Spanish |
+| expo-crypto | UUIDs |
+| Jest and Testing Library | Tests |
+| ESLint and Prettier | Code quality and format |
+| npm | Installing packages |
+| GitHub Actions | CI on every pull request |
+
+## 1. Layers
+
+The app has four light layers. Each one uses only the layers below it.
+
+```mermaid
+flowchart TD
+  A[Screen + hook] --> B[Business functions]
+  A --> C[Repositories]
+  B --> D[Types]
+  C --> D
+  C --> E[(SQLite)]
+```
+
+| Layer | What it does | Like in Spring Boot | Example |
+|---|---|---|---|
+| Screen + hook | Shows data and reacts to the user. The hook connects the screen to the layers below | Controller | `useTodayLog()` |
+| Business functions | Calculations and rules, as plain functions without React or SQLite | Service | `totalLoad(workout)` |
+| Repositories | The only code that reads and writes SQLite. One per collection | Repository | `workoutsRepo.save()` |
+| Types | The shape of each document | Entity | `Workout`, `Quantity` |
+
+**Why.** Queries live in one place, calculations can be tested without a phone, and a storage change barely touches the screens.
+
+**What it means in practice**
+
+- A screen never contains SQL and never imports SQLite.
+- Business functions receive data and return results. They do not load anything themselves.
+- Each document has one Zod schema. Its TypeScript type is inferred from the schema, never written separately.
+- A repository validates each document with its schema before saving it.
+- The layers stay light: no extra classes or interfaces unless something needs them.
+
+## 2. Folders
+
+Code is grouped by feature, so each milestone touches mostly one folder.
+
+```
+src/
+  features/
+    home/        screens, hooks and logic used only by Home
+    plan/
+    train/
+    progress/
+  shared/        repositories, types, theme, translations and common components
+```
+
+- Onboarding and Profile follow the same rule, each with its own folder in `features/`.
+- Code starts in the feature that uses it. It moves to `shared/` when a second feature needs it.
+- A feature does not import from another feature.
+- Repositories and document types always live in `shared/`, because several features read the same data.
+
+## 3. Interface
+
+- **Bottom bar:** a custom one, with Train larger and in the center.
+- **Styles:** React Native's `StyleSheet`, with a theme file for colors, spacing and text sizes. Screens take these values from the theme and never write a color directly.
+- **Light and dark:** both exist from the first milestone and follow the phone's setting. Every screen is reviewed in both.
+
+## 4. Running it on a phone
+
+- **Platforms:** each milestone is checked on iOS first. Android is checked later.
+- **Development:** Expo Go, which opens the app without installing it.
+- **Everyday use:** from milestone 7, the app is installed on the phone, so it works without the development server.
+- **Test data does not move.** What was logged in Expo Go does not pass to the installed app.
+- Until the app is installed, use only libraries that work in Expo Go.
+
+## 5. Tests
+
+- **Calculations:** averages, trend, units, total load, records and goals. Every example with numbers in the spec becomes a test.
+- **Main flows:** such as saving a weight or finishing a workout.
+- **End-to-end tests** on a simulator are not included for now.
+
+## 6. Delivery
+
+- Each milestone has its own branch and one pull request into `main`.
+- The reviewer tries it on the phone, reviews the pull request and merges it. Nobody else merges.
+- **CI:** GitHub Actions checks types, lint and tests on every pull request. The configuration is in `.github/workflows/ci.yml`. There is no deployment.
+- CI only reads the code and uses no private values. It needs three scripts in `package.json`: `typecheck`, `lint` and `test`. Milestone 1 creates them.
+
+## 7. Pending
+
+Each choice must be settled before the milestone in the last column starts.
+
+| # | Choice | Proposal | Blocks |
+|---|---|---|---|
+| 11 | How screens learn that data changed | SQLite's change notice, and the screen reads again | 2 |
+| 13 | Visual character | Sober | 2 |
+| 14 | Main color | Blue, since green already means "logged" | 2 |
+| 15 | Where the exercise list lives | In Plan, with an Exercises button | 5 |
+| 16 | What the weight box shows when a set starts | The last weight in gray, accepted with one tap | 6 |
+| 17 | What happens to a half-created plan if the app closes | It is kept as a draft. This adds a status to the spec | 8 |
+| 18 | Where photos are kept | Only inside the app | 12 |
+| 19 | Chart library | react-native-gifted-charts | 13 |
+| – | How the app is installed on a phone | To be proposed | 7 |
+
+The numbers are the ones used when the questions were asked.
+
+Until 13 and 14 are settled, milestone 1 uses neutral colors in the theme file, so choosing them later changes only that file.
