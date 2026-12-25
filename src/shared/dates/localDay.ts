@@ -15,10 +15,16 @@ export function fromLocalDay(day: LocalDay): Date {
   return new Date(year, month - 1, date, 12);
 }
 
-export function previousDay(day: LocalDay): LocalDay {
+export function addDays(day: LocalDay, days: number): LocalDay {
   const date = fromLocalDay(day);
-  date.setDate(date.getDate() - 1);
+  date.setDate(date.getDate() + days);
   return toLocalDay(date);
+}
+
+/** Rounded, because a day has 23 or 25 hours when the clock changes. */
+export function daysBetween(from: LocalDay, to: LocalDay): number {
+  const milliseconds = fromLocalDay(to).getTime() - fromLocalDay(from).getTime();
+  return Math.round(milliseconds / (24 * 60 * 60 * 1000));
 }
 
 export function formatLocalDay(day: LocalDay, language: string): string {

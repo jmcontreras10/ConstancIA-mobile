@@ -25,13 +25,13 @@ Below the checklist, Home shows weight, calories, protein, sleep and steps for t
 
 From the spec:
 
-- [ ] With 120 g and 140 g of protein on two days and five empty days, the weekly average is 130 g.
-- [ ] Changing the period recalculates every metric.
-- [ ] A metric without enough data says so instead of showing 0.
-- [ ] With kg preferred, a weight of 74 kg and another of 165 lb average 74.4 kg.
+- [x] With 120 g and 140 g of protein on two days and five empty days, the weekly average is 130 g.
+- [x] Changing the period recalculates every metric.
+- [x] A metric without enough data says so instead of showing 0.
+- [x] With kg preferred, a weight of 74 kg and another of 165 lb average 74.4 kg.
 
 Also:
 
-- [ ] The weight trend appears only with at least 4 days of weight in the period.
+- [x] The weight trend appears only with at least 4 days of weight in the period.
 
 Then stop and wait for the review. Do not start the next milestone.

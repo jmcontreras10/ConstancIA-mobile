@@ -6,7 +6,7 @@ import { Alert } from 'react-native';
 import { DateInput } from '@/shared/components/DateInput';
 import { LoadError } from '@/shared/components/LoadError';
 import { Screen } from '@/shared/components/Screen';
-import { formatLocalDay, type LocalDay, previousDay, toLocalDay } from '@/shared/dates/localDay';
+import { addDays, formatLocalDay, type LocalDay, toLocalDay } from '@/shared/dates/localDay';
 import { useToday } from '@/shared/dates/useToday';
 import { useLanguage } from '@/shared/i18n';
 import { oldestLogDay } from '@/shared/types/dailyLog';
@@ -49,7 +49,7 @@ function LogDay({ item }: { item: LogItem }) {
         min={oldestLogDay}
         max={today}
         startOn={today}
-        shortcut={{ title: t('log.yesterday'), day: previousDay(today) }}
+        shortcut={{ title: t('log.yesterday'), day: addDays(today, -1) }}
       />
       {/* Each day has its own form, so nothing typed for one ends up in another. */}
       <DayEntry key={day} item={item} day={day} onSaved={onSaved} />

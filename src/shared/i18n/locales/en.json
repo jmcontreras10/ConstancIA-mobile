@@ -52,6 +52,21 @@
       "steps": "Enter a whole number from {{min}} to {{max}}."
     }
   },
+  "summary": {
+    "title": "Summary",
+    "period": "Period",
+    "week": "Week",
+    "month": "Month",
+    "quarter": "Quarter",
+    "year": "Year",
+    "kcal": "Calories",
+    "proteinG": "Protein",
+    "range": "{{lowest}} to {{highest}} {{unit}}",
+    "perWeek": "{{change}} {{unit}} per week",
+    "noTrend": "Trend: needs 4 days",
+    "noData": "No data",
+    "note": "Average of the days you logged."
+  },
   "plan": {
     "empty": "Your training plans will appear here."
   },

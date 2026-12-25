@@ -1,6 +1,6 @@
 import { lengthSchema, type Weight, weightSchema } from '@/shared/types/quantity';
 
-import { convert, formatNumber, formatQuantity, parseNumber } from './quantity';
+import { convert, formatNumber, formatQuantity, parseNumber, formatChange } from './quantity';
 
 describe('convert', () => {
   test('uses the exact factors of the spec', () => {
@@ -59,4 +59,10 @@ test('a quantity only accepts its own units and values above zero', () => {
   expect(weightSchema.safeParse({ value: 165, unit: 'in' }).success).toBe(false);
   expect(lengthSchema.safeParse({ value: 0, unit: 'cm' }).success).toBe(false);
   expect(lengthSchema.safeParse({ value: -3, unit: 'cm' }).success).toBe(false);
+});
+
+test('a change is written with its sign, unless it rounds to zero', () => {
+  expect(formatChange(0.34, 'en', 1)).toBe('+0.3');
+  expect(formatChange(-0.34, 'es', 1)).toBe('−0,3');
+  expect(formatChange(-0.04, 'en', 1)).toBe('0');
 });

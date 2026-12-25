@@ -85,17 +85,18 @@ They turn green when complete and go back to gray at the start of the next month
 
 ### 5.3 Summary
 
-A selector changes the period: **week, month, quarter or year**. These mean the last 7, 30, 90 or 365 days.
+A selector changes the period: **week, month, quarter or year**. These mean the last 7, 30, 90 or 365 days, including today. It starts on week each time the app opens.
 
 | Metric | What it shows |
 |---|---|
-| Weight | Highest, lowest and trend |
+| Weight | Average, lowest, highest and trend |
 | Calories | Daily average |
 | Protein | Daily average |
 | Sleep | Nightly average |
 | Steps | Daily average |
 
-- **Trend:** how much weight goes up or down per week, based on the line that best fits every entry in the period. It needs at least 4 days with a weight.
+- **Trend:** how much weight goes up or down per week, based on the line that best fits every entry in the period. It needs at least 4 days with a weight, and says so when there are fewer.
+- **Weight** is shown in the preferred unit.
 - **Averages:** use only the days with an entry. An empty day does not count as zero.
 
 **Home is done when:**

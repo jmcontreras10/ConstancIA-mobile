@@ -30,6 +30,6 @@ export const colors = { light, dark };
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
 
-export const fontSizes = { caption: 11, small: 14, body: 16, title: 28 };
+export const fontSizes = { caption: 11, small: 14, body: 16, heading: 20, title: 28 };
 
 export const radii = { md: 12, full: 999 };
