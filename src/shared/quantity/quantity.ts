@@ -19,6 +19,17 @@ export function parseNumber(text: string): number | null {
   return Number(trimmed.replace(',', '.'));
 }
 
+/** Reads a number without decimals. A point is not accepted, so 10.000 is never read as 10. */
+export function parseWhole(text: string): number | null {
+  const trimmed = text.trim();
+  return /^\d+$/.test(trimmed) ? Number(trimmed) : null;
+}
+
+/** Writes a whole number to be read, not edited, such as 10,000 or 10.000. */
+export function formatWhole(value: number, language: string): string {
+  return new Intl.NumberFormat(language, { maximumFractionDigits: 0 }).format(value);
+}
+
 /** Writes a number the way the language does, such as 74.5 or 74,5. */
 export function formatNumber(value: number, language: string, maxDecimals = 10): string {
   return new Intl.NumberFormat(language, {

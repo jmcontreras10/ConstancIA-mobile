@@ -6,8 +6,51 @@
     "progress": "Progress",
     "profile": "Profile"
   },
-  "home": {
-    "empty": "Your day will appear here."
+  "log": {
+    "weight": {
+      "name": "Weight",
+      "time": "On waking up",
+      "hint": "Best fasted and after using the bathroom."
+    },
+    "sleep": {
+      "name": "Sleep",
+      "time": "In the morning"
+    },
+    "nutrition": {
+      "name": "Nutrition",
+      "time": "After your last meal",
+      "hint": "You can save only one and add the other later.",
+      "kcalMissing": "Calories missing",
+      "proteinMissing": "Protein missing"
+    },
+    "steps": {
+      "name": "Steps",
+      "time": "In the evening"
+    },
+    "pending": "Not logged · {{time}}",
+    "date": "Date",
+    "yesterday": "Yesterday",
+    "save": "Save",
+    "savedDay": "Saved for {{date}}.",
+    "removedDay": "Removed from {{date}}.",
+    "removeHint": "Saving it empty removes this entry.",
+    "fields": {
+      "weight": "Body weight",
+      "sleep": "Time slept",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "kcal": "Calories (kcal)",
+      "proteinG": "Protein (g)",
+      "steps": "Steps of the day"
+    },
+    "errors": {
+      "empty": "Enter a value to save.",
+      "weight": "Enter a weight from {{min}} to {{max}} {{unit}}.",
+      "sleep": "Enter from 1 minute to 24 hours, with minutes from 0 to 59.",
+      "kcal": "Enter a whole number from {{min}} to {{max}}.",
+      "proteinG": "Enter a whole number from {{min}} to {{max}}.",
+      "steps": "Enter a whole number from {{min}} to {{max}}."
+    }
   },
   "plan": {
     "empty": "Your training plans will appear here."
@@ -51,5 +94,11 @@
     "saveMessage": "Something went wrong. Try again.",
     "load": "Your data could not be opened.",
     "retry": "Try again"
+  },
+  "navigation": {
+    "back": "Back"
+  },
+  "keyboard": {
+    "close": "Close the keyboard"
   }
 }
