@@ -1,41 +1,36 @@
-import { useId } from 'react';
-import { Platform, StyleSheet, TextInput, type TextInputProps } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
 
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
-
-import { KeyboardBar } from './KeyboardBar';
 
 type Props = Omit<TextInputProps, 'style'> & { invalid?: boolean; grow?: boolean };
 
 /** `grow` makes it fill the free space of its row. */
 export function TextBox({ invalid = false, grow = false, multiline, ...props }: Props) {
   const { colors, isDark } = useTheme();
-  const barId = useId();
-  const isIos = Platform.OS === 'ios';
+  const { t } = useTranslation();
 
   return (
-    <>
-      <TextInput
-        {...props}
-        inputAccessoryViewID={isIos ? barId : undefined}
-        multiline={multiline}
-        keyboardAppearance={isDark ? 'dark' : 'light'}
-        placeholderTextColor={colors.textMuted}
-        selectionColor={colors.accent}
-        style={[
-          styles.box,
-          grow && styles.grow,
-          multiline && styles.multiline,
-          {
-            color: colors.text,
-            backgroundColor: colors.surface,
-            borderColor: invalid ? colors.error : colors.border,
-          },
-        ]}
-      />
-      {isIos ? <KeyboardBar id={barId} /> : null}
-    </>
+    <TextInput
+      {...props}
+      // iOS shows its own bar with this button above the number pads, which have no return key.
+      inputAccessoryViewButtonLabel={t('date.done')}
+      multiline={multiline}
+      keyboardAppearance={isDark ? 'dark' : 'light'}
+      placeholderTextColor={colors.textMuted}
+      selectionColor={colors.accent}
+      style={[
+        styles.box,
+        grow && styles.grow,
+        multiline && styles.multiline,
+        {
+          color: colors.text,
+          backgroundColor: colors.surface,
+          borderColor: invalid ? colors.error : colors.border,
+        },
+      ]}
+    />
   );
 }
 

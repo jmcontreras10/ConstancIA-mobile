@@ -38,6 +38,13 @@ export function formatNumber(value: number, language: string, maxDecimals = 10):
   }).format(value);
 }
 
+/** Writes how much something changed, with its sign, such as +0.3 or −0.3. */
+export function formatChange(value: number, language: string, maxDecimals: number): string {
+  const text = formatNumber(Math.abs(value), language, maxDecimals);
+  if (text === '0') return text;
+  return `${value > 0 ? '+' : '−'}${text}`;
+}
+
 export function formatQuantity(quantity: Quantity, language: string, maxDecimals?: number) {
   return `${formatNumber(quantity.value, language, maxDecimals)} ${quantity.unit}`;
 }

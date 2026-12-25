@@ -6,9 +6,20 @@ import { profileRepo } from '@/shared/repositories/profileRepo';
 import { useLiveData } from '@/shared/repositories/useLiveData';
 import { units } from '@/shared/types/quantity';
 
+import { firstDay, type Period } from './summary';
+
 /** What is saved for a day, always up to date. */
 export function useDayLog(day: LocalDay) {
   const read = useCallback(() => dailyLogsRepo.get(day), [day]);
+  return useLiveData(dailyLogsRepo.table, read);
+}
+
+/** Every day logged in the period that ends today, always up to date. */
+export function usePeriodLogs(period: Period, today: LocalDay) {
+  const read = useCallback(
+    () => dailyLogsRepo.between(firstDay(period, today), today),
+    [period, today],
+  );
   return useLiveData(dailyLogsRepo.table, read);
 }
 

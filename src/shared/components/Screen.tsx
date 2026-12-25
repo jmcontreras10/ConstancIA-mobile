@@ -26,7 +26,6 @@ export function Screen({ title, children, onBack }: Props) {
     >
       <ScrollView
         automaticallyAdjustKeyboardInsets
-        // Not "interactive": dragging the keyboard together with KeyboardBar freezes the app.
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.content}

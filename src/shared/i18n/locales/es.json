@@ -52,6 +52,20 @@
       "steps": "Escribe un número entero de {{min}} a {{max}}."
     }
   },
+  "summary": {
+    "title": "Resumen",
+    "period": "Periodo",
+    "week": "Semana",
+    "month": "Mes",
+    "quarter": "Trimestre",
+    "year": "Año",
+    "kcal": "Calorías",
+    "proteinG": "Proteína",
+    "range": "{{lowest}} a {{highest}} {{unit}}",
+    "perWeek": "{{change}} {{unit}} por semana",
+    "noData": "Sin datos",
+    "note": "Promedio de los días que registraste."
+  },
   "plan": {
     "empty": "Aquí verás tus planes de entrenamiento."
   },
@@ -97,8 +111,5 @@
   },
   "navigation": {
     "back": "Volver"
-  },
-  "keyboard": {
-    "close": "Cerrar el teclado"
   }
 }

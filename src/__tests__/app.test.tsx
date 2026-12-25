@@ -1,5 +1,5 @@
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
-import { Alert, Keyboard, StyleSheet, useColorScheme } from 'react-native';
+import { Alert, StyleSheet, useColorScheme } from 'react-native';
 
 import { i18n, resources } from '@/shared/i18n';
 import { getDatabase } from '@/shared/repositories/database';
@@ -126,7 +126,7 @@ describe('with a saved profile', () => {
     ['Train', en.train.empty],
     ['Progress', en.progress.empty],
     ['Profile', en.profile.language],
-    ['Home', en.log.steps.name],
+    ['Home', en.log.steps.time],
   ])('opens %s from the bottom bar', async (name, text) => {
     await openApp('Home');
     if (name === 'Home') await fireEvent.press(tab('Plan'));
@@ -153,7 +153,7 @@ describe('with a saved profile', () => {
     expect(screen.queryByRole('button', { name: es.profile.save })).toBeNull();
     expect(await profileRepo.get()).toEqual({ ...before, language: 'es' });
     await fireEvent.press(tab(es.tabs.home));
-    expect(await screen.findByText(es.log.steps.name)).toBeOnTheScreen();
+    expect(await screen.findByRole('button', { name: es.log.steps.name })).toBeOnTheScreen();
     for (const key of ['plan', 'train', 'progress'] as const) {
       await fireEvent.press(tab(es.tabs[key]));
       expect(heading(es.tabs[key])).toBeOnTheScreen();
@@ -186,21 +186,13 @@ describe('with a saved profile', () => {
     });
   });
 
-  test('the keyboard can be closed from any field without changing it', async () => {
-    const dismiss = jest.spyOn(Keyboard, 'dismiss');
+  test('the number pad has a button to close it', async () => {
     await openApp('Home');
     await fireEvent.press(tab('Profile'));
 
-    for (const label of [en.profile.name, en.profile.height, en.profile.description]) {
-      const { inputAccessoryViewID } = (await screen.findByLabelText(label)).props;
-      const bars = screen.getAllByRole('button', { name: en.keyboard.close });
-      expect(inputAccessoryViewID).toBeTruthy();
-      expect(bars).toHaveLength(3);
-      await fireEvent.press(bars[0]);
-    }
-
-    expect(dismiss).toHaveBeenCalledTimes(3);
-    expect(screen.queryByRole('button', { name: en.profile.save })).toBeNull();
+    const { inputAccessoryViewButtonLabel } = (await screen.findByLabelText(en.profile.height))
+      .props;
+    expect(inputAccessoryViewButtonLabel).toBe(en.date.done);
   });
 
   test('Profile does not save an empty name', async () => {

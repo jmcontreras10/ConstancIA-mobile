@@ -26,6 +26,18 @@ export const dailyLogsRepo = {
   table: 'dailyLogs',
   get,
 
+  /** Every day with something saved between the two, both included, from oldest to newest. */
+  async between(from: LocalDay, to: LocalDay): Promise<DailyLog[]> {
+    const db = await getDatabase();
+    const rows = await db.getAllAsync<{ doc: string }>(
+      `SELECT doc FROM dailyLogs WHERE json_extract(doc, '$.date') BETWEEN ? AND ?
+       ORDER BY json_extract(doc, '$.date')`,
+      from,
+      to,
+    );
+    return rows.map((row) => JSON.parse(row.doc) as DailyLog);
+  },
+
   /** The weight of the most recent day that has one. */
   async lastWeight(): Promise<Weight | null> {
     const db = await getDatabase();

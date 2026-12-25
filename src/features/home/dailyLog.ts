@@ -36,6 +36,10 @@ export function isLogged(item: LogItem, log: DailyLog | null): boolean {
   return log?.nutrition?.kcal !== undefined && log.nutrition.proteinG !== undefined;
 }
 
+export function formatSleep(minutes: number): string {
+  return `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+}
+
 /** What is saved, ready to show. Null when that day has nothing for the row. */
 export function savedText(item: LogItem, log: DailyLog | null, language: Language) {
   if (!log) return null;
@@ -45,9 +49,7 @@ export function savedText(item: LogItem, log: DailyLog | null, language: Languag
     case 'weight':
       return weight ? formatQuantity(weight, language) : null;
     case 'sleep':
-      return sleepMinutes === undefined
-        ? null
-        : `${Math.floor(sleepMinutes / 60)} h ${sleepMinutes % 60} min`;
+      return sleepMinutes === undefined ? null : formatSleep(sleepMinutes);
     case 'nutrition': {
       const parts = [];
       if (nutrition?.kcal !== undefined)

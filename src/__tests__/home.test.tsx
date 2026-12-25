@@ -1,4 +1,4 @@
-import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 import { Alert, AppState, StyleSheet } from 'react-native';
 
 import { i18n, resources } from '@/shared/i18n';
@@ -16,7 +16,7 @@ jest.mock('@react-native-community/datetimepicker', () => {
   };
 });
 
-const { log, date, tabs, errors } = resources.en.translation;
+const { log, summary, date, tabs, errors } = resources.en.translation;
 
 const monday = '2026-11-30';
 const wednesday = '2026-12-02';
@@ -28,8 +28,8 @@ const row = (item: 'weight' | 'sleep' | 'nutrition' | 'steps') =>
 const field = (name: string) => screen.findByLabelText(name);
 
 async function expectRow(item: Parameters<typeof row>[0], text: string, color: string) {
-  await row(item);
-  const status = await screen.findByText(text);
+  // Only inside the row: the summary can show the same value.
+  const status = await within(await row(item)).findByText(text);
   expect(StyleSheet.flatten(status.props.style).color).toBe(color);
 }
 const expectGreen = (item: Parameters<typeof row>[0], text: string) =>
@@ -282,4 +282,49 @@ test('a form opened at 11:58 p.m. and saved at 12:01 a.m. keeps its day', async 
   expect((await dailyLogsRepo.get(thursday))?.steps).toBe(9500);
   expect(await dailyLogsRepo.get('2026-12-04')).toBeNull();
   await expectGray('steps');
+});
+
+describe('summary', () => {
+  test('averages only the logged days, and changes with the period', async () => {
+    await dailyLogsRepo.update('2026-12-01', { nutrition: { proteinG: 120 } });
+    await dailyLogsRepo.update('2026-11-27', { nutrition: { proteinG: 140 }, steps: 9000 });
+    await dailyLogsRepo.update('2026-11-26', { nutrition: { proteinG: 400 }, steps: 1000 });
+    await openHome();
+
+    expect(await screen.findByText('130 g')).toBeOnTheScreen();
+    expect(screen.getByText('9,000')).toBeOnTheScreen();
+    // Weight, calories and sleep.
+    expect(screen.getAllByText(summary.noData)).toHaveLength(3);
+
+    await fireEvent.press(screen.getByRole('radio', { name: summary.month }));
+
+    expect(await screen.findByText('220 g')).toBeOnTheScreen();
+    expect(screen.getByText('5,000')).toBeOnTheScreen();
+  });
+
+  test('the weight is in the preferred unit, with a trend from the first one', async () => {
+    await dailyLogsRepo.update('2026-12-02', { weight: { value: 74, unit: 'kg' } });
+    await openHome();
+    expect(await screen.findByText('0 kg per week')).toBeOnTheScreen();
+
+    await act(() => dailyLogsRepo.update(thursday, { weight: { value: 165, unit: 'lb' } }));
+
+    expect(await screen.findByText('74.4 kg')).toBeOnTheScreen();
+    expect(screen.getByText('74 to 74.8 kg')).toBeOnTheScreen();
+    expect(screen.getByText('+5.9 kg per week')).toBeOnTheScreen();
+
+    await act(() => profileRepo.update({ preferredUnits: { weight: 'lb', length: 'in' } }));
+
+    expect(await screen.findByText('163.1 to 165 lb')).toBeOnTheScreen();
+  });
+
+  test('saving or correcting an entry updates it', async () => {
+    await openHome();
+    await fireEvent.press(await row('sleep'));
+    await fireEvent.changeText(await field(log.fields.hours), '8');
+    await save();
+
+    // Once in the checklist and once in the summary.
+    await waitFor(() => expect(screen.getAllByText('8 h 0 min')).toHaveLength(2));
+  });
 });
