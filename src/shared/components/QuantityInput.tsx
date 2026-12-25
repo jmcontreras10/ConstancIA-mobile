@@ -17,11 +17,12 @@ type Props<K extends keyof typeof units> = {
   /** Changing the unit never changes the number: it says what the number means. */
   onChangeUnit: (unit: (typeof units)[K][number]) => void;
   error?: string;
+  placeholder?: string;
 };
 
 /** The only input for weights and lengths: a number with its unit next to it. */
 export function QuantityInput<K extends keyof typeof units>(props: Props<K>) {
-  const { kind, label, text, unit, onChangeText, onChangeUnit, error } = props;
+  const { kind, label, text, unit, onChangeText, onChangeUnit, error, placeholder } = props;
   const { t } = useTranslation();
 
   return (
@@ -32,6 +33,7 @@ export function QuantityInput<K extends keyof typeof units>(props: Props<K>) {
           accessibilityLabel={label}
           inputMode="decimal"
           value={text}
+          placeholder={placeholder}
           onChangeText={onChangeText}
           invalid={Boolean(error)}
         />

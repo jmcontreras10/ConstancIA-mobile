@@ -1,9 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useState } from 'react';
+import { memo, useDeferredValue, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ChipSelector } from '@/shared/components/ChipSelector';
+import { LinkButton } from '@/shared/components/LinkButton';
 import { LoadError } from '@/shared/components/LoadError';
 import { TextBox } from '@/shared/components/TextBox';
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
@@ -17,18 +18,21 @@ type Props = {
   onPick: (exercise: ListedExercise) => void;
   /** What was searched and the chosen group, to start the new exercise with them. */
   onCreate: (name: string, group: MuscleGroup | null) => void;
+  /** Opens what the exercise is, without choosing it. */
+  onDetails: (exercise: ListedExercise) => void;
 };
 
 /** The only way to find an exercise: by name, by muscle group, or creating it. */
-export function ExercisePicker({ onPick, onCreate }: Props) {
+export function ExercisePicker({ onPick, onCreate, onDetails }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { status, exercises, reload } = useExercises();
   const [search, setSearch] = useState('');
   const [group, setGroup] = useState<MuscleGroup | null>(null);
+  // The list waits for the text, so drawing it never makes the box lose letters typed fast.
+  const listed = useDeferredValue(search);
 
   const name = search.trim();
-  const found = searchExercises(exercises, search, group);
   const exists = exercises.some((exercise) => simplify(exercise.name) === simplify(name));
 
   if (status === 'error') return <LoadError onRetry={() => void reload()} />;
@@ -65,44 +69,68 @@ export function ExercisePicker({ onPick, onCreate }: Props) {
         names={t('exercises.groups', { returnObjects: true })}
         noneName={t('exercises.all')}
       />
-      {found.length > 0 ? (
-        <View style={[styles.group, { backgroundColor: colors.surface }]}>
-          {found.map((exercise, index) => (
-            <ExerciseRow
-              key={exercise.id}
-              exercise={exercise}
-              first={index === 0}
-              onPress={() => onPick(exercise)}
-            />
-          ))}
-        </View>
-      ) : (
-        <Text style={[styles.message, { color: colors.textMuted }]}>
-          {group
-            ? t('exercises.noResultsInGroup', { group: t(`exercises.groups.${group}`) })
-            : t('exercises.noResults')}
-        </Text>
-      )}
+      <Results
+        exercises={exercises}
+        search={listed}
+        group={group}
+        onPick={onPick}
+        onDetails={onDetails}
+      />
       {name && !exists ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('exercises.create', { name })}
+        <LinkButton
+          icon="add"
+          title={t('exercises.create', { name })}
           onPress={() => onCreate(name, group)}
-          style={({ pressed }) => [styles.create, pressed && styles.pressed]}
-        >
-          <Ionicons name="add" size={22} color={colors.accent} />
-          <Text style={[styles.createName, { color: colors.accent }]}>
-            {t('exercises.create', { name })}
-          </Text>
-        </Pressable>
+        />
       ) : null}
     </View>
   );
 }
 
-type RowProps = { exercise: ListedExercise; first: boolean; onPress: () => void };
+type ResultsProps = Pick<Props, 'onPick' | 'onDetails'> & {
+  exercises: ListedExercise[];
+  search: string;
+  group: MuscleGroup | null;
+};
 
-function ExerciseRow({ exercise, first, onPress }: RowProps) {
+const Results = memo(function Results(props: ResultsProps) {
+  const { exercises, search, group, onPick, onDetails } = props;
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const found = searchExercises(exercises, search, group);
+
+  if (found.length === 0) {
+    return (
+      <Text style={[styles.message, { color: colors.textMuted }]}>
+        {group
+          ? t('exercises.noResultsInGroup', { group: t(`exercises.groups.${group}`) })
+          : t('exercises.noResults')}
+      </Text>
+    );
+  }
+  return (
+    <View style={[styles.group, { backgroundColor: colors.surface }]}>
+      {found.map((exercise, index) => (
+        <ExerciseRow
+          key={exercise.id}
+          exercise={exercise}
+          first={index === 0}
+          onPress={() => onPick(exercise)}
+          onDetails={() => onDetails(exercise)}
+        />
+      ))}
+    </View>
+  );
+});
+
+type RowProps = {
+  exercise: ListedExercise;
+  first: boolean;
+  onPress: () => void;
+  onDetails: () => void;
+};
+
+function ExerciseRow({ exercise, first, onPress, onDetails }: RowProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { name, muscleGroup, own } = exercise;
@@ -112,23 +140,27 @@ function ExerciseRow({ exercise, first, onPress }: RowProps) {
   ].filter(Boolean);
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={name}
-      accessibilityValue={{ text: details.join(' · ') }}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.row,
-        !first && [styles.divider, { borderColor: colors.border }],
-        pressed && styles.pressed,
-      ]}
-    >
-      <View style={styles.texts}>
+    <View style={[styles.row, !first && [styles.divider, { borderColor: colors.border }]]}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={name}
+        accessibilityValue={{ text: details.join(' · ') }}
+        onPress={onPress}
+        style={({ pressed }) => [styles.texts, pressed && styles.pressed]}
+      >
         <Text style={[styles.name, { color: colors.text }]}>{name}</Text>
         <Text style={[styles.details, { color: colors.textMuted }]}>{details.join(' · ')}</Text>
-      </View>
-      <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
-    </Pressable>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t('exercises.details', { name })}
+        hitSlop={spacing.sm}
+        onPress={onDetails}
+        style={({ pressed }) => [styles.info, pressed && styles.pressed]}
+      >
+        <Ionicons name="information-circle-outline" size={24} color={colors.textMuted} />
+      </Pressable>
+    </View>
   );
 }
 
@@ -137,19 +169,16 @@ const iconSize = 20;
 const styles = StyleSheet.create({
   picker: { gap: spacing.md },
   icon: { position: 'absolute', left: spacing.md, top: 0, bottom: 0, justifyContent: 'center' },
-  create: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44 },
-  createName: { flexShrink: 1, fontSize: fontSizes.body, fontWeight: '600' },
   group: { borderRadius: radii.md, paddingHorizontal: spacing.md },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    minHeight: 64,
-    paddingVertical: spacing.sm,
   },
   divider: { borderTopWidth: StyleSheet.hairlineWidth },
   pressed: { opacity: 0.6 },
-  texts: { flex: 1 },
+  texts: { flex: 1, minHeight: 64, justifyContent: 'center', paddingVertical: spacing.sm },
+  info: { minHeight: 44, justifyContent: 'center' },
   name: { fontSize: fontSizes.body, fontWeight: '600' },
   details: { fontSize: fontSizes.small },
   message: { fontSize: fontSizes.body },

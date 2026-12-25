@@ -12,11 +12,12 @@ const es = resources.es.translation.exercises;
 
 const onPick = jest.fn();
 const onCreate = jest.fn();
+const onDetails = jest.fn();
 const button = (name: string) => screen.getByRole('button', { name });
 const type = (text: string) => fireEvent.changeText(screen.getByLabelText(exercises.search), text);
 
 async function openPicker() {
-  await render(<ExercisePicker onPick={onPick} onCreate={onCreate} />);
+  await render(<ExercisePicker onPick={onPick} onCreate={onCreate} onDetails={onDetails} />);
   await screen.findByLabelText(exercises.search);
 }
 
@@ -34,6 +35,10 @@ test('searches by name, filters by muscle group and gives the chosen one', async
   expect(screen.queryByRole('button', { name: 'Squat' })).toBeNull();
   await fireEvent.press(button('Dumbbell row'));
   expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ id: 'dumbbell-row' }));
+
+  await fireEvent.press(button('Details: Dumbbell row'));
+  expect(onDetails).toHaveBeenCalledWith(expect.objectContaining({ id: 'dumbbell-row' }));
+  expect(onPick).toHaveBeenCalledTimes(1);
 
   await fireEvent.press(screen.getByRole('radio', { name: exercises.groups.cardio }));
   expect(button('Rowing machine')).toBeOnTheScreen();

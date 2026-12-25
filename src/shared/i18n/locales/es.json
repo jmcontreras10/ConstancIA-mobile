@@ -107,10 +107,77 @@
       "calves": "Pantorrillas",
       "abs": "Abdomen",
       "cardio": "Cardio"
-    }
+    },
+    "details": "Detalles: {{name}}"
   },
   "train": {
-    "empty": "Aquí empezarás tus entrenamientos."
+    "start": "Empezar un entrenamiento libre",
+    "earlier": "Registrar un día anterior",
+    "earlierDay": "Día del entrenamiento",
+    "startEarlier": "Registrar este día",
+    "intro": "Añade ejercicios sobre la marcha. No necesitas un plan.",
+    "unfinished": "Entrenamiento sin terminar",
+    "sets_one": "{{count}} serie",
+    "sets_other": "{{count}} series",
+    "noSets": "Sin series",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "continue": "Continuar",
+    "finishAndStart": "Terminar y empezar otro",
+    "discard": "Descartar entrenamiento",
+    "discardMessage": "Se borrarán sus series. No se puede deshacer.",
+    "cancel": "Cancelar"
+  },
+  "workout": {
+    "title": "Entrenamiento libre",
+    "finish": "Terminar",
+    "empty": "Añade tu primer ejercicio para empezar.",
+    "add": "Añadir ejercicio",
+    "exercises": "Ejercicios",
+    "position": "Ejercicio {{number}} de {{total}}",
+    "options": "Opciones",
+    "details": "Ver el ejercicio",
+    "remove": "Quitar del entrenamiento",
+    "removeMessage": "Se borrarán sus series guardadas.",
+    "method": "Se cuenta por",
+    "methods": {
+      "reps": "Reps",
+      "time": "Tiempo"
+    },
+    "perSide": "Por lado",
+    "perSideInfo": "¿Qué es Por lado?",
+    "perSideHelp": "Actívalo si el peso es de un solo lado. Con una mancuerna de 20 kg en cada mano, escribe 20 y actívalo.",
+    "perSideNote": "Es solo una etiqueta: el número que escribes nunca cambia.",
+    "set": "Serie {{number}}",
+    "editSet": "Corregir la serie {{number}}",
+    "saveSet": "Guardar serie",
+    "saveChanges": "Guardar cambios",
+    "deleteSet": "Borrar serie",
+    "weight": "Peso (opcional)",
+    "noWeight": "Sin peso",
+    "reps": "Reps",
+    "time": "Tiempo",
+    "minutes": "Minutos",
+    "seconds": "Segundos",
+    "done": {
+      "reps_one": "{{count}} rep",
+      "reps_other": "{{count}} reps",
+      "weightReps": "{{weight}} × {{reps}}",
+      "weightTime": "{{time}} con {{weight}}",
+      "perSide": "{{weight}} por lado"
+    },
+    "comment": "Comentario",
+    "addComment": "Añadir un comentario",
+    "saveComment": "Guardar comentario",
+    "name": "Nombre (opcional)",
+    "note": "Nota (opcional)",
+    "nothing": "No hay series guardadas, así que no hay nada que terminar.",
+    "leftOut": "Los ejercicios sin series no se guardan.",
+    "errors": {
+      "weight": "Escribe un peso de hasta {{max}} {{unit}}, o 0 si no hay.",
+      "reps": "Escribe las reps que hiciste, de 1 a 1000.",
+      "time": "Escribe un tiempo de hasta 24 horas, con segundos de 0 a 59."
+    }
   },
   "progress": {
     "empty": "Aquí verás tu progreso."

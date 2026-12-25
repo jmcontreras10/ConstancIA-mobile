@@ -8,6 +8,8 @@ export type ListedExercise = {
   description?: string;
   muscleGroup?: MuscleGroup;
   link?: string;
+  /** Usually done for a time instead of reps. */
+  timed: boolean;
   /** Created by the user, so it can be edited. */
   own: boolean;
 };
@@ -23,12 +25,13 @@ export function simplify(text: string): string {
 }
 
 function catalogExercises({ exercises }: Catalog, language: Language): ListedExercise[] {
-  return exercises.map(({ _id, name, description, muscleGroup, link }) => ({
+  return exercises.map(({ _id, name, description, muscleGroup, link, timed }) => ({
     id: _id,
     name: name[language],
     description: description[language],
     muscleGroup,
     link,
+    timed: timed ?? muscleGroup === 'cardio',
     own: false,
   }));
 }
@@ -41,7 +44,12 @@ export function listExercises(
 ): ListedExercise[] {
   return [
     ...catalogExercises(catalog, language),
-    ...own.map(({ _id, ...values }) => ({ id: _id, ...values, own: true })),
+    ...own.map(({ _id, ...values }) => ({
+      id: _id,
+      ...values,
+      timed: values.muscleGroup === 'cardio',
+      own: true,
+    })),
   ].sort((a, b) => a.name.localeCompare(b.name, language));
 }
 

@@ -16,9 +16,13 @@ From Train, the user starts a free workout, adds exercises, logs every set and s
 - Save each set as it is logged, and resume an unfinished workout.
 - Add a simple Finish that saves the workout and returns to Train.
 
-## To settle first
+## Settled
 
-What the weight box shows when a set starts (16). See section 7 of [ARCHITECTURE.md](../ARCHITECTURE.md).
+- **What the weight box shows when a set starts (16):** the last weight in gray, accepted by saving the set.
+- **Reps or time:** cardio and planks start with time, the rest with reps, or as it was the last time. It can be changed until the first set is saved.
+- **Weight:** optional in every exercise.
+- **Screen:** one exercise at a time, with a drawer to jump to any other. The progress bar is for planned workouts, in milestone 10.
+- **An unfinished workout** can be finished as it is while starting another one, in one tap.
 
 ## Not in this milestone
 
@@ -35,15 +39,15 @@ What the weight box shows when a set starts (16). See section 7 of [ARCHITECTURE
 
 From the spec:
 
-- [ ] A free workout can be done and saved without any plan.
-- [ ] In a free workout, typing "row" in the exercise picker finds "Dumbbell row", and it can be added.
-- [ ] A plank set can be saved as 45 seconds with 10 kg, or as 45 seconds with no weight.
-- [ ] Tapping the info icon explains Per side without leaving the workout.
-- [ ] If the app is closed mid-workout, the logged sets are kept.
-- [ ] In the same workout I can do one set in kg and another in lb.
+- [x] A free workout can be done and saved without any plan.
+- [x] In a free workout, typing "row" in the exercise picker finds "Dumbbell row", and it can be added.
+- [x] A plank set can be saved as 45 seconds with 10 kg, or as 45 seconds with no weight.
+- [x] Tapping the info icon explains Per side without leaving the workout.
+- [x] If the app is closed mid-workout, the logged sets are kept.
+- [x] In the same workout I can do one set in kg and another in lb.
 
 Also:
 
-- [ ] Only one workout can be in progress at a time.
+- [x] Only one workout can be in progress at a time.
 
 Then stop and wait for the review. Do not start the next milestone.

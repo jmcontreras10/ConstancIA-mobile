@@ -10,6 +10,7 @@ From Train, the user picks a session of the active plan and logs it with the pla
 
 - Start a workout from a plan session, showing when each session was last done.
 - Show the planned reps or time next to the boxes.
+- Show a progress bar with the exercises done out of the planned ones. Exercises added that day also count.
 - Add, skip or replace an exercise for that day only.
 - Show planned next to done in the history.
 

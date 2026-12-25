@@ -611,7 +611,8 @@
       "description": {
         "en": "Hold the body in a straight line, resting on the forearms and toes.",
         "es": "Mantén el cuerpo en línea recta, apoyado en los antebrazos y las puntas de los pies."
-      }
+      },
+      "timed": true
     },
     {
       "_id": "side-plank",
@@ -623,7 +624,8 @@
       "description": {
         "en": "Hold the body in a straight line on its side, resting on one forearm.",
         "es": "Mantén el cuerpo en línea recta de lado, apoyado en un antebrazo."
-      }
+      },
+      "timed": true
     },
     {
       "_id": "hanging-leg-raise",
