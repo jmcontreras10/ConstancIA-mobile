@@ -112,9 +112,7 @@ function WeightTile({ weight, unit }: { weight: WeightSummary | null; unit: Weig
             })}
           </Text>
           <Text style={[styles.small, styles.right, { color: colors.textMuted }]}>
-            {weight.perWeek === null
-              ? t('summary.noTrend')
-              : t('summary.perWeek', { change: formatChange(weight.perWeek, language, 1), unit })}
+            {t('summary.perWeek', { change: formatChange(weight.perWeek, language, 1), unit })}
           </Text>
         </View>
       ) : null}

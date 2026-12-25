@@ -32,6 +32,6 @@ From the spec:
 
 Also:
 
-- [x] The weight trend appears only with at least 4 days of weight in the period.
+- [x] The weight trend appears from the first weight in the period, as 0 until there is a second day.
 
 Then stop and wait for the review. Do not start the next milestone.

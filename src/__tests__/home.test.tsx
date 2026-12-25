@@ -302,14 +302,16 @@ describe('summary', () => {
     expect(screen.getByText('5,000')).toBeOnTheScreen();
   });
 
-  test('the weight is in the preferred unit, and the trend needs 4 days', async () => {
+  test('the weight is in the preferred unit, with a trend from the first one', async () => {
     await dailyLogsRepo.update('2026-12-02', { weight: { value: 74, unit: 'kg' } });
-    await dailyLogsRepo.update(thursday, { weight: { value: 165, unit: 'lb' } });
     await openHome();
+    expect(await screen.findByText('0 kg per week')).toBeOnTheScreen();
+
+    await act(() => dailyLogsRepo.update(thursday, { weight: { value: 165, unit: 'lb' } }));
 
     expect(await screen.findByText('74.4 kg')).toBeOnTheScreen();
     expect(screen.getByText('74 to 74.8 kg')).toBeOnTheScreen();
-    expect(screen.getByText(summary.noTrend)).toBeOnTheScreen();
+    expect(screen.getByText('+5.9 kg per week')).toBeOnTheScreen();
 
     await act(() => profileRepo.update({ preferredUnits: { weight: 'lb', length: 'in' } }));
 

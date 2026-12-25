@@ -66,7 +66,7 @@ test('the trend is the change per week, whatever days are missing', () => {
     ['2026-12-11', 74],
   ]);
   expect(weeklyTrend(losing)).toBeCloseTo(-0.7, 10);
-  expect(weeklyTrend(losing.slice(0, 3))).toBeNull();
+  expect(weeklyTrend(losing.slice(0, 2))).toBeCloseTo(-0.7, 10);
 
   // Best fit of 70, 72, 71, 73 on consecutive days: 0.8 a day.
   const uneven = points([
@@ -78,13 +78,8 @@ test('the trend is the change per week, whatever days are missing', () => {
   expect(weeklyTrend(uneven)).toBeCloseTo(5.6, 10);
 });
 
-test('the summary has a trend only from 4 days of weight', () => {
-  const logs = [
-    day('2026-12-01', kg(74)),
-    day('2026-12-02', kg(74)),
-    day('2026-12-03', kg(74)),
-    day('2026-12-04', { steps: 100 }),
-  ];
-  expect(summarize(logs, 'kg').weight?.perWeek).toBeNull();
-  expect(summarize([...logs, day('2026-12-05', kg(74))], 'kg').weight?.perWeek).toBe(0);
+test('the summary has a trend from the first weight', () => {
+  const first = day('2026-12-01', kg(75));
+  expect(summarize([first], 'kg').weight?.perWeek).toBe(0);
+  expect(summarize([first, day('2026-12-08', kg(74))], 'kg').weight?.perWeek).toBeCloseTo(-1, 10);
 });

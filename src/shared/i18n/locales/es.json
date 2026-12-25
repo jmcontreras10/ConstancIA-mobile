@@ -63,7 +63,6 @@
     "proteinG": "Proteína",
     "range": "{{lowest}} a {{highest}} {{unit}}",
     "perWeek": "{{change}} {{unit}} por semana",
-    "noTrend": "Tendencia: requiere 4 días",
     "noData": "Sin datos",
     "note": "Promedio de los días que registraste."
   },

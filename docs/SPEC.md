@@ -95,7 +95,7 @@ A selector changes the period: **week, month, quarter or year**. These mean the 
 | Sleep | Nightly average |
 | Steps | Daily average |
 
-- **Trend:** how much weight goes up or down per week, based on the line that best fits every entry in the period. It needs at least 4 days with a weight, and says so when there are fewer.
+- **Trend:** how much weight goes up or down per week, based on the line that best fits every entry in the period. It appears from the first weight, as 0 until there is a second day to compare.
 - **Weight** is shown in the preferred unit.
 - **Averages:** use only the days with an entry. An empty day does not count as zero.
 

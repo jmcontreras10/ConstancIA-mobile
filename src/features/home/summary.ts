@@ -20,11 +20,12 @@ export function average(values: number[]): number | null {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
-const trendMinimumDays = 4;
-
-/** How much the value changes per week, following the line that best fits every day. */
-export function weeklyTrend(points: { day: LocalDay; value: number }[]): number | null {
-  if (points.length < trendMinimumDays) return null;
+/**
+ * How much the value changes per week, following the line that best fits every day.
+ * A single day has no change yet, so it is 0.
+ */
+export function weeklyTrend(points: { day: LocalDay; value: number }[]): number {
+  if (points.length < 2) return 0;
 
   const xs = points.map(({ day }) => daysBetween(points[0].day, day));
   const meanX = average(xs)!;
@@ -42,8 +43,7 @@ export type WeightSummary = {
   average: number;
   lowest: number;
   highest: number;
-  /** Null with fewer than 4 days. */
-  perWeek: number | null;
+  perWeek: number;
 };
 
 /** The weights are in `unit`. A metric nobody logged is null. */
