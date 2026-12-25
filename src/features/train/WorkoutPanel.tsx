@@ -2,14 +2,13 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/shared/components/Button';
 import { useExercises } from '@/shared/exercises/useExercises';
 import { useSave } from '@/shared/repositories/useSave';
 import { workoutsRepo } from '@/shared/repositories/workoutsRepo';
-import { fontSizes, radii, spacing } from '@/shared/theme/theme';
+import { fontSizes, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import type { Workout } from '@/shared/types/workout';
 
@@ -68,51 +67,32 @@ export function WorkoutPanel({ workout, onClose }: Props) {
         <View>
           {done.map(({ exerciseId, sets }) => {
             const name = exercises.find(({ id }) => id === exerciseId)?.name ?? '';
-            const onRemove = () => askToRemove(exerciseId, name);
             return (
-              <ReanimatedSwipeable
-                key={exerciseId}
-                friction={2}
-                overshootRight={false}
-                renderRightActions={() => (
-                  // Screen readers remove it with the action of the row, without swiping.
-                  <Pressable
-                    accessibilityElementsHidden
-                    importantForAccessibility="no-hide-descendants"
-                    onPress={onRemove}
-                    style={styles.remove}
-                  >
-                    <Text style={[styles.name, { color: colors.error }]}>
-                      {t('workout.remove')}
-                    </Text>
-                  </Pressable>
-                )}
-              >
+              <View key={exerciseId} style={styles.row}>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={name}
                   accessibilityValue={{ text: texts.sets(sets.length) }}
-                  accessibilityActions={[{ name: 'remove', label: t('workout.remove') }]}
-                  onAccessibilityAction={onRemove}
                   onPress={() => {
                     open(exerciseId);
                     onClose();
                   }}
-                  // Never see-through: the button to remove it is behind.
-                  style={({ pressed }) => [
-                    styles.row,
-                    { backgroundColor: pressed ? colors.surface : colors.background },
-                  ]}
+                  style={({ pressed }) => [styles.exercise, pressed && styles.pressed]}
                 >
-                  <View style={styles.texts}>
-                    <Text style={[styles.name, { color: colors.text }]}>{name}</Text>
-                    <Text style={[styles.small, { color: colors.textMuted }]}>
-                      {texts.sets(sets.length)}
-                    </Text>
-                  </View>
-                  <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+                  <Text style={[styles.name, { color: colors.text }]}>{name}</Text>
+                  <Text style={[styles.small, { color: colors.textMuted }]}>
+                    {texts.sets(sets.length)}
+                  </Text>
                 </Pressable>
-              </ReanimatedSwipeable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('workout.removeNamed', { name })}
+                  onPress={() => askToRemove(exerciseId, name)}
+                  style={({ pressed }) => [styles.remove, pressed && styles.pressed]}
+                >
+                  <Ionicons name="trash-outline" size={22} color={colors.error} />
+                </Pressable>
+              </View>
             );
           })}
         </View>
@@ -137,16 +117,11 @@ const styles = StyleSheet.create({
   texts: { flex: 1, gap: spacing.xs },
   title: { fontSize: fontSizes.heading, fontWeight: '700' },
   small: { fontSize: fontSizes.small },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    minHeight: 64,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderRadius: radii.md,
-  },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  exercise: { flex: 1, minHeight: 64, justifyContent: 'center', gap: spacing.xs },
+  pressed: { opacity: 0.6 },
   name: { fontSize: fontSizes.body, fontWeight: '600' },
-  remove: { justifyContent: 'center', paddingHorizontal: spacing.md },
+  // Large enough to never open the exercise by mistake.
+  remove: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   footer: { padding: spacing.md, borderTopWidth: StyleSheet.hairlineWidth },
 });

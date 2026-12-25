@@ -211,7 +211,7 @@ The date defaults to today, but an earlier day can be chosen to log something th
 
 **An unfinished workout never gets in the way.** If there is one, Train shows its date and its sets, with three options:
 
-- **Continue** goes back to it.
+- **Continue** goes back to it, to its exercise picker.
 - **Finish and start another** saves it with whatever it has and starts a new one, in one tap.
 - **Discard** deletes it, after asking.
 
@@ -223,7 +223,7 @@ The date defaults to today, but an earlier day can be chosen to log something th
 - **One exercise at a time.** The screen shows a single exercise, with its saved sets and the boxes of the next one. A free workout has no progress bar, because it grows as it is done and has no total to reach.
 - **The exercise picker is the main screen of a free workout.** The user chooses an exercise, logs its sets, and **Finish exercise** goes back to the picker, clean and ready for the next one. A set that is written but not saved is saved too. The exercises already done have a check and their number of sets, and tapping one goes back to it.
 - **An exercise joins the workout with its first saved set.** Before that, going back returns to the picker as it was left, with nothing to undo.
-- **The list of the workout** opens only from the picker, with a button at the top right that says how many exercises there are, such as "Workout · 2", or by swiping from the right edge. It is a side panel with every exercise and its number of sets. From it the user goes back to any exercise, removes one by swiping it, or finishes the workout.
+- **The list of the workout** opens only from the picker, with a button at the top right that says how many exercises there are, such as "Workout · 2", or by swiping from the right edge. It is a side panel with every exercise and its number of sets. From it the user goes back to any exercise, removes one with its trash button, or finishes the workout.
 - **Reps or time in a free workout:** cardio and planks start with time, and the rest with reps. If the exercise was done before, it starts as it was the last time. It can be changed while it has no sets.
 - **Suggestions in gray:** the boxes show the values of the previous set. For the first one, they show those of the first set of the last time. Saving with a box empty accepts its suggestion. Typing 0 as the weight saves the set with no weight.
 - A saved set can be corrected or removed by tapping it. An exercise leaves the workout with its last set, and choosing one that is already there goes to it.

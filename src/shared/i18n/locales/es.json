@@ -140,6 +140,7 @@
     "listTitle": "Tu entrenamiento",
     "close": "Cerrar",
     "remove": "Quitar",
+    "removeNamed": "Quitar {{name}}",
     "count_one": "{{count}} ejercicio",
     "count_other": "{{count}} ejercicios",
     "removeTitle": "¿Quitar {{name}}?",

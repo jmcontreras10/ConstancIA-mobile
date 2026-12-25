@@ -210,12 +210,11 @@ test('finishing an exercise saves the set that is written, or says what is missi
   ]);
 });
 
-test('continues where it was, and discards only after asking', async () => {
+test('continues in the picker, and discards only after asking', async () => {
   await begin(today, [squat]);
   await open('/train');
   await press(train.continue);
-  await savedSet(1, '60 kg × 5');
-  await press(workout.finishExercise);
+  await header(workout.add);
   await press('Workout · 1');
   await press(workout.finish);
   await press(train.discard);
@@ -268,9 +267,8 @@ test('the side panel goes back to any exercise, and removes one after asking', a
   await press(workout.finishExercise);
   await header(workout.add);
 
-  await fireEvent(await inPanel('1 set'), 'accessibilityAction', {
-    nativeEvent: { actionName: 'remove' },
-  });
+  await press('Workout · 2');
+  await press('Remove Plank');
   expect((await workoutsRepo.inProgress())?.exercises).toHaveLength(2);
   await answer(workout.remove);
   expect(await screen.findByText('Today · 1 set')).toBeOnTheScreen();

@@ -140,6 +140,7 @@
     "listTitle": "Your workout",
     "close": "Close",
     "remove": "Remove",
+    "removeNamed": "Remove {{name}}",
     "count_one": "{{count}} exercise",
     "count_other": "{{count}} exercises",
     "removeTitle": "Remove {{name}}?",

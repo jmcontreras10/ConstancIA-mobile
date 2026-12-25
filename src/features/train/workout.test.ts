@@ -1,6 +1,6 @@
 import type { Workout } from '@/shared/types/workout';
 
-import { addSet, exerciseToOpen, finishWorkout, removeSet } from './workout';
+import { addSet, finishWorkout, removeSet } from './workout';
 
 const at = (day: number, hour: number) => new Date(2026, 11, day, hour);
 
@@ -51,10 +51,4 @@ test('a workout logged on another day has no finish time', () => {
 
 test('there is nothing to finish without sets', () => {
   expect(finishWorkout(workout, at(1, 20))).toBeNull();
-});
-
-test('goes back to the last exercise', () => {
-  const plank = { exerciseId: 'plank', perSide: false };
-  expect(exerciseToOpen(addSet(logged, plank, { seconds: 45 }, at(1, 19)))).toBe('plank');
-  expect(exerciseToOpen(workout)).toBeUndefined();
 });

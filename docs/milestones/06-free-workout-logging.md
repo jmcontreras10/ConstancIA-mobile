@@ -35,7 +35,7 @@ From Train, the user starts a free workout, adds exercises, logs every set and s
 2. Log a short workout with one set in kg and another in lb.
 3. Add a plank with and without weight.
 4. Choose an exercise, change your mind before saving a set, and choose another one.
-5. Finish the exercise, open the list from the picker, go back to an earlier exercise, and remove one by swiping it.
+5. Finish the exercise, open the list from the picker, go back to an earlier exercise, and remove one with its trash button.
 6. Force-close the app halfway, reopen it and continue.
 
 ## Done when

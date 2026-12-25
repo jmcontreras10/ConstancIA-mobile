@@ -83,8 +83,3 @@ export function finishWorkout(
     exercises,
   };
 }
-
-/** The exercise to go back to: the last one of the list. */
-export function exerciseToOpen({ exercises }: Workout): string | undefined {
-  return exercises.at(-1)?.exerciseId;
-}

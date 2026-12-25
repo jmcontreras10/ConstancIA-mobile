@@ -20,7 +20,7 @@ import type { Workout } from '@/shared/types/workout';
 import { useDiscard } from './useDiscard';
 import { useWorkout } from './useWorkout';
 import { useWorkoutTexts } from './useWorkoutTexts';
-import { countSets, exerciseToOpen, finishWorkout } from './workout';
+import { countSets, finishWorkout } from './workout';
 
 export function TrainScreen() {
   const { t } = useTranslation();
@@ -100,12 +100,7 @@ function Unfinished({ workout }: { workout: Workout }) {
           {`${texts.day(workout.date)} · ${texts.sets(countSets(workout))}`}
         </Text>
       </View>
-      <Button
-        title={t('train.continue')}
-        onPress={() =>
-          router.navigate({ pathname: '/workout', params: { exercise: exerciseToOpen(workout) } })
-        }
-      />
+      <Button title={t('train.continue')} onPress={() => router.navigate('/workout')} />
       <Button secondary title={t('train.finishAndStart')} onPress={() => void finishAndStart()} />
       <View style={styles.discard}>
         <LinkButton destructive title={t('train.discard')} onPress={discard} />
