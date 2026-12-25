@@ -35,7 +35,7 @@ async function expectRow(item: Parameters<typeof row>[0], text: string, color: s
 const expectGreen = (item: Parameters<typeof row>[0], text: string) =>
   expectRow(item, text, colors.light.success);
 const expectGray = (item: Parameters<typeof row>[0]) =>
-  expectRow(item, `Not logged · ${log[item].time}`, colors.light.textMuted);
+  expectRow(item, log[item].time, colors.light.textMuted);
 
 async function save() {
   await fireEvent.press(button(log.save));
@@ -141,7 +141,8 @@ test('nutrition stays gray with one value, and the other can be added later', as
   await fireEvent.press(await row('nutrition'));
   await fireEvent.changeText(await field(log.fields.kcal), '2300');
   await save();
-  await expectRow('nutrition', '2,300 kcal · protein missing', colors.light.textMuted);
+  await expectRow('nutrition', '2,300 kcal', colors.light.textMuted);
+  expect(screen.getByText(log.nutrition.proteinMissing)).toBeOnTheScreen();
 
   await fireEvent.press(await row('nutrition'));
   expect((await field(log.fields.kcal)).props.value).toBe('2300');

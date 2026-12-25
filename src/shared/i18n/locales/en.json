@@ -9,23 +9,23 @@
   "log": {
     "weight": {
       "name": "Weight",
-      "time": "on waking up",
+      "time": "On waking up",
       "hint": "Best fasted and after using the bathroom."
     },
     "sleep": {
       "name": "Sleep",
-      "time": "in the morning"
+      "time": "In the morning"
     },
     "nutrition": {
       "name": "Nutrition",
-      "time": "after your last meal",
+      "time": "After your last meal",
       "hint": "You can save only one and add the other later.",
-      "kcalMissing": "calories missing",
-      "proteinMissing": "protein missing"
+      "kcalMissing": "Calories missing",
+      "proteinMissing": "Protein missing"
     },
     "steps": {
       "name": "Steps",
-      "time": "in the evening"
+      "time": "In the evening"
     },
     "pending": "Not logged · {{time}}",
     "date": "Date",

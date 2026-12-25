@@ -56,7 +56,7 @@ It has three parts, from top to bottom: today, this month and the summary.
 
 ### 5.1 Today
 
-A single-column checklist with four rows, one per item. Each row shows its name, its status and an arrow. Tapping a row opens a full-screen form.
+A single-column checklist with four rows, one per item. The rows form one group. Each one shows an icon, its name, its status and an arrow, which becomes a check once it is logged. Tapping a row opens a full-screen form.
 
 | Row | What is logged | Suggested time |
 |---|---|---|

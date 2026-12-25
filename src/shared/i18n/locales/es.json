@@ -9,23 +9,23 @@
   "log": {
     "weight": {
       "name": "Peso",
-      "time": "al despertar",
+      "time": "Al despertar",
       "hint": "Mejor en ayunas y después de ir al baño."
     },
     "sleep": {
       "name": "Sueño",
-      "time": "en la mañana"
+      "time": "En la mañana"
     },
     "nutrition": {
       "name": "Nutrición",
-      "time": "después de tu última comida",
+      "time": "Tras la última comida",
       "hint": "Puedes guardar solo uno y agregar el otro después.",
-      "kcalMissing": "faltan calorías",
-      "proteinMissing": "falta proteína"
+      "kcalMissing": "Faltan calorías",
+      "proteinMissing": "Falta proteína"
     },
     "steps": {
       "name": "Pasos",
-      "time": "en la noche"
+      "time": "En la noche"
     },
     "pending": "Sin registrar · {{time}}",
     "date": "Fecha",

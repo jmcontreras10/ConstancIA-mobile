@@ -6,7 +6,7 @@ import { Screen } from '@/shared/components/Screen';
 import { formatLocalDay, type LocalDay } from '@/shared/dates/localDay';
 import { useToday } from '@/shared/dates/useToday';
 import { useLanguage } from '@/shared/i18n';
-import { fontSizes, spacing } from '@/shared/theme/theme';
+import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
 import { ChecklistRow } from './ChecklistRow';
@@ -34,14 +34,19 @@ function Checklist({ day }: { day: LocalDay }) {
     <View style={styles.list}>
       <Text style={[styles.day, { color: colors.textMuted }]}>{formatLocalDay(day, language)}</Text>
       {status === 'error' ? <LoadError onRetry={() => void reload()} /> : null}
-      {status === 'ready'
-        ? logItems.map((item) => <ChecklistRow key={item} item={item} log={log} />)
-        : null}
+      {status === 'ready' ? (
+        <View style={[styles.group, { backgroundColor: colors.surface }]}>
+          {logItems.map((item, index) => (
+            <ChecklistRow key={item} item={item} log={log} first={index === 0} />
+          ))}
+        </View>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   list: { gap: spacing.md },
+  group: { borderRadius: radii.md, paddingHorizontal: spacing.md },
   day: { fontSize: fontSizes.body },
 });
