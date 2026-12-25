@@ -1,5 +1,5 @@
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
-import { Alert, StyleSheet, useColorScheme } from 'react-native';
+import { Alert, Keyboard, StyleSheet, useColorScheme } from 'react-native';
 
 import { i18n, resources } from '@/shared/i18n';
 import { getDatabase } from '@/shared/repositories/database';
@@ -184,6 +184,23 @@ describe('with a saved profile', () => {
       height: { value: 70, unit: 'in' },
       description: 'Back to training',
     });
+  });
+
+  test('the keyboard can be closed from any field without changing it', async () => {
+    const dismiss = jest.spyOn(Keyboard, 'dismiss');
+    await openApp('Home');
+    await fireEvent.press(tab('Profile'));
+
+    for (const label of [en.profile.name, en.profile.height, en.profile.description]) {
+      const { inputAccessoryViewID } = (await screen.findByLabelText(label)).props;
+      const bars = screen.getAllByRole('button', { name: en.keyboard.close });
+      expect(inputAccessoryViewID).toBeTruthy();
+      expect(bars).toHaveLength(3);
+      await fireEvent.press(bars[0]);
+    }
+
+    expect(dismiss).toHaveBeenCalledTimes(3);
+    expect(screen.queryByRole('button', { name: en.profile.save })).toBeNull();
   });
 
   test('Profile does not save an empty name', async () => {

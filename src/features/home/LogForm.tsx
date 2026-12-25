@@ -116,9 +116,6 @@ export function LogForm({ item, day, log, unit, onSaved }: Props) {
       ) : null}
       {item === 'steps' ? wholeNumber('steps') : null}
 
-      {item === 'weight' || item === 'nutrition' ? (
-        <Text style={[styles.note, { color: colors.textMuted }]}>{t(`log.${item}.hint`)}</Text>
-      ) : null}
       {removing ? (
         <Text style={[styles.note, { color: colors.textMuted }]}>{t('log.removeHint')}</Text>
       ) : null}
@@ -128,6 +125,9 @@ export function LogForm({ item, day, log, unit, onSaved }: Props) {
         </Text>
       ) : null}
       <Button title={t('log.save')} onPress={() => void onSave()} />
+      {item === 'weight' || item === 'nutrition' ? (
+        <Text style={[styles.note, { color: colors.textMuted }]}>{t(`log.${item}.hint`)}</Text>
+      ) : null}
     </View>
   );
 }
