@@ -9,6 +9,7 @@ From Train, the user starts a free workout, adds exercises, logs every set and s
 ## Build
 
 - Start a free workout, for today or an earlier day.
+- Open the exercise picker of milestone 5 to add an exercise, create one, or edit one the user created. This is the first place where it can be seen.
 - Log each set in its own row: weight and reps, or time and optional weight.
 - Add Per side with its info icon, and the comment for each exercise.
 - Add the optional name and note.
@@ -25,9 +26,10 @@ What the weight box shows when a set starts (16). See section 7 of [ARCHITECTURE
 
 ## Review on the phone
 
-1. Log a short workout with one set in kg and another in lb.
-2. Add a plank with and without weight.
-3. Force-close the app halfway, reopen it and continue.
+1. In the picker, search "row", filter by Cardio, and create and edit an exercise. Repeat in Spanish.
+2. Log a short workout with one set in kg and another in lb.
+3. Add a plank with and without weight.
+4. Force-close the app halfway, reopen it and continue.
 
 ## Done when
 

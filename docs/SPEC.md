@@ -141,14 +141,18 @@ The app comes with a starter list of exercises. Each one has:
 
 - **Name.**
 - **Description.**
-- **Muscle group**, for filtering the list.
-- **Link to a video or image** (optional). Opening it requires an internet connection.
+- **Muscle group**, for filtering the list. One per exercise: chest, back, shoulders, biceps, triceps, quads, hamstrings, glutes, calves, abs or cardio.
+- **Link to a video or image** (optional). Opening it requires an internet connection. The starter exercises have none for now.
 
-Users can also create their own, with a required name and everything else optional. Two exercises cannot share a name, so that an exercise's history is not split.
+Users can also create their own, with a required name and everything else optional. Two exercises cannot share a name, so that an exercise's history is not split. Capitals, accents and extra spaces do not make a name different, and a starter exercise's name is taken in both languages.
+
+The exercises have no section of their own. They are reached only through the picker, while logging a free workout or creating a plan. An exercise with no muscle group appears only when the list is not filtered.
+
+**Catalog.** The starter exercises form a catalog with a version. The app includes one, so it works with no connection, and a future server can send a newer one that adds exercises or corrects them. An update never removes an exercise, because workouts and plans may point to it, and never touches the ones the user created. If it brings a name the user already had, both stay, each with its history.
 
 The starter list also has **cardio**, such as running, swimming and cycling. These use the Time method and have their own Cardio group in the filter. Distance is not logged in the demo.
 
-**Exercise picker.** One reusable component finds or creates an exercise. It searches by name as the user types, can filter by muscle group, and offers to create the exercise if it does not exist. The same component is used when creating a plan, in a free workout and when adding an exercise during a planned one.
+**Exercise picker.** One reusable component finds or creates an exercise. It searches by name as the user types, without caring about capitals or accents, can filter by muscle group, and offers to create the exercise if it does not exist. The same component is used when creating a plan, in a free workout and when adding an exercise during a planned one.
 
 ### 6.4 How each exercise is counted
 
@@ -328,7 +332,8 @@ Information is modeled as **documents**, MongoDB style. In the local app, those 
 | `dailyLogs` | Day | Weight, sleep, calories, protein and steps |
 | `measurements` | Day measured | Each value with its type, side and unit |
 | `photos` | Photo | Date, pose and file name |
-| `exercises` | Exercise | Name, description, muscle group, link and whether the user created it |
+| `exercises` | Exercise the user created | Name, description, muscle group and link |
+| `catalog` | Only one | The last catalog received, with its version and its exercises in every language. Empty until there is a server: the one included in the app is used |
 | `plans` | Plan | Dates, status, goals, and sessions with their exercises |
 | `workouts` | Workout | What was done: exercises, sets and comments, with a reference to the plan session if there was one |
 
@@ -437,7 +442,7 @@ A workout that follows the plan above. It points to the plan and its session, an
 - **An exercise appears once in each session,** so `exerciseId` is enough to match what was planned with what was done.
 - **A replacement remembers what it replaced:** the exercise done also stores `replacesExerciseId`. A skipped exercise is simply missing from the workout.
 - **Start and finish times:** a workout stores `startedAt` and `finishedAt`, the exact date and time of each, in UTC. The duration in minutes is calculated from them. A workout logged for an earlier day leaves both out, because the real times are not known.
-- **Identifiers** are generated on the phone and are unique (UUID). They are shortened in the examples.
+- **Identifiers** are generated on the phone and are unique (UUID). They are shortened in the examples. Starter exercises have a fixed one instead, such as `dumbbell-row`, which never changes.
 - **Dates** are `YYYY-MM-DD` text using the local day, so a late-night entry does not move to another day.
 - **Calculated values are not stored.** Averages, trend, records, total load, workout duration and goal progress come from the entries.
 - **Photos** are stored as files on the phone. The document holds only the file name.
@@ -562,8 +567,8 @@ The app is internationalized (i18n) from the first version. It supports English 
 | Closed plan | No | It can only be viewed |
 | Workout in progress | Yes | While training |
 | Finished workout | Yes | From History, to fix a weight or a rep |
-| Exercises the user created | Yes | From the exercise list |
-| Starter exercises | No | They come with the app |
+| Exercises the user created | Yes | From the exercise picker |
+| Starter exercises | No | They come in the catalog |
 | Profile, language and preferred units | Yes | From Profile |
 
 ### 12.2 Changing an active plan
