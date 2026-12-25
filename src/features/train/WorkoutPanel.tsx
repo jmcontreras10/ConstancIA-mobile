@@ -98,10 +98,10 @@ export function WorkoutPanel({ workout, onClose }: Props) {
                     open(exerciseId);
                     onClose();
                   }}
+                  // Never see-through: the button to remove it is behind.
                   style={({ pressed }) => [
                     styles.row,
-                    { backgroundColor: colors.background },
-                    pressed && styles.pressed,
+                    { backgroundColor: pressed ? colors.surface : colors.background },
                   ]}
                 >
                   <View style={styles.texts}>
@@ -146,7 +146,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     borderRadius: radii.md,
   },
-  pressed: { opacity: 0.6 },
   name: { fontSize: fontSizes.body, fontWeight: '600' },
   remove: { justifyContent: 'center', paddingHorizontal: spacing.md },
   footer: { padding: spacing.md, borderTopWidth: StyleSheet.hairlineWidth },
