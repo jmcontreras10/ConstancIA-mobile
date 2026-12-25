@@ -69,6 +69,47 @@
   "plan": {
     "empty": "Aquí verás tus planes de entrenamiento."
   },
+  "exercises": {
+    "title": "Ejercicios",
+    "search": "Buscar",
+    "groupFilter": "Grupo muscular",
+    "all": "Todos",
+    "yours": "Creado por ti",
+    "noResults": "No hay ejercicios con esa búsqueda.",
+    "noResultsInGroup": "No hay ejercicios con esa búsqueda en {{group}}.",
+    "create": "Crear «{{name}}»",
+    "new": "Nuevo ejercicio",
+    "edit": "Editar",
+    "editTitle": "Editar ejercicio",
+    "save": "Guardar",
+    "openLink": "Abrir enlace",
+    "linkFailed": "No se pudo abrir el enlace.",
+    "noGroup": "Ninguno",
+    "fields": {
+      "name": "Nombre",
+      "description": "Descripción (opcional)",
+      "muscleGroup": "Grupo muscular (opcional)",
+      "link": "Enlace a un video o imagen (opcional)"
+    },
+    "errors": {
+      "name": "Escribe un nombre.",
+      "taken": "Este ejercicio ya existe: {{name}}.",
+      "link": "Escribe una dirección web, como https://example.com."
+    },
+    "groups": {
+      "chest": "Pecho",
+      "back": "Espalda",
+      "shoulders": "Hombros",
+      "biceps": "Bíceps",
+      "triceps": "Tríceps",
+      "quads": "Cuádriceps",
+      "hamstrings": "Femorales",
+      "glutes": "Glúteos",
+      "calves": "Pantorrillas",
+      "abs": "Abdomen",
+      "cardio": "Cardio"
+    }
+  },
   "train": {
     "empty": "Aquí empezarás tus entrenamientos."
   },

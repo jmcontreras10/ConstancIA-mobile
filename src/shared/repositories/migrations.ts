@@ -14,6 +14,7 @@ export const migrations: Migration[] = [
       CREATE TABLE dailyLogs (id TEXT PRIMARY KEY NOT NULL, doc TEXT NOT NULL);
       CREATE UNIQUE INDEX dailyLogsByDate ON dailyLogs (json_extract(doc, '$.date'));
     `),
+  (db) => db.execAsync('CREATE TABLE exercises (id TEXT PRIMARY KEY NOT NULL, doc TEXT NOT NULL)'),
 ];
 
 /** The version is saved with each step, so a failed step is undone and tried again next time. */

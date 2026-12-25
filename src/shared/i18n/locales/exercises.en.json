@@ -1,0 +1,254 @@
+{
+  "bench-press": {
+    "name": "Bench press",
+    "description": "Lie on a flat bench, lower the bar to the middle of the chest and press it up."
+  },
+  "incline-dumbbell-press": {
+    "name": "Incline dumbbell press",
+    "description": "On a bench at about 30 degrees, press the dumbbells up from the sides of the chest."
+  },
+  "dumbbell-fly": {
+    "name": "Dumbbell fly",
+    "description": "Lying on a bench, open the arms with the elbows slightly bent and bring them back together."
+  },
+  "push-up": {
+    "name": "Push-up",
+    "description": "With the body in a straight line, lower the chest close to the floor and push back up."
+  },
+  "chest-press-machine": {
+    "name": "Chest press machine",
+    "description": "Seated with the back against the pad, push the handles forward without locking the elbows."
+  },
+  "cable-crossover": {
+    "name": "Cable crossover",
+    "description": "Standing between two pulleys, bring the hands together in front of the chest."
+  },
+  "pull-up": {
+    "name": "Pull-up",
+    "description": "Hang from a bar and pull until the chin passes it, then lower with control."
+  },
+  "lat-pulldown": {
+    "name": "Lat pulldown",
+    "description": "Seated at the machine, pull the bar down to the upper chest and let it rise slowly."
+  },
+  "barbell-row": {
+    "name": "Barbell row",
+    "description": "Leaning forward with a straight back, pull the bar to the abdomen."
+  },
+  "dumbbell-row": {
+    "name": "Dumbbell row",
+    "description": "With one hand and one knee on a bench, pull the dumbbell to the hip."
+  },
+  "seated-cable-row": {
+    "name": "Seated cable row",
+    "description": "Seated with a straight back, pull the handle to the abdomen and bring the shoulder blades together."
+  },
+  "deadlift": {
+    "name": "Deadlift",
+    "description": "Lift the bar from the floor by extending the hips and knees, with a straight back."
+  },
+  "overhead-press": {
+    "name": "Overhead press",
+    "description": "Standing, press the bar from the shoulders until the arms are straight overhead."
+  },
+  "dumbbell-shoulder-press": {
+    "name": "Dumbbell shoulder press",
+    "description": "Seated, press the dumbbells up from shoulder height."
+  },
+  "lateral-raise": {
+    "name": "Lateral raise",
+    "description": "Raise the dumbbells to the sides up to shoulder height, with the elbows slightly bent."
+  },
+  "front-raise": {
+    "name": "Front raise",
+    "description": "Raise the dumbbells in front of the body up to shoulder height."
+  },
+  "reverse-fly": {
+    "name": "Reverse fly",
+    "description": "Leaning forward with a straight back, open the arms to the sides to work the rear shoulder."
+  },
+  "face-pull": {
+    "name": "Face pull",
+    "description": "With a rope on a high pulley, pull toward the face with the elbows high."
+  },
+  "barbell-curl": {
+    "name": "Barbell curl",
+    "description": "Standing, bend the elbows to raise the bar without swinging the body."
+  },
+  "dumbbell-curl": {
+    "name": "Dumbbell curl",
+    "description": "Raise the dumbbells by bending the elbows, turning the palms up."
+  },
+  "hammer-curl": {
+    "name": "Hammer curl",
+    "description": "Raise the dumbbells with the palms facing each other the whole time."
+  },
+  "preacher-curl": {
+    "name": "Preacher curl",
+    "description": "With the arms resting on the angled pad, raise the bar and lower it slowly."
+  },
+  "cable-curl": {
+    "name": "Cable curl",
+    "description": "Facing a low pulley, raise the bar by bending only the elbows."
+  },
+  "triceps-pushdown": {
+    "name": "Triceps pushdown",
+    "description": "At a high pulley, push the bar down until the arms are straight, with the elbows still."
+  },
+  "overhead-triceps-extension": {
+    "name": "Overhead triceps extension",
+    "description": "Hold a dumbbell overhead, lower it behind the head and straighten the arms."
+  },
+  "skull-crusher": {
+    "name": "Skull crusher",
+    "description": "Lying on a bench, lower the bar toward the forehead and straighten the arms."
+  },
+  "close-grip-bench-press": {
+    "name": "Close-grip bench press",
+    "description": "A bench press with the hands at shoulder width and the elbows close to the body."
+  },
+  "bench-dip": {
+    "name": "Bench dip",
+    "description": "With the hands on a bench behind you, bend the elbows to lower the body and push up."
+  },
+  "squat": {
+    "name": "Squat",
+    "description": "With the bar on the upper back, bend the hips and knees and stand back up."
+  },
+  "front-squat": {
+    "name": "Front squat",
+    "description": "A squat with the bar resting on the front of the shoulders and the torso upright."
+  },
+  "leg-press": {
+    "name": "Leg press",
+    "description": "Push the platform with both feet, without locking the knees at the end."
+  },
+  "leg-extension": {
+    "name": "Leg extension",
+    "description": "Seated at the machine, straighten the knees and lower slowly."
+  },
+  "lunge": {
+    "name": "Lunge",
+    "description": "Step forward and lower until both knees are bent at about 90 degrees."
+  },
+  "bulgarian-split-squat": {
+    "name": "Bulgarian split squat",
+    "description": "With the back foot on a bench, lower and rise with the front leg."
+  },
+  "romanian-deadlift": {
+    "name": "Romanian deadlift",
+    "description": "With the knees slightly bent, push the hips back and lower the bar along the legs."
+  },
+  "lying-leg-curl": {
+    "name": "Lying leg curl",
+    "description": "Lying face down on the machine, bend the knees to bring the heels toward the glutes."
+  },
+  "seated-leg-curl": {
+    "name": "Seated leg curl",
+    "description": "Seated at the machine, bend the knees to push the pad down."
+  },
+  "good-morning": {
+    "name": "Good morning",
+    "description": "With the bar on the upper back, lean forward from the hips with a straight back."
+  },
+  "nordic-curl": {
+    "name": "Nordic curl",
+    "description": "Kneeling with the ankles held, lower the body forward as slowly as possible."
+  },
+  "hip-thrust": {
+    "name": "Hip thrust",
+    "description": "With the upper back on a bench and the bar on the hips, raise the hips until the body is level."
+  },
+  "glute-bridge": {
+    "name": "Glute bridge",
+    "description": "Lying on the back with the feet on the floor, raise the hips and hold for a second."
+  },
+  "cable-kickback": {
+    "name": "Cable kickback",
+    "description": "With the ankle attached to a low pulley, push the leg back without arching the back."
+  },
+  "hip-abduction-machine": {
+    "name": "Hip abduction machine",
+    "description": "Seated at the machine, open the knees against the pads and return slowly."
+  },
+  "step-up": {
+    "name": "Step-up",
+    "description": "Step onto a box with one leg and lower with control."
+  },
+  "standing-calf-raise": {
+    "name": "Standing calf raise",
+    "description": "Standing on the edge of a step, raise the heels and lower them below the step."
+  },
+  "seated-calf-raise": {
+    "name": "Seated calf raise",
+    "description": "Seated with the weight on the knees, raise the heels as high as possible."
+  },
+  "leg-press-calf-raise": {
+    "name": "Leg press calf raise",
+    "description": "With only the balls of the feet on the platform, push it by extending the ankles."
+  },
+  "single-leg-calf-raise": {
+    "name": "Single-leg calf raise",
+    "description": "Raise the heel of one foot while holding on to something for balance."
+  },
+  "donkey-calf-raise": {
+    "name": "Donkey calf raise",
+    "description": "Leaning forward with the hands supported, raise both heels."
+  },
+  "crunch": {
+    "name": "Crunch",
+    "description": "Lying on the back with bent knees, lift the shoulders off the floor."
+  },
+  "plank": {
+    "name": "Plank",
+    "description": "Hold the body in a straight line, resting on the forearms and toes."
+  },
+  "side-plank": {
+    "name": "Side plank",
+    "description": "Hold the body in a straight line on its side, resting on one forearm."
+  },
+  "hanging-leg-raise": {
+    "name": "Hanging leg raise",
+    "description": "Hanging from a bar, raise the legs without swinging."
+  },
+  "russian-twist": {
+    "name": "Russian twist",
+    "description": "Seated and leaning back, turn the torso from side to side."
+  },
+  "cable-crunch": {
+    "name": "Cable crunch",
+    "description": "Kneeling at a high pulley, bring the elbows toward the knees by bending the torso."
+  },
+  "running": {
+    "name": "Running",
+    "description": "Outdoors or on a treadmill."
+  },
+  "walking": {
+    "name": "Walking",
+    "description": "Outdoors or on a treadmill, with an incline if you like."
+  },
+  "cycling": {
+    "name": "Cycling",
+    "description": "On the road or on a stationary bike."
+  },
+  "swimming": {
+    "name": "Swimming",
+    "description": "Any stroke, in a pool or in open water."
+  },
+  "rowing-machine": {
+    "name": "Rowing machine",
+    "description": "Push with the legs first, then pull the handle to the abdomen."
+  },
+  "elliptical": {
+    "name": "Elliptical",
+    "description": "Keep a steady pace and use the arms and legs together."
+  },
+  "jump-rope": {
+    "name": "Jump rope",
+    "description": "Small jumps, turning the rope with the wrists."
+  },
+  "stair-climber": {
+    "name": "Stair climber",
+    "description": "Climb at a steady pace without leaning on the rails."
+  }
+}

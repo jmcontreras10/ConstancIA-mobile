@@ -12,8 +12,8 @@ function textKeys(value: object, prefix = ''): string[] {
 }
 
 test('English and Spanish have the same texts, and none is empty', () => {
-  const english = textKeys(resources.en.translation).sort();
+  const english = textKeys(resources.en).sort();
 
   expect(english.length).toBeGreaterThan(0);
-  expect(textKeys(resources.es.translation).sort()).toEqual(english);
+  expect(textKeys(resources.es).sort()).toEqual(english);
 });

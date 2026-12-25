@@ -41,6 +41,9 @@ export default function RootLayout() {
           <Stack.Protected guard={Boolean(profile)}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="log/[item]" />
+            <Stack.Screen name="exercises/index" />
+            <Stack.Screen name="exercises/[id]" />
+            <Stack.Screen name="exercises/form" />
           </Stack.Protected>
           <Stack.Protected guard={!profile}>
             <Stack.Screen name="onboarding" />

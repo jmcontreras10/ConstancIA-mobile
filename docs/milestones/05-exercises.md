@@ -12,9 +12,9 @@ The exercise picker shows the starter list, searches it, filters it by muscle gr
 - Build the picker as one reusable component: search, muscle group filter and create.
 - Allow editing the exercises the user created. Starter exercises cannot be edited.
 
-## To settle first
+## Settled
 
-Where the exercise list lives (15). The spec mentions it in 12.1 without naming a tab. See section 7 of [ARCHITECTURE.md](../ARCHITECTURE.md).
+The exercise list lives in Plan, with an Exercises button (15). See 6.3 of the spec.
 
 ## Not in this milestone
 
@@ -29,9 +29,9 @@ Where the exercise list lives (15). The spec mentions it in 12.1 without naming 
 
 ## Done when
 
-- [ ] Searching "row" finds "Dumbbell row".
-- [ ] An exercise with a name that already exists is rejected.
-- [ ] A created exercise is still there after reopening the app.
-- [ ] Starter exercises have no way to be edited.
+- [x] Searching "row" finds "Dumbbell row".
+- [x] An exercise with a name that already exists is rejected.
+- [x] A created exercise is still there after reopening the app.
+- [x] Starter exercises have no way to be edited.
 
 Then stop and wait for the review. Do not start the next milestone.

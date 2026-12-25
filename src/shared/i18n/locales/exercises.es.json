@@ -1,0 +1,254 @@
+{
+  "bench-press": {
+    "name": "Press de banca",
+    "description": "Acostado en un banco plano, baja la barra a la mitad del pecho y empújala hacia arriba."
+  },
+  "incline-dumbbell-press": {
+    "name": "Press inclinado con mancuernas",
+    "description": "En un banco a unos 30 grados, empuja las mancuernas hacia arriba desde los lados del pecho."
+  },
+  "dumbbell-fly": {
+    "name": "Aperturas con mancuernas",
+    "description": "Acostado en un banco, abre los brazos con los codos un poco flexionados y vuelve a juntarlos."
+  },
+  "push-up": {
+    "name": "Flexiones",
+    "description": "Con el cuerpo en línea recta, baja el pecho cerca del suelo y empuja para subir."
+  },
+  "chest-press-machine": {
+    "name": "Press de pecho en máquina",
+    "description": "Sentado con la espalda en el respaldo, empuja los agarres al frente sin bloquear los codos."
+  },
+  "cable-crossover": {
+    "name": "Cruce de poleas",
+    "description": "De pie entre dos poleas, junta las manos delante del pecho."
+  },
+  "pull-up": {
+    "name": "Dominadas",
+    "description": "Cuélgate de una barra y sube hasta pasarla con la barbilla, luego baja con control."
+  },
+  "lat-pulldown": {
+    "name": "Jalón al pecho",
+    "description": "Sentado en la máquina, lleva la barra a la parte alta del pecho y deja que suba despacio."
+  },
+  "barbell-row": {
+    "name": "Remo con barra",
+    "description": "Inclinado al frente con la espalda recta, lleva la barra hacia el abdomen."
+  },
+  "dumbbell-row": {
+    "name": "Remo con mancuerna",
+    "description": "Con una mano y una rodilla en un banco, lleva la mancuerna hacia la cadera."
+  },
+  "seated-cable-row": {
+    "name": "Remo sentado en polea",
+    "description": "Sentado con la espalda recta, lleva el agarre al abdomen y junta los omóplatos."
+  },
+  "deadlift": {
+    "name": "Peso muerto",
+    "description": "Levanta la barra del suelo extendiendo la cadera y las rodillas, con la espalda recta."
+  },
+  "overhead-press": {
+    "name": "Press militar",
+    "description": "De pie, empuja la barra desde los hombros hasta estirar los brazos sobre la cabeza."
+  },
+  "dumbbell-shoulder-press": {
+    "name": "Press de hombros con mancuernas",
+    "description": "Sentado, empuja las mancuernas hacia arriba desde la altura de los hombros."
+  },
+  "lateral-raise": {
+    "name": "Elevaciones laterales",
+    "description": "Sube las mancuernas hacia los lados hasta la altura de los hombros, con los codos un poco flexionados."
+  },
+  "front-raise": {
+    "name": "Elevaciones frontales",
+    "description": "Sube las mancuernas por delante del cuerpo hasta la altura de los hombros."
+  },
+  "reverse-fly": {
+    "name": "Aperturas invertidas",
+    "description": "Inclinado al frente con la espalda recta, abre los brazos hacia los lados para trabajar el hombro posterior."
+  },
+  "face-pull": {
+    "name": "Jalón a la cara",
+    "description": "Con una cuerda en la polea alta, tira hacia la cara con los codos altos."
+  },
+  "barbell-curl": {
+    "name": "Curl con barra",
+    "description": "De pie, flexiona los codos para subir la barra sin balancear el cuerpo."
+  },
+  "dumbbell-curl": {
+    "name": "Curl con mancuernas",
+    "description": "Sube las mancuernas flexionando los codos y girando las palmas hacia arriba."
+  },
+  "hammer-curl": {
+    "name": "Curl martillo",
+    "description": "Sube las mancuernas con las palmas enfrentadas todo el tiempo."
+  },
+  "preacher-curl": {
+    "name": "Curl en banco predicador",
+    "description": "Con los brazos apoyados en el banco inclinado, sube la barra y bájala despacio."
+  },
+  "cable-curl": {
+    "name": "Curl en polea",
+    "description": "Frente a una polea baja, sube la barra flexionando solo los codos."
+  },
+  "triceps-pushdown": {
+    "name": "Extensión de tríceps en polea",
+    "description": "En una polea alta, empuja la barra hacia abajo hasta estirar los brazos, sin mover los codos."
+  },
+  "overhead-triceps-extension": {
+    "name": "Extensión de tríceps sobre la cabeza",
+    "description": "Sostén una mancuerna sobre la cabeza, bájala por detrás y estira los brazos."
+  },
+  "skull-crusher": {
+    "name": "Press francés",
+    "description": "Acostado en un banco, baja la barra hacia la frente y estira los brazos."
+  },
+  "close-grip-bench-press": {
+    "name": "Press de banca con agarre cerrado",
+    "description": "Press de banca con las manos al ancho de los hombros y los codos cerca del cuerpo."
+  },
+  "bench-dip": {
+    "name": "Fondos en banco",
+    "description": "Con las manos en un banco detrás de ti, flexiona los codos para bajar el cuerpo y empuja."
+  },
+  "squat": {
+    "name": "Sentadilla",
+    "description": "Con la barra en la parte alta de la espalda, flexiona la cadera y las rodillas y vuelve a subir."
+  },
+  "front-squat": {
+    "name": "Sentadilla frontal",
+    "description": "Sentadilla con la barra apoyada delante de los hombros y el torso erguido."
+  },
+  "leg-press": {
+    "name": "Prensa de piernas",
+    "description": "Empuja la plataforma con ambos pies, sin bloquear las rodillas al final."
+  },
+  "leg-extension": {
+    "name": "Extensión de piernas",
+    "description": "Sentado en la máquina, estira las rodillas y baja despacio."
+  },
+  "lunge": {
+    "name": "Zancadas",
+    "description": "Da un paso al frente y baja hasta flexionar ambas rodillas a unos 90 grados."
+  },
+  "bulgarian-split-squat": {
+    "name": "Sentadilla búlgara",
+    "description": "Con el pie de atrás en un banco, baja y sube con la pierna de adelante."
+  },
+  "romanian-deadlift": {
+    "name": "Peso muerto rumano",
+    "description": "Con las rodillas un poco flexionadas, lleva la cadera hacia atrás y baja la barra pegada a las piernas."
+  },
+  "lying-leg-curl": {
+    "name": "Curl femoral acostado",
+    "description": "Boca abajo en la máquina, flexiona las rodillas para llevar los talones hacia los glúteos."
+  },
+  "seated-leg-curl": {
+    "name": "Curl femoral sentado",
+    "description": "Sentado en la máquina, flexiona las rodillas para empujar el rodillo hacia abajo."
+  },
+  "good-morning": {
+    "name": "Buenos días",
+    "description": "Con la barra en la parte alta de la espalda, inclínate al frente desde la cadera con la espalda recta."
+  },
+  "nordic-curl": {
+    "name": "Curl nórdico",
+    "description": "De rodillas con los tobillos sujetos, baja el cuerpo al frente lo más despacio posible."
+  },
+  "hip-thrust": {
+    "name": "Empuje de cadera",
+    "description": "Con la parte alta de la espalda en un banco y la barra en la cadera, sube la cadera hasta alinear el cuerpo."
+  },
+  "glute-bridge": {
+    "name": "Puente de glúteos",
+    "description": "Boca arriba con los pies en el suelo, sube la cadera y mantén un segundo."
+  },
+  "cable-kickback": {
+    "name": "Patada de glúteo en polea",
+    "description": "Con el tobillo sujeto a una polea baja, lleva la pierna hacia atrás sin arquear la espalda."
+  },
+  "hip-abduction-machine": {
+    "name": "Abducción de cadera en máquina",
+    "description": "Sentado en la máquina, abre las rodillas contra las almohadillas y vuelve despacio."
+  },
+  "step-up": {
+    "name": "Subidas al cajón",
+    "description": "Sube a un cajón con una pierna y baja con control."
+  },
+  "standing-calf-raise": {
+    "name": "Elevación de talones de pie",
+    "description": "De pie en el borde de un escalón, sube los talones y bájalos por debajo del escalón."
+  },
+  "seated-calf-raise": {
+    "name": "Elevación de talones sentado",
+    "description": "Sentado con el peso sobre las rodillas, sube los talones lo más alto posible."
+  },
+  "leg-press-calf-raise": {
+    "name": "Elevación de talones en prensa",
+    "description": "Con solo la punta de los pies en la plataforma, empújala extendiendo los tobillos."
+  },
+  "single-leg-calf-raise": {
+    "name": "Elevación de talón a una pierna",
+    "description": "Sube el talón de un pie mientras te sujetas de algo para mantener el equilibrio."
+  },
+  "donkey-calf-raise": {
+    "name": "Elevación de talones inclinado",
+    "description": "Inclinado al frente con las manos apoyadas, sube ambos talones."
+  },
+  "crunch": {
+    "name": "Abdominales",
+    "description": "Boca arriba con las rodillas flexionadas, despega los hombros del suelo."
+  },
+  "plank": {
+    "name": "Plancha",
+    "description": "Mantén el cuerpo en línea recta, apoyado en los antebrazos y las puntas de los pies."
+  },
+  "side-plank": {
+    "name": "Plancha lateral",
+    "description": "Mantén el cuerpo en línea recta de lado, apoyado en un antebrazo."
+  },
+  "hanging-leg-raise": {
+    "name": "Elevación de piernas colgado",
+    "description": "Colgado de una barra, sube las piernas sin balancearte."
+  },
+  "russian-twist": {
+    "name": "Giros rusos",
+    "description": "Sentado e inclinado hacia atrás, gira el torso de un lado a otro."
+  },
+  "cable-crunch": {
+    "name": "Abdominales en polea",
+    "description": "De rodillas frente a una polea alta, lleva los codos hacia las rodillas flexionando el torso."
+  },
+  "running": {
+    "name": "Correr",
+    "description": "Al aire libre o en cinta."
+  },
+  "walking": {
+    "name": "Caminar",
+    "description": "Al aire libre o en cinta, con inclinación si quieres."
+  },
+  "cycling": {
+    "name": "Ciclismo",
+    "description": "En la calle o en bicicleta estática."
+  },
+  "swimming": {
+    "name": "Natación",
+    "description": "Cualquier estilo, en piscina o en aguas abiertas."
+  },
+  "rowing-machine": {
+    "name": "Máquina de remo",
+    "description": "Empuja primero con las piernas y luego lleva el agarre al abdomen."
+  },
+  "elliptical": {
+    "name": "Elíptica",
+    "description": "Mantén un ritmo constante y usa brazos y piernas a la vez."
+  },
+  "jump-rope": {
+    "name": "Saltar la cuerda",
+    "description": "Saltos pequeños, girando la cuerda con las muñecas."
+  },
+  "stair-climber": {
+    "name": "Escaladora",
+    "description": "Sube a un ritmo constante sin apoyarte en los pasamanos."
+  }
+}

@@ -4,10 +4,13 @@ import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
-type Props = Omit<TextInputProps, 'style'> & { invalid?: boolean; grow?: boolean };
+type Props = Omit<TextInputProps, 'style'> & { invalid?: boolean; grow?: boolean; inset?: number };
 
-/** `grow` makes it fill the free space of its row. */
-export function TextBox({ invalid = false, grow = false, multiline, ...props }: Props) {
+/**
+ * `grow` makes it fill the free space of its row, and `inset` leaves room at the start, such as for
+ * an icon drawn over it.
+ */
+export function TextBox({ invalid = false, grow = false, inset, multiline, ...props }: Props) {
   const { colors, isDark } = useTheme();
   const { t } = useTranslation();
 
@@ -24,6 +27,7 @@ export function TextBox({ invalid = false, grow = false, multiline, ...props }: 
         styles.box,
         grow && styles.grow,
         multiline && styles.multiline,
+        inset !== undefined && { paddingLeft: inset },
         {
           color: colors.text,
           backgroundColor: colors.surface,

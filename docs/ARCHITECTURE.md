@@ -84,6 +84,7 @@ src/
 - **Character:** sober. Plain surfaces, plenty of space, and color only for what matters.
 - **Color:** the Midnight palette, plain grays with a very dark blue as the main color: `#172554` in light and `#A9C1F5` in dark. Green only means "logged", and red only means an error.
 - **Saving in Profile:** the written fields share one Save button, which appears when something changed. The language and the preferred units are saved when tapped.
+- **Exercise list:** in Plan, with an Exercises button. The picker lives in `shared/exercises/`, because Plan and Train use it too.
 - **Light and dark:** both exist from the first milestone and follow the phone's setting. Every screen is reviewed in both.
 - **Spanish:** the app speaks to the user as "tú".
 - **App icon:** a placeholder for now.
@@ -118,7 +119,6 @@ Each choice must be settled before the milestone in the last column starts.
 
 | # | Choice | Proposal | Blocks |
 |---|---|---|---|
-| 15 | Where the exercise list lives | In Plan, with an Exercises button | 5 |
 | 16 | What the weight box shows when a set starts | The last weight in gray, accepted with one tap | 6 |
 | 17 | What happens to a half-created plan if the app closes | It is kept as a draft. This adds a status to the spec | 8 |
 | 18 | Where photos are kept | Only inside the app | 12 |
