@@ -18,11 +18,11 @@ export function ExerciseScreen() {
   const { status, exercises, reload } = useExercises();
   const exercise = exercises.find((one) => one.id === id);
 
-  const close = () => (router.canGoBack() ? router.back() : router.replace('/exercises'));
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const openLink = (link: string) =>
     Linking.openURL(link).catch(() => Alert.alert(t('exercises.linkFailed')));
 
-  if (status === 'ready' && !exercise) return <Redirect href="/exercises" />;
+  if (status === 'ready' && !exercise) return <Redirect href="/" />;
 
   const { name = '', muscleGroup, description, link, own } = exercise ?? {};
   return (

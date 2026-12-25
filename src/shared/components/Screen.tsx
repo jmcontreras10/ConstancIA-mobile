@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -12,12 +12,10 @@ type Props = {
   children: ReactNode;
   /** For a screen opened over the tabs: shows an arrow to leave it. */
   onBack?: () => void;
-  /** A button at the end of the title. The label is for screen readers. */
-  action?: { icon: ComponentProps<typeof Ionicons>['name']; label: string; onPress: () => void };
 };
 
 /** The common frame of every screen: background, safe area and title. */
-export function Screen({ title, children, onBack, action }: Props) {
+export function Screen({ title, children, onBack }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
@@ -47,17 +45,6 @@ export function Screen({ title, children, onBack, action }: Props) {
           <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
             {title}
           </Text>
-          {action ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={action.label}
-              hitSlop={spacing.md}
-              onPress={action.onPress}
-              style={styles.action}
-            >
-              <Ionicons name={action.icon} size={28} color={colors.accent} />
-            </Pressable>
-          ) : null}
         </View>
         {children}
       </ScrollView>
@@ -70,6 +57,5 @@ const styles = StyleSheet.create({
   content: { padding: spacing.lg, gap: spacing.lg },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   back: { marginLeft: -spacing.sm },
-  action: { marginLeft: 'auto' },
   title: { flexShrink: 1, fontSize: fontSizes.title, fontWeight: '700' },
 });

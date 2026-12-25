@@ -4,13 +4,11 @@ import { initReactI18next, useTranslation } from 'react-i18next';
 import { defaultLanguage, type Language } from './languages';
 import en from './locales/en.json';
 import es from './locales/es.json';
-import enExercises from './locales/exercises.en.json';
-import esExercises from './locales/exercises.es.json';
 
 export const resources = {
-  en: { translation: en, exercises: enExercises },
-  es: { translation: es, exercises: esExercises },
-} satisfies Record<Language, { translation: typeof en; exercises: typeof enExercises }>;
+  en: { translation: en },
+  es: { translation: es },
+} satisfies Record<Language, { translation: typeof en }>;
 
 export const i18n = createInstance();
 

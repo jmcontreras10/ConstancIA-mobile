@@ -1,0 +1,761 @@
+{
+  "version": 1,
+  "exercises": [
+    {
+      "_id": "bench-press",
+      "muscleGroup": "chest",
+      "name": {
+        "en": "Bench press",
+        "es": "Press de banca"
+      },
+      "description": {
+        "en": "Lie on a flat bench, lower the bar to the middle of the chest and press it up.",
+        "es": "Acostado en un banco plano, baja la barra a la mitad del pecho y empújala hacia arriba."
+      }
+    },
+    {
+      "_id": "incline-dumbbell-press",
+      "muscleGroup": "chest",
+      "name": {
+        "en": "Incline dumbbell press",
+        "es": "Press inclinado con mancuernas"
+      },
+      "description": {
+        "en": "On a bench at about 30 degrees, press the dumbbells up from the sides of the chest.",
+        "es": "En un banco a unos 30 grados, empuja las mancuernas hacia arriba desde los lados del pecho."
+      }
+    },
+    {
+      "_id": "dumbbell-fly",
+      "muscleGroup": "chest",
+      "name": {
+        "en": "Dumbbell fly",
+        "es": "Aperturas con mancuernas"
+      },
+      "description": {
+        "en": "Lying on a bench, open the arms with the elbows slightly bent and bring them back together.",
+        "es": "Acostado en un banco, abre los brazos con los codos un poco flexionados y vuelve a juntarlos."
+      }
+    },
+    {
+      "_id": "push-up",
+      "muscleGroup": "chest",
+      "name": {
+        "en": "Push-up",
+        "es": "Flexiones"
+      },
+      "description": {
+        "en": "With the body in a straight line, lower the chest close to the floor and push back up.",
+        "es": "Con el cuerpo en línea recta, baja el pecho cerca del suelo y empuja para subir."
+      }
+    },
+    {
+      "_id": "chest-press-machine",
+      "muscleGroup": "chest",
+      "name": {
+        "en": "Chest press machine",
+        "es": "Press de pecho en máquina"
+      },
+      "description": {
+        "en": "Seated with the back against the pad, push the handles forward without locking the elbows.",
+        "es": "Sentado con la espalda en el respaldo, empuja los agarres al frente sin bloquear los codos."
+      }
+    },
+    {
+      "_id": "cable-crossover",
+      "muscleGroup": "chest",
+      "name": {
+        "en": "Cable crossover",
+        "es": "Cruce de poleas"
+      },
+      "description": {
+        "en": "Standing between two pulleys, bring the hands together in front of the chest.",
+        "es": "De pie entre dos poleas, junta las manos delante del pecho."
+      }
+    },
+    {
+      "_id": "pull-up",
+      "muscleGroup": "back",
+      "name": {
+        "en": "Pull-up",
+        "es": "Dominadas"
+      },
+      "description": {
+        "en": "Hang from a bar and pull until the chin passes it, then lower with control.",
+        "es": "Cuélgate de una barra y sube hasta pasarla con la barbilla, luego baja con control."
+      }
+    },
+    {
+      "_id": "lat-pulldown",
+      "muscleGroup": "back",
+      "name": {
+        "en": "Lat pulldown",
+        "es": "Jalón al pecho"
+      },
+      "description": {
+        "en": "Seated at the machine, pull the bar down to the upper chest and let it rise slowly.",
+        "es": "Sentado en la máquina, lleva la barra a la parte alta del pecho y deja que suba despacio."
+      }
+    },
+    {
+      "_id": "barbell-row",
+      "muscleGroup": "back",
+      "name": {
+        "en": "Barbell row",
+        "es": "Remo con barra"
+      },
+      "description": {
+        "en": "Leaning forward with a straight back, pull the bar to the abdomen.",
+        "es": "Inclinado al frente con la espalda recta, lleva la barra hacia el abdomen."
+      }
+    },
+    {
+      "_id": "dumbbell-row",
+      "muscleGroup": "back",
+      "name": {
+        "en": "Dumbbell row",
+        "es": "Remo con mancuerna"
+      },
+      "description": {
+        "en": "With one hand and one knee on a bench, pull the dumbbell to the hip.",
+        "es": "Con una mano y una rodilla en un banco, lleva la mancuerna hacia la cadera."
+      }
+    },
+    {
+      "_id": "seated-cable-row",
+      "muscleGroup": "back",
+      "name": {
+        "en": "Seated cable row",
+        "es": "Remo sentado en polea"
+      },
+      "description": {
+        "en": "Seated with a straight back, pull the handle to the abdomen and bring the shoulder blades together.",
+        "es": "Sentado con la espalda recta, lleva el agarre al abdomen y junta los omóplatos."
+      }
+    },
+    {
+      "_id": "deadlift",
+      "muscleGroup": "back",
+      "name": {
+        "en": "Deadlift",
+        "es": "Peso muerto"
+      },
+      "description": {
+        "en": "Lift the bar from the floor by extending the hips and knees, with a straight back.",
+        "es": "Levanta la barra del suelo extendiendo la cadera y las rodillas, con la espalda recta."
+      }
+    },
+    {
+      "_id": "overhead-press",
+      "muscleGroup": "shoulders",
+      "name": {
+        "en": "Overhead press",
+        "es": "Press militar"
+      },
+      "description": {
+        "en": "Standing, press the bar from the shoulders until the arms are straight overhead.",
+        "es": "De pie, empuja la barra desde los hombros hasta estirar los brazos sobre la cabeza."
+      }
+    },
+    {
+      "_id": "dumbbell-shoulder-press",
+      "muscleGroup": "shoulders",
+      "name": {
+        "en": "Dumbbell shoulder press",
+        "es": "Press de hombros con mancuernas"
+      },
+      "description": {
+        "en": "Seated, press the dumbbells up from shoulder height.",
+        "es": "Sentado, empuja las mancuernas hacia arriba desde la altura de los hombros."
+      }
+    },
+    {
+      "_id": "lateral-raise",
+      "muscleGroup": "shoulders",
+      "name": {
+        "en": "Lateral raise",
+        "es": "Elevaciones laterales"
+      },
+      "description": {
+        "en": "Raise the dumbbells to the sides up to shoulder height, with the elbows slightly bent.",
+        "es": "Sube las mancuernas hacia los lados hasta la altura de los hombros, con los codos un poco flexionados."
+      }
+    },
+    {
+      "_id": "front-raise",
+      "muscleGroup": "shoulders",
+      "name": {
+        "en": "Front raise",
+        "es": "Elevaciones frontales"
+      },
+      "description": {
+        "en": "Raise the dumbbells in front of the body up to shoulder height.",
+        "es": "Sube las mancuernas por delante del cuerpo hasta la altura de los hombros."
+      }
+    },
+    {
+      "_id": "reverse-fly",
+      "muscleGroup": "shoulders",
+      "name": {
+        "en": "Reverse fly",
+        "es": "Aperturas invertidas"
+      },
+      "description": {
+        "en": "Leaning forward with a straight back, open the arms to the sides to work the rear shoulder.",
+        "es": "Inclinado al frente con la espalda recta, abre los brazos hacia los lados para trabajar el hombro posterior."
+      }
+    },
+    {
+      "_id": "face-pull",
+      "muscleGroup": "shoulders",
+      "name": {
+        "en": "Face pull",
+        "es": "Jalón a la cara"
+      },
+      "description": {
+        "en": "With a rope on a high pulley, pull toward the face with the elbows high.",
+        "es": "Con una cuerda en la polea alta, tira hacia la cara con los codos altos."
+      }
+    },
+    {
+      "_id": "barbell-curl",
+      "muscleGroup": "biceps",
+      "name": {
+        "en": "Barbell curl",
+        "es": "Curl con barra"
+      },
+      "description": {
+        "en": "Standing, bend the elbows to raise the bar without swinging the body.",
+        "es": "De pie, flexiona los codos para subir la barra sin balancear el cuerpo."
+      }
+    },
+    {
+      "_id": "dumbbell-curl",
+      "muscleGroup": "biceps",
+      "name": {
+        "en": "Dumbbell curl",
+        "es": "Curl con mancuernas"
+      },
+      "description": {
+        "en": "Raise the dumbbells by bending the elbows, turning the palms up.",
+        "es": "Sube las mancuernas flexionando los codos y girando las palmas hacia arriba."
+      }
+    },
+    {
+      "_id": "hammer-curl",
+      "muscleGroup": "biceps",
+      "name": {
+        "en": "Hammer curl",
+        "es": "Curl martillo"
+      },
+      "description": {
+        "en": "Raise the dumbbells with the palms facing each other the whole time.",
+        "es": "Sube las mancuernas con las palmas enfrentadas todo el tiempo."
+      }
+    },
+    {
+      "_id": "preacher-curl",
+      "muscleGroup": "biceps",
+      "name": {
+        "en": "Preacher curl",
+        "es": "Curl en banco predicador"
+      },
+      "description": {
+        "en": "With the arms resting on the angled pad, raise the bar and lower it slowly.",
+        "es": "Con los brazos apoyados en el banco inclinado, sube la barra y bájala despacio."
+      }
+    },
+    {
+      "_id": "cable-curl",
+      "muscleGroup": "biceps",
+      "name": {
+        "en": "Cable curl",
+        "es": "Curl en polea"
+      },
+      "description": {
+        "en": "Facing a low pulley, raise the bar by bending only the elbows.",
+        "es": "Frente a una polea baja, sube la barra flexionando solo los codos."
+      }
+    },
+    {
+      "_id": "triceps-pushdown",
+      "muscleGroup": "triceps",
+      "name": {
+        "en": "Triceps pushdown",
+        "es": "Extensión de tríceps en polea"
+      },
+      "description": {
+        "en": "At a high pulley, push the bar down until the arms are straight, with the elbows still.",
+        "es": "En una polea alta, empuja la barra hacia abajo hasta estirar los brazos, sin mover los codos."
+      }
+    },
+    {
+      "_id": "overhead-triceps-extension",
+      "muscleGroup": "triceps",
+      "name": {
+        "en": "Overhead triceps extension",
+        "es": "Extensión de tríceps sobre la cabeza"
+      },
+      "description": {
+        "en": "Hold a dumbbell overhead, lower it behind the head and straighten the arms.",
+        "es": "Sostén una mancuerna sobre la cabeza, bájala por detrás y estira los brazos."
+      }
+    },
+    {
+      "_id": "skull-crusher",
+      "muscleGroup": "triceps",
+      "name": {
+        "en": "Skull crusher",
+        "es": "Press francés"
+      },
+      "description": {
+        "en": "Lying on a bench, lower the bar toward the forehead and straighten the arms.",
+        "es": "Acostado en un banco, baja la barra hacia la frente y estira los brazos."
+      }
+    },
+    {
+      "_id": "close-grip-bench-press",
+      "muscleGroup": "triceps",
+      "name": {
+        "en": "Close-grip bench press",
+        "es": "Press de banca con agarre cerrado"
+      },
+      "description": {
+        "en": "A bench press with the hands at shoulder width and the elbows close to the body.",
+        "es": "Press de banca con las manos al ancho de los hombros y los codos cerca del cuerpo."
+      }
+    },
+    {
+      "_id": "bench-dip",
+      "muscleGroup": "triceps",
+      "name": {
+        "en": "Bench dip",
+        "es": "Fondos en banco"
+      },
+      "description": {
+        "en": "With the hands on a bench behind you, bend the elbows to lower the body and push up.",
+        "es": "Con las manos en un banco detrás de ti, flexiona los codos para bajar el cuerpo y empuja."
+      }
+    },
+    {
+      "_id": "squat",
+      "muscleGroup": "quads",
+      "name": {
+        "en": "Squat",
+        "es": "Sentadilla"
+      },
+      "description": {
+        "en": "With the bar on the upper back, bend the hips and knees and stand back up.",
+        "es": "Con la barra en la parte alta de la espalda, flexiona la cadera y las rodillas y vuelve a subir."
+      }
+    },
+    {
+      "_id": "front-squat",
+      "muscleGroup": "quads",
+      "name": {
+        "en": "Front squat",
+        "es": "Sentadilla frontal"
+      },
+      "description": {
+        "en": "A squat with the bar resting on the front of the shoulders and the torso upright.",
+        "es": "Sentadilla con la barra apoyada delante de los hombros y el torso erguido."
+      }
+    },
+    {
+      "_id": "leg-press",
+      "muscleGroup": "quads",
+      "name": {
+        "en": "Leg press",
+        "es": "Prensa de piernas"
+      },
+      "description": {
+        "en": "Push the platform with both feet, without locking the knees at the end.",
+        "es": "Empuja la plataforma con ambos pies, sin bloquear las rodillas al final."
+      }
+    },
+    {
+      "_id": "leg-extension",
+      "muscleGroup": "quads",
+      "name": {
+        "en": "Leg extension",
+        "es": "Extensión de piernas"
+      },
+      "description": {
+        "en": "Seated at the machine, straighten the knees and lower slowly.",
+        "es": "Sentado en la máquina, estira las rodillas y baja despacio."
+      }
+    },
+    {
+      "_id": "lunge",
+      "muscleGroup": "quads",
+      "name": {
+        "en": "Lunge",
+        "es": "Zancadas"
+      },
+      "description": {
+        "en": "Step forward and lower until both knees are bent at about 90 degrees.",
+        "es": "Da un paso al frente y baja hasta flexionar ambas rodillas a unos 90 grados."
+      }
+    },
+    {
+      "_id": "bulgarian-split-squat",
+      "muscleGroup": "quads",
+      "name": {
+        "en": "Bulgarian split squat",
+        "es": "Sentadilla búlgara"
+      },
+      "description": {
+        "en": "With the back foot on a bench, lower and rise with the front leg.",
+        "es": "Con el pie de atrás en un banco, baja y sube con la pierna de adelante."
+      }
+    },
+    {
+      "_id": "romanian-deadlift",
+      "muscleGroup": "hamstrings",
+      "name": {
+        "en": "Romanian deadlift",
+        "es": "Peso muerto rumano"
+      },
+      "description": {
+        "en": "With the knees slightly bent, push the hips back and lower the bar along the legs.",
+        "es": "Con las rodillas un poco flexionadas, lleva la cadera hacia atrás y baja la barra pegada a las piernas."
+      }
+    },
+    {
+      "_id": "lying-leg-curl",
+      "muscleGroup": "hamstrings",
+      "name": {
+        "en": "Lying leg curl",
+        "es": "Curl femoral acostado"
+      },
+      "description": {
+        "en": "Lying face down on the machine, bend the knees to bring the heels toward the glutes.",
+        "es": "Boca abajo en la máquina, flexiona las rodillas para llevar los talones hacia los glúteos."
+      }
+    },
+    {
+      "_id": "seated-leg-curl",
+      "muscleGroup": "hamstrings",
+      "name": {
+        "en": "Seated leg curl",
+        "es": "Curl femoral sentado"
+      },
+      "description": {
+        "en": "Seated at the machine, bend the knees to push the pad down.",
+        "es": "Sentado en la máquina, flexiona las rodillas para empujar el rodillo hacia abajo."
+      }
+    },
+    {
+      "_id": "good-morning",
+      "muscleGroup": "hamstrings",
+      "name": {
+        "en": "Good morning",
+        "es": "Buenos días"
+      },
+      "description": {
+        "en": "With the bar on the upper back, lean forward from the hips with a straight back.",
+        "es": "Con la barra en la parte alta de la espalda, inclínate al frente desde la cadera con la espalda recta."
+      }
+    },
+    {
+      "_id": "nordic-curl",
+      "muscleGroup": "hamstrings",
+      "name": {
+        "en": "Nordic curl",
+        "es": "Curl nórdico"
+      },
+      "description": {
+        "en": "Kneeling with the ankles held, lower the body forward as slowly as possible.",
+        "es": "De rodillas con los tobillos sujetos, baja el cuerpo al frente lo más despacio posible."
+      }
+    },
+    {
+      "_id": "hip-thrust",
+      "muscleGroup": "glutes",
+      "name": {
+        "en": "Hip thrust",
+        "es": "Empuje de cadera"
+      },
+      "description": {
+        "en": "With the upper back on a bench and the bar on the hips, raise the hips until the body is level.",
+        "es": "Con la parte alta de la espalda en un banco y la barra en la cadera, sube la cadera hasta alinear el cuerpo."
+      }
+    },
+    {
+      "_id": "glute-bridge",
+      "muscleGroup": "glutes",
+      "name": {
+        "en": "Glute bridge",
+        "es": "Puente de glúteos"
+      },
+      "description": {
+        "en": "Lying on the back with the feet on the floor, raise the hips and hold for a second.",
+        "es": "Boca arriba con los pies en el suelo, sube la cadera y mantén un segundo."
+      }
+    },
+    {
+      "_id": "cable-kickback",
+      "muscleGroup": "glutes",
+      "name": {
+        "en": "Cable kickback",
+        "es": "Patada de glúteo en polea"
+      },
+      "description": {
+        "en": "With the ankle attached to a low pulley, push the leg back without arching the back.",
+        "es": "Con el tobillo sujeto a una polea baja, lleva la pierna hacia atrás sin arquear la espalda."
+      }
+    },
+    {
+      "_id": "hip-abduction-machine",
+      "muscleGroup": "glutes",
+      "name": {
+        "en": "Hip abduction machine",
+        "es": "Abducción de cadera en máquina"
+      },
+      "description": {
+        "en": "Seated at the machine, open the knees against the pads and return slowly.",
+        "es": "Sentado en la máquina, abre las rodillas contra las almohadillas y vuelve despacio."
+      }
+    },
+    {
+      "_id": "step-up",
+      "muscleGroup": "glutes",
+      "name": {
+        "en": "Step-up",
+        "es": "Subidas al cajón"
+      },
+      "description": {
+        "en": "Step onto a box with one leg and lower with control.",
+        "es": "Sube a un cajón con una pierna y baja con control."
+      }
+    },
+    {
+      "_id": "standing-calf-raise",
+      "muscleGroup": "calves",
+      "name": {
+        "en": "Standing calf raise",
+        "es": "Elevación de talones de pie"
+      },
+      "description": {
+        "en": "Standing on the edge of a step, raise the heels and lower them below the step.",
+        "es": "De pie en el borde de un escalón, sube los talones y bájalos por debajo del escalón."
+      }
+    },
+    {
+      "_id": "seated-calf-raise",
+      "muscleGroup": "calves",
+      "name": {
+        "en": "Seated calf raise",
+        "es": "Elevación de talones sentado"
+      },
+      "description": {
+        "en": "Seated with the weight on the knees, raise the heels as high as possible.",
+        "es": "Sentado con el peso sobre las rodillas, sube los talones lo más alto posible."
+      }
+    },
+    {
+      "_id": "leg-press-calf-raise",
+      "muscleGroup": "calves",
+      "name": {
+        "en": "Leg press calf raise",
+        "es": "Elevación de talones en prensa"
+      },
+      "description": {
+        "en": "With only the balls of the feet on the platform, push it by extending the ankles.",
+        "es": "Con solo la punta de los pies en la plataforma, empújala extendiendo los tobillos."
+      }
+    },
+    {
+      "_id": "single-leg-calf-raise",
+      "muscleGroup": "calves",
+      "name": {
+        "en": "Single-leg calf raise",
+        "es": "Elevación de talón a una pierna"
+      },
+      "description": {
+        "en": "Raise the heel of one foot while holding on to something for balance.",
+        "es": "Sube el talón de un pie mientras te sujetas de algo para mantener el equilibrio."
+      }
+    },
+    {
+      "_id": "donkey-calf-raise",
+      "muscleGroup": "calves",
+      "name": {
+        "en": "Donkey calf raise",
+        "es": "Elevación de talones inclinado"
+      },
+      "description": {
+        "en": "Leaning forward with the hands supported, raise both heels.",
+        "es": "Inclinado al frente con las manos apoyadas, sube ambos talones."
+      }
+    },
+    {
+      "_id": "crunch",
+      "muscleGroup": "abs",
+      "name": {
+        "en": "Crunch",
+        "es": "Abdominales"
+      },
+      "description": {
+        "en": "Lying on the back with bent knees, lift the shoulders off the floor.",
+        "es": "Boca arriba con las rodillas flexionadas, despega los hombros del suelo."
+      }
+    },
+    {
+      "_id": "plank",
+      "muscleGroup": "abs",
+      "name": {
+        "en": "Plank",
+        "es": "Plancha"
+      },
+      "description": {
+        "en": "Hold the body in a straight line, resting on the forearms and toes.",
+        "es": "Mantén el cuerpo en línea recta, apoyado en los antebrazos y las puntas de los pies."
+      }
+    },
+    {
+      "_id": "side-plank",
+      "muscleGroup": "abs",
+      "name": {
+        "en": "Side plank",
+        "es": "Plancha lateral"
+      },
+      "description": {
+        "en": "Hold the body in a straight line on its side, resting on one forearm.",
+        "es": "Mantén el cuerpo en línea recta de lado, apoyado en un antebrazo."
+      }
+    },
+    {
+      "_id": "hanging-leg-raise",
+      "muscleGroup": "abs",
+      "name": {
+        "en": "Hanging leg raise",
+        "es": "Elevación de piernas colgado"
+      },
+      "description": {
+        "en": "Hanging from a bar, raise the legs without swinging.",
+        "es": "Colgado de una barra, sube las piernas sin balancearte."
+      }
+    },
+    {
+      "_id": "russian-twist",
+      "muscleGroup": "abs",
+      "name": {
+        "en": "Russian twist",
+        "es": "Giros rusos"
+      },
+      "description": {
+        "en": "Seated and leaning back, turn the torso from side to side.",
+        "es": "Sentado e inclinado hacia atrás, gira el torso de un lado a otro."
+      }
+    },
+    {
+      "_id": "cable-crunch",
+      "muscleGroup": "abs",
+      "name": {
+        "en": "Cable crunch",
+        "es": "Abdominales en polea"
+      },
+      "description": {
+        "en": "Kneeling at a high pulley, bring the elbows toward the knees by bending the torso.",
+        "es": "De rodillas frente a una polea alta, lleva los codos hacia las rodillas flexionando el torso."
+      }
+    },
+    {
+      "_id": "running",
+      "muscleGroup": "cardio",
+      "name": {
+        "en": "Running",
+        "es": "Correr"
+      },
+      "description": {
+        "en": "Outdoors or on a treadmill.",
+        "es": "Al aire libre o en cinta."
+      }
+    },
+    {
+      "_id": "walking",
+      "muscleGroup": "cardio",
+      "name": {
+        "en": "Walking",
+        "es": "Caminar"
+      },
+      "description": {
+        "en": "Outdoors or on a treadmill, with an incline if you like.",
+        "es": "Al aire libre o en cinta, con inclinación si quieres."
+      }
+    },
+    {
+      "_id": "cycling",
+      "muscleGroup": "cardio",
+      "name": {
+        "en": "Cycling",
+        "es": "Ciclismo"
+      },
+      "description": {
+        "en": "On the road or on a stationary bike.",
+        "es": "En la calle o en bicicleta estática."
+      }
+    },
+    {
+      "_id": "swimming",
+      "muscleGroup": "cardio",
+      "name": {
+        "en": "Swimming",
+        "es": "Natación"
+      },
+      "description": {
+        "en": "Any stroke, in a pool or in open water.",
+        "es": "Cualquier estilo, en piscina o en aguas abiertas."
+      }
+    },
+    {
+      "_id": "rowing-machine",
+      "muscleGroup": "cardio",
+      "name": {
+        "en": "Rowing machine",
+        "es": "Máquina de remo"
+      },
+      "description": {
+        "en": "Push with the legs first, then pull the handle to the abdomen.",
+        "es": "Empuja primero con las piernas y luego lleva el agarre al abdomen."
+      }
+    },
+    {
+      "_id": "elliptical",
+      "muscleGroup": "cardio",
+      "name": {
+        "en": "Elliptical",
+        "es": "Elíptica"
+      },
+      "description": {
+        "en": "Keep a steady pace and use the arms and legs together.",
+        "es": "Mantén un ritmo constante y usa brazos y piernas a la vez."
+      }
+    },
+    {
+      "_id": "jump-rope",
+      "muscleGroup": "cardio",
+      "name": {
+        "en": "Jump rope",
+        "es": "Saltar la cuerda"
+      },
+      "description": {
+        "en": "Small jumps, turning the rope with the wrists.",
+        "es": "Saltos pequeños, girando la cuerda con las muñecas."
+      }
+    },
+    {
+      "_id": "stair-climber",
+      "muscleGroup": "cardio",
+      "name": {
+        "en": "Stair climber",
+        "es": "Escaladora"
+      },
+      "description": {
+        "en": "Climb at a steady pace without leaning on the rails.",
+        "es": "Sube a un ritmo constante sin apoyarte en los pasamanos."
+      }
+    }
+  ]
+}

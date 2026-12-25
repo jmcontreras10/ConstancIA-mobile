@@ -3,6 +3,7 @@ import { randomUUID } from 'expo-crypto';
 import { findByName } from '@/shared/exercises/exercises';
 import { type Exercise, exerciseSchema, type ExerciseValues } from '@/shared/types/exercise';
 
+import { catalogRepo } from './catalogRepo';
 import { getDatabase } from './database';
 import { createQueue } from './inOrder';
 
@@ -26,8 +27,8 @@ export const exercisesRepo = {
   save: (values: ExerciseValues, id: string = randomUUID()) =>
     inOrder(async () => {
       const valid = exerciseSchema.parse({ ...values, _id: id });
-      const sameName = findByName(valid.name, await all());
-      if (sameName && sameName !== id) throw new Error('Another exercise has this name');
+      if (findByName(valid.name, await catalogRepo.get(), await all(), id))
+        throw new Error('Another exercise has this name');
 
       const db = await getDatabase();
       await db.runAsync(

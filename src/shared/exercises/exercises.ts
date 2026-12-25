@@ -1,8 +1,5 @@
-import { resources } from '@/shared/i18n';
 import { type Language, languageCodes } from '@/shared/i18n/languages';
-import { type Exercise, type MuscleGroup, muscleGroups } from '@/shared/types/exercise';
-
-import { starterIds } from './starter';
+import type { Catalog, Exercise, MuscleGroup } from '@/shared/types/exercise';
 
 /** An exercise ready to show, whether it comes with the app or the user created it. */
 export type ListedExercise = {
@@ -25,17 +22,25 @@ export function simplify(text: string): string {
     .replace(/\s+/g, ' ');
 }
 
-function starterExercises(language: Language): ListedExercise[] {
-  const texts = resources[language].exercises;
-  return muscleGroups.flatMap((muscleGroup) =>
-    starterIds[muscleGroup].map((id) => ({ id, ...texts[id], muscleGroup, own: false })),
-  );
+function catalogExercises({ exercises }: Catalog, language: Language): ListedExercise[] {
+  return exercises.map(({ _id, name, description, muscleGroup, link }) => ({
+    id: _id,
+    name: name[language],
+    description: description[language],
+    muscleGroup,
+    link,
+    own: false,
+  }));
 }
 
-/** The starter exercises in the given language and the user's own, by name. */
-export function listExercises(own: Exercise[], language: Language): ListedExercise[] {
+/** The exercises of the catalog in the given language and the user's own, by name. */
+export function listExercises(
+  catalog: Catalog,
+  own: Exercise[],
+  language: Language,
+): ListedExercise[] {
   return [
-    ...starterExercises(language),
+    ...catalogExercises(catalog, language),
     ...own.map(({ _id, ...values }) => ({ id: _id, ...values, own: true })),
   ].sort((a, b) => a.name.localeCompare(b.name, language));
 }
@@ -54,14 +59,35 @@ export function searchExercises(
 }
 
 /**
- * The id of the exercise that already has this name, or null. The starter ones are compared in
- * every language, so changing it never leaves two exercises with the same name.
+ * The id of the exercise that already has this name, or null. The catalog is compared in every
+ * language, so changing it never leaves two exercises with the same name.
+ *
+ * A new catalog can still bring a name the user already had. Both stay, each with its history, and
+ * `id`, the exercise being edited, can keep its name.
  */
-export function findByName(name: string, own: Exercise[]): string | null {
+export function findByName(
+  name: string,
+  catalog: Catalog,
+  own: Exercise[],
+  id?: string,
+): string | null {
   const wanted = simplify(name);
+  const current = own.find(({ _id }) => _id === id);
+  if (current && simplify(current.name) === wanted) return null;
+
   const all = [
     ...own.map(({ _id, name }) => ({ id: _id, name })),
-    ...languageCodes.flatMap(starterExercises),
+    ...languageCodes.flatMap((language) => catalogExercises(catalog, language)),
   ];
   return all.find((other) => simplify(other.name) === wanted)?.id ?? null;
+}
+
+/**
+ * Both catalogs together. The one with the higher version wins, and what only the other one has
+ * stays, because a workout or a plan may point to it.
+ */
+export function mergeCatalogs(one: Catalog, other: Catalog): Catalog {
+  const [older, newer] = one.version > other.version ? [other, one] : [one, other];
+  const byId = new Map([...older.exercises, ...newer.exercises].map((each) => [each._id, each]));
+  return { version: newer.version, exercises: [...byId.values()] };
 }

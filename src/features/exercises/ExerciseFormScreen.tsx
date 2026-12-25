@@ -14,7 +14,7 @@ import { useExercises } from '@/shared/exercises/useExercises';
 import { exercisesRepo } from '@/shared/repositories/exercisesRepo';
 import { useSave } from '@/shared/repositories/useSave';
 import { spacing } from '@/shared/theme/theme';
-import { type Exercise, exerciseLimits, muscleGroups } from '@/shared/types/exercise';
+import { type Catalog, type Exercise, exerciseLimits, muscleGroups } from '@/shared/types/exercise';
 
 import { checkDraft, type ExerciseDraft, toDraft } from './exerciseForm';
 
@@ -27,21 +27,22 @@ export function ExerciseFormScreen() {
     name?: string;
     group?: string;
   }>();
-  const { status, own, exercises, reload } = useExercises();
+  const { status, catalog, own, exercises, reload } = useExercises();
   const editing = own.find((exercise) => exercise._id === id);
 
-  const close = () => (router.canGoBack() ? router.back() : router.replace('/exercises'));
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
-  // Starter exercises cannot be edited, not even by opening this address.
-  if (status === 'ready' && id && !editing) return <Redirect href="/exercises" />;
+  // The exercises of the catalog cannot be edited, not even by opening this address.
+  if (status === 'ready' && id && !editing) return <Redirect href="/" />;
 
   return (
     <Screen title={t(id ? 'exercises.editTitle' : 'exercises.new')} onBack={close}>
       {status === 'error' ? <LoadError onRetry={() => void reload()} /> : null}
-      {status === 'ready' ? (
+      {status === 'ready' && catalog ? (
         <ExerciseForm
           editing={editing}
           start={{ name, group }}
+          catalog={catalog}
           own={own}
           exercises={exercises}
           onSaved={close}
@@ -54,19 +55,20 @@ export function ExerciseFormScreen() {
 type FormProps = {
   editing: Exercise | undefined;
   start: { name?: string; group?: string };
+  catalog: Catalog;
   own: Exercise[];
   exercises: ListedExercise[];
   onSaved: () => void;
 };
 
-function ExerciseForm({ editing, start, own, exercises, onSaved }: FormProps) {
+function ExerciseForm({ editing, start, catalog, own, exercises, onSaved }: FormProps) {
   const { t } = useTranslation();
   const save = useSave();
   const [draft, setDraft] = useState(() => toDraft(editing, start));
   const [showErrors, setShowErrors] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  const { values, errors, valid } = checkDraft(draft, own, editing?._id);
+  const { values, errors, valid } = checkDraft(draft, catalog, own, editing?._id);
   const edit = (changes: Partial<ExerciseDraft>) =>
     setDraft((current) => ({ ...current, ...changes }));
 

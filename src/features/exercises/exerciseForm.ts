@@ -1,5 +1,6 @@
 import { findByName } from '@/shared/exercises/exercises';
 import {
+  type Catalog,
   type Exercise,
   type ExerciseValues,
   linkSchema,
@@ -41,14 +42,14 @@ function completeLink(text: string): string {
 }
 
 /** The values to save and what is wrong with them. `id` is the exercise being edited. */
-export function checkDraft(draft: ExerciseDraft, own: Exercise[], id?: string) {
+export function checkDraft(draft: ExerciseDraft, catalog: Catalog, own: Exercise[], id?: string) {
   const name = draft.name.trim().replace(/\s+/g, ' ');
   const link = completeLink(draft.link);
-  const takenBy = findByName(name, own);
+  const takenBy = findByName(name, catalog, own, id);
 
   const errors: ExerciseErrors = {};
   if (!name) errors.name = 'empty';
-  else if (takenBy && takenBy !== id) errors.name = { takenBy };
+  else if (takenBy) errors.name = { takenBy };
   if (link && !linkSchema.safeParse(link).success) errors.link = true;
 
   const values: ExerciseValues = {

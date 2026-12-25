@@ -146,7 +146,9 @@ The app comes with a starter list of exercises. Each one has:
 
 Users can also create their own, with a required name and everything else optional. Two exercises cannot share a name, so that an exercise's history is not split. Capitals, accents and extra spaces do not make a name different, and a starter exercise's name is taken in both languages.
 
-The list of exercises opens from the Plan tab, with the **Exercises** button. An exercise with no muscle group appears only when the list is not filtered.
+The exercises have no section of their own. They are reached only through the picker, while logging a free workout or creating a plan. An exercise with no muscle group appears only when the list is not filtered.
+
+**Catalog.** The starter exercises form a catalog with a version. The app includes one, so it works with no connection, and a future server can send a newer one that adds exercises or corrects them. An update never removes an exercise, because workouts and plans may point to it, and never touches the ones the user created. If it brings a name the user already had, both stay, each with its history.
 
 The starter list also has **cardio**, such as running, swimming and cycling. These use the Time method and have their own Cardio group in the filter. Distance is not logged in the demo.
 
@@ -330,7 +332,8 @@ Information is modeled as **documents**, MongoDB style. In the local app, those 
 | `dailyLogs` | Day | Weight, sleep, calories, protein and steps |
 | `measurements` | Day measured | Each value with its type, side and unit |
 | `photos` | Photo | Date, pose and file name |
-| `exercises` | Exercise the user created | Name, description, muscle group and link. The starter exercises come inside the app, not in this collection |
+| `exercises` | Exercise the user created | Name, description, muscle group and link |
+| `catalog` | Only one | The last catalog received, with its version and its exercises in every language. Empty until there is a server: the one included in the app is used |
 | `plans` | Plan | Dates, status, goals, and sessions with their exercises |
 | `workouts` | Workout | What was done: exercises, sets and comments, with a reference to the plan session if there was one |
 
@@ -564,8 +567,8 @@ The app is internationalized (i18n) from the first version. It supports English 
 | Closed plan | No | It can only be viewed |
 | Workout in progress | Yes | While training |
 | Finished workout | Yes | From History, to fix a weight or a rep |
-| Exercises the user created | Yes | From the exercise list, in Plan |
-| Starter exercises | No | They come with the app |
+| Exercises the user created | Yes | From the exercise picker |
+| Starter exercises | No | They come in the catalog |
 | Profile, language and preferred units | Yes | From Profile |
 
 ### 12.2 Changing an active plan

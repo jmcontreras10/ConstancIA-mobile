@@ -7,20 +7,16 @@ import { exercisesRepo } from '@/shared/repositories/exercisesRepo';
 import { profileRepo } from '@/shared/repositories/profileRepo';
 
 const { exercises, tabs } = resources.en.translation;
-const es = resources.es.translation;
 
+const open = (initialUrl: string) => renderRouter('./src/app', { initialUrl });
 const button = (name: string) => screen.getByRole('button', { name });
-const findButton = (name: string) => screen.findByRole('button', { name });
 const type = async (label: string, text: string) =>
   fireEvent.changeText(await screen.findByLabelText(label), text);
 const header = (name: string) => screen.findByRole('header', { name });
 
-async function openList() {
-  await renderRouter('./src/app');
-  await screen.findByRole('header', { name: tabs.home });
-  await fireEvent.press(screen.getByRole('tab', { name: tabs.plan }));
-  await fireEvent.press(button(exercises.title));
-  await screen.findByLabelText(exercises.search);
+async function saveMine(link?: string) {
+  await exercisesRepo.save({ name: 'Zottman curl', muscleGroup: 'biceps', link });
+  return (await exercisesRepo.all())[0]._id;
 }
 
 beforeEach(async () => {
@@ -39,44 +35,33 @@ beforeEach(async () => {
 
 afterEach(() => jest.restoreAllMocks());
 
-test('searches by name and filters by muscle group', async () => {
-  await openList();
-  expect(button('Squat')).toBeOnTheScreen();
-
-  await type(exercises.search, 'row');
-  expect(button('Dumbbell row')).toBeOnTheScreen();
-  expect(screen.queryByRole('button', { name: 'Squat' })).toBeNull();
-
-  await fireEvent.press(screen.getByRole('radio', { name: exercises.groups.cardio }));
-  expect(button('Rowing machine')).toBeOnTheScreen();
-  expect(screen.queryByRole('button', { name: 'Dumbbell row' })).toBeNull();
-});
-
-test('a starter exercise shows its description and has no way to be edited', async () => {
-  await openList();
-  await fireEvent.press(button('Squat'));
-
-  await header('Squat');
-  expect(screen.getByText(resources.en.exercises.squat.description)).toBeOnTheScreen();
+test('an exercise of the catalog shows its description and has no way to be edited', async () => {
+  await open('/exercises/running');
+  await header('Running');
+  expect(screen.getByText('Outdoors or on a treadmill.')).toBeOnTheScreen();
   expect(screen.queryByRole('button', { name: exercises.edit })).toBeNull();
 });
 
-test('the form does not open a starter exercise', async () => {
-  await renderRouter('./src/app', { initialUrl: '/exercises/form?id=squat' });
-  await header(exercises.title);
+test('the form does not open an exercise of the catalog', async () => {
+  await open('/exercises/form?id=squat');
+  await header(tabs.home);
 });
 
-test('creates an exercise from the search, then edits it', async () => {
-  await openList();
-  await fireEvent.press(screen.getByRole('radio', { name: exercises.groups.biceps }));
-  await type(exercises.search, 'Zottman curl');
-  await fireEvent.press(button('Create “Zottman curl”'));
-
+test('creates an exercise with what was searched', async () => {
+  await open('/exercises/form?name=Zottman curl&group=biceps');
   await header(exercises.new);
   expect(await screen.findByLabelText(exercises.fields.name)).toHaveDisplayValue('Zottman curl');
   await fireEvent.press(button(exercises.save));
 
-  await fireEvent.press(await findButton('Zottman curl'));
+  await header(tabs.home);
+  expect(await exercisesRepo.all()).toEqual([
+    { _id: expect.any(String), name: 'Zottman curl', muscleGroup: 'biceps' },
+  ]);
+});
+
+test('edits an exercise the user created', async () => {
+  const id = await saveMine();
+  await open(`/exercises/${id}`);
   await header('Zottman curl');
   await fireEvent.press(button(exercises.edit));
   await type(exercises.fields.name, 'Zottman');
@@ -86,19 +71,12 @@ test('creates an exercise from the search, then edits it', async () => {
   await header('Zottman');
   expect(screen.getByText('Slow on the way down')).toBeOnTheScreen();
   expect(await exercisesRepo.all()).toEqual([
-    {
-      _id: expect.any(String),
-      name: 'Zottman',
-      description: 'Slow on the way down',
-      muscleGroup: 'biceps',
-    },
+    { _id: id, name: 'Zottman', description: 'Slow on the way down', muscleGroup: 'biceps' },
   ]);
 });
 
 test('a name that already exists is rejected, in any language', async () => {
-  await openList();
-  await fireEvent.press(button(exercises.new));
-
+  await open('/exercises/form');
   await type(exercises.fields.name, 'dumbbell ROW');
   await fireEvent.press(button(exercises.save));
   expect(screen.getByText('This exercise already exists: Dumbbell row.')).toBeOnTheScreen();
@@ -110,23 +88,12 @@ test('a name that already exists is rejected, in any language', async () => {
 });
 
 test('opens the link, and says so when it fails', async () => {
-  const open = jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('no browser'));
+  const openURL = jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('no browser'));
   const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
-  await exercisesRepo.save({ name: 'Zottman curl', link: 'https://example.com' });
-  await openList();
-  await fireEvent.press(button('Zottman curl'));
-  await fireEvent.press(await findButton(exercises.openLink));
+  const id = await saveMine('https://example.com');
+  await open(`/exercises/${id}`);
+  await fireEvent.press(await screen.findByRole('button', { name: exercises.openLink }));
 
-  expect(open).toHaveBeenCalledWith('https://example.com');
+  expect(openURL).toHaveBeenCalledWith('https://example.com');
   await waitFor(() => expect(alert).toHaveBeenCalledWith(exercises.linkFailed));
-});
-
-test('in Spanish the starter list is translated, and the own ones stay as typed', async () => {
-  await exercisesRepo.save({ name: 'Zottman curl' });
-  await openList();
-  await act(() => profileRepo.update({ language: 'es' }));
-
-  expect(await findButton('Remo con mancuerna')).toBeOnTheScreen();
-  expect(button('Zottman curl')).toBeOnTheScreen();
-  expect(screen.getByRole('radio', { name: es.exercises.groups.chest })).toBeOnTheScreen();
 });

@@ -56,6 +56,7 @@ flowchart TD
 - A repository validates each document with its schema before saving it.
 - Screens learn that data changed from SQLite's change notice: when a table changes, the hooks that show it read again.
 - The database has a version. Each change to the shape of the data is a new step in `migrations.ts`, and every phone runs the ones it is missing. A published step is never edited.
+- The starter exercises are data, not app text, so they live in `catalog.json` and not in the translation files. `catalogRepo.update()` receives a newer catalog. Nothing calls it yet: it is where a future server connects.
 - The layers stay light: no extra classes or interfaces unless something needs them.
 
 ## 2. Folders
@@ -84,7 +85,7 @@ src/
 - **Character:** sober. Plain surfaces, plenty of space, and color only for what matters.
 - **Color:** the Midnight palette, plain grays with a very dark blue as the main color: `#172554` in light and `#A9C1F5` in dark. Green only means "logged", and red only means an error.
 - **Saving in Profile:** the written fields share one Save button, which appears when something changed. The language and the preferred units are saved when tapped.
-- **Exercise list:** in Plan, with an Exercises button. The picker lives in `shared/exercises/`, because Plan and Train use it too.
+- **Exercises:** they have no section. The picker lives in `shared/exercises/`, and only Train and Plan open it.
 - **Light and dark:** both exist from the first milestone and follow the phone's setting. Every screen is reviewed in both.
 - **Spanish:** the app speaks to the user as "tú".
 - **App icon:** a placeholder for now.
