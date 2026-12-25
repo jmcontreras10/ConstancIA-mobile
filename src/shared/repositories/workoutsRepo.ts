@@ -26,15 +26,30 @@ async function save(workout: Workout) {
   );
 }
 
+/** What a workout becomes, or null to delete it. */
+type Edit = (workout: Workout) => Workout | null;
+
+async function apply(workout: Workout, edit: Edit) {
+  const next = edit(workout);
+  if (next) return save(next);
+  const db = await getDatabase();
+  await db.runAsync('DELETE FROM workouts WHERE id = ?', workout._id);
+}
+
 /** The only code that reads and writes the workouts. Only one can be in progress. */
 export const workoutsRepo = {
   table: 'workouts',
   inProgress,
 
-  /** Starts a free workout. Only one of today has a start time: for another day it is not known. */
-  start: (date: LocalDay) =>
+  /**
+   * Starts a free workout, after closing the one in progress with `close` if there is one. Only a
+   * workout of today has a start time: for another day it is not known.
+   */
+  start: (date: LocalDay, close?: Edit) =>
     inOrder(async () => {
       const now = new Date();
+      const current = await inProgress();
+      if (current && close) await apply(current, close);
       await save({
         _id: randomUUID(),
         date,
@@ -47,15 +62,11 @@ export const workoutsRepo = {
     }),
 
   /** Changes the workout in progress, always from its latest version. Null deletes it. */
-  change: (edit: (workout: Workout) => Workout | null) =>
+  change: (edit: Edit) =>
     inOrder(async () => {
       const current = await inProgress();
       if (!current) throw new Error('There is no workout in progress');
-
-      const next = edit(current);
-      if (next) return save(next);
-      const db = await getDatabase();
-      await db.runAsync('DELETE FROM workouts WHERE id = ?', current._id);
+      await apply(current, edit);
     }),
 
   /** What was done of an exercise in the last finished workout that has it. */

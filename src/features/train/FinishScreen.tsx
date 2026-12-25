@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/shared/components/Button';
 import { Field } from '@/shared/components/Field';
@@ -11,8 +11,6 @@ import { Screen } from '@/shared/components/Screen';
 import { TextBox } from '@/shared/components/TextBox';
 import { useSave } from '@/shared/repositories/useSave';
 import { workoutsRepo } from '@/shared/repositories/workoutsRepo';
-import { fontSizes } from '@/shared/theme/theme';
-import { useTheme } from '@/shared/theme/useTheme';
 import { workoutTextLimits } from '@/shared/types/workout';
 
 import { BackToTrain } from './BackToTrain';
@@ -24,7 +22,6 @@ import { countSets, finishWorkout } from './workout';
 /** Nothing here is required: the workout is saved with whatever it has. */
 export function FinishScreen() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const router = useRouter();
   const save = useSave();
   const discard = useDiscard();
@@ -38,27 +35,26 @@ export function FinishScreen() {
     await save(() => workoutsRepo.change((latest) => finishWorkout(latest, now, { name, note })));
   }
 
-  if (status === 'ready' && !workout) return <BackToTrain />;
-
   const sets = workout ? countSets(workout) : 0;
-  const leftOut = workout?.exercises.some((each) => each.sets.length === 0);
+  if (status === 'ready' && sets === 0) return <BackToTrain />;
 
   return (
     <Screen
       title={t('workout.finish')}
-      onBack={() => (router.canGoBack() ? router.back() : router.replace('/workout'))}
+      subtitle={
+        workout
+          ? [
+              texts.day(workout.date),
+              t('workout.count', { count: workout.exercises.length }),
+              texts.sets(sets),
+            ].join(' · ')
+          : undefined
+      }
+      backTitle={t('workout.keepGoing')}
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/train'))}
     >
       {status === 'error' ? <LoadError onRetry={() => void reload()} /> : null}
       {workout ? (
-        <Text style={[styles.text, { color: colors.textMuted }]}>
-          {sets === 0
-            ? t('workout.nothing')
-            : [`${texts.day(workout.date)} · ${texts.sets(sets)}`, leftOut && t('workout.leftOut')]
-                .filter(Boolean)
-                .join('\n')}
-        </Text>
-      ) : null}
-      {sets > 0 ? (
         <>
           <Field label={t('workout.name')}>
             <TextBox
@@ -77,17 +73,16 @@ export function FinishScreen() {
               maxLength={workoutTextLimits.note}
             />
           </Field>
-          <Button title={t('workout.finish')} onPress={() => void onFinish()} />
+          <Button title={t('workout.save')} onPress={() => void onFinish()} />
+          <View style={styles.discard}>
+            <LinkButton destructive title={t('train.discard')} onPress={discard} />
+          </View>
         </>
       ) : null}
-      <View style={styles.discard}>
-        <LinkButton destructive title={t('train.discard')} onPress={discard} />
-      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  text: { fontSize: fontSizes.body },
   discard: { alignItems: 'center' },
 });

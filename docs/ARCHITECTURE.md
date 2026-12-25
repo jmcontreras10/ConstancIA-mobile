@@ -11,6 +11,7 @@ Decided on December 24, 2026, except where marked **pending**. A pending choice 
 | Expo SDK 58, with React Native | The base of the app. Move to SDK 59 once it is stable |
 | TypeScript, strict | Finding type errors before opening the app |
 | Expo Router | Navigation between screens |
+| react-native-gesture-handler, react-native-reanimated and react-native-worklets | What the side panel of Expo Router needs for its gestures and animation. Use the versions of the Expo SDK, which are the ones in Expo Go |
 | expo-sqlite | Local storage |
 | Zod | Validating documents, with their types taken from the same definition |
 | i18next, with react-i18next | English and Spanish, and updating the screens when the language changes |
@@ -88,7 +89,7 @@ src/
 - **Saving in Profile:** the written fields share one Save button, which appears when something changed. The language and the preferred units are saved when tapped.
 - **Exercises:** they have no section. The picker lives in `shared/exercises/`, and only Train and Plan open it.
 - **Suggested values:** shown in gray inside the empty box, and accepted by saving. The first case is a new set, which suggests the last weight and reps.
-- **Drawers:** the phone's own bottom sheet, from the navigation library (`formSheet`), so they open and close like in any other app.
+- **Drawers:** the ones that come from the bottom are the phone's own sheet (`formSheet`). The list of the workout is the side `Drawer` of Expo Router. Both open and close like in any other app.
 - **Light and dark:** both exist from the first milestone and follow the phone's setting. Every screen is reviewed in both.
 - **Spanish:** the app speaks to the user as "tú".
 - **App icon:** a placeholder for now.

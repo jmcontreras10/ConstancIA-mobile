@@ -21,7 +21,8 @@ From Train, the user starts a free workout, adds exercises, logs every set and s
 - **What the weight box shows when a set starts (16):** the last weight in gray, accepted by saving the set.
 - **Reps or time:** cardio and planks start with time, the rest with reps, or as it was the last time. It can be changed until the first set is saved.
 - **Weight:** optional in every exercise.
-- **Screen:** one exercise at a time, with a drawer to jump to any other. The progress bar is for planned workouts, in milestone 10.
+- **Screen:** the exercise picker is the main one. Each exercise opens from it and goes back to it. From the picker, a side panel lists what was done, to go back to any exercise, remove one or finish. The progress bar is for planned workouts, in milestone 10.
+- **Changing your mind:** an exercise joins the workout with its first saved set, so before that it can be changed with nothing to undo.
 - **An unfinished workout** can be finished as it is while starting another one, in one tap.
 
 ## Not in this milestone
@@ -33,7 +34,9 @@ From Train, the user starts a free workout, adds exercises, logs every set and s
 1. In the picker, search "row", filter by Cardio, and create and edit an exercise. Repeat in Spanish.
 2. Log a short workout with one set in kg and another in lb.
 3. Add a plank with and without weight.
-4. Force-close the app halfway, reopen it and continue.
+4. Choose an exercise, change your mind before saving a set, and choose another one.
+5. Finish the exercise, open the list from the picker, go back to an earlier exercise, and remove one by swiping it.
+6. Force-close the app halfway, reopen it and continue.
 
 ## Done when
 

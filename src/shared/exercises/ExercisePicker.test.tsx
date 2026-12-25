@@ -34,7 +34,10 @@ test('searches by name, filters by muscle group and gives the chosen one', async
   await type('row');
   expect(screen.queryByRole('button', { name: 'Squat' })).toBeNull();
   await fireEvent.press(button('Dumbbell row'));
-  expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ id: 'dumbbell-row' }));
+  expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ id: 'dumbbell-row' }), {
+    search: 'row',
+    group: null,
+  });
 
   await fireEvent.press(button('Details: Dumbbell row'));
   expect(onDetails).toHaveBeenCalledWith(expect.objectContaining({ id: 'dumbbell-row' }));

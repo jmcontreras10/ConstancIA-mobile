@@ -14,8 +14,15 @@ import { exerciseLimits, type MuscleGroup, muscleGroups } from '@/shared/types/e
 import { type ListedExercise, searchExercises, simplify } from './exercises';
 import { useExercises } from './useExercises';
 
+/** What the list was narrowed to. */
+export type PickerFilter = { search: string; group: MuscleGroup | null };
+
 type Props = {
-  onPick: (exercise: ListedExercise) => void;
+  /** To open it as it was left. */
+  start?: PickerFilter;
+  /** A text for the exercises that are already done, by id. They get a check too. */
+  marks?: Record<string, string>;
+  onPick: (exercise: ListedExercise, filter: PickerFilter) => void;
   /** What was searched and the chosen group, to start the new exercise with them. */
   onCreate: (name: string, group: MuscleGroup | null) => void;
   /** Opens what the exercise is, without choosing it. */
@@ -23,12 +30,12 @@ type Props = {
 };
 
 /** The only way to find an exercise: by name, by muscle group, or creating it. */
-export function ExercisePicker({ onPick, onCreate, onDetails }: Props) {
+export function ExercisePicker({ start, marks, onPick, onCreate, onDetails }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { status, exercises, reload } = useExercises();
-  const [search, setSearch] = useState('');
-  const [group, setGroup] = useState<MuscleGroup | null>(null);
+  const [search, setSearch] = useState(start?.search ?? '');
+  const [group, setGroup] = useState(start?.group ?? null);
   // The list waits for the text, so drawing it never makes the box lose letters typed fast.
   const listed = useDeferredValue(search);
 
@@ -73,6 +80,7 @@ export function ExercisePicker({ onPick, onCreate, onDetails }: Props) {
         exercises={exercises}
         search={listed}
         group={group}
+        marks={marks}
         onPick={onPick}
         onDetails={onDetails}
       />
@@ -87,14 +95,14 @@ export function ExercisePicker({ onPick, onCreate, onDetails }: Props) {
   );
 }
 
-type ResultsProps = Pick<Props, 'onPick' | 'onDetails'> & {
+type ResultsProps = Pick<Props, 'marks' | 'onPick' | 'onDetails'> & {
   exercises: ListedExercise[];
   search: string;
   group: MuscleGroup | null;
 };
 
 const Results = memo(function Results(props: ResultsProps) {
-  const { exercises, search, group, onPick, onDetails } = props;
+  const { exercises, search, group, marks, onPick, onDetails } = props;
   const { t } = useTranslation();
   const { colors } = useTheme();
   const found = searchExercises(exercises, search, group);
@@ -115,7 +123,8 @@ const Results = memo(function Results(props: ResultsProps) {
           key={exercise.id}
           exercise={exercise}
           first={index === 0}
-          onPress={() => onPick(exercise)}
+          mark={marks?.[exercise.id]}
+          onPress={() => onPick(exercise, { search, group })}
           onDetails={() => onDetails(exercise)}
         />
       ))}
@@ -126,11 +135,12 @@ const Results = memo(function Results(props: ResultsProps) {
 type RowProps = {
   exercise: ListedExercise;
   first: boolean;
+  mark?: string;
   onPress: () => void;
   onDetails: () => void;
 };
 
-function ExerciseRow({ exercise, first, onPress, onDetails }: RowProps) {
+function ExerciseRow({ exercise, first, mark, onPress, onDetails }: RowProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { name, muscleGroup, own } = exercise;
@@ -144,13 +154,25 @@ function ExerciseRow({ exercise, first, onPress, onDetails }: RowProps) {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={name}
-        accessibilityValue={{ text: details.join(' · ') }}
+        accessibilityValue={{ text: [...details, mark].filter(Boolean).join(' · ') }}
         onPress={onPress}
         style={({ pressed }) => [styles.texts, pressed && styles.pressed]}
       >
         <Text style={[styles.name, { color: colors.text }]}>{name}</Text>
-        <Text style={[styles.details, { color: colors.textMuted }]}>{details.join(' · ')}</Text>
+        <Text style={[styles.details, { color: colors.textMuted }]}>
+          {details.join(' · ')}
+          {mark ? <Text style={{ color: colors.success }}>{` · ${mark}`}</Text> : null}
+        </Text>
       </Pressable>
+      {mark ? (
+        <Ionicons
+          name="checkmark"
+          size={22}
+          color={colors.success}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        />
+      ) : null}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('exercises.details', { name })}

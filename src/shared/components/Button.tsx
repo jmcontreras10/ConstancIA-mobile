@@ -1,3 +1,5 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
@@ -8,14 +10,17 @@ type Props = {
   onPress: () => void;
   /** Outlined, for an action next to the main one. */
   secondary?: boolean;
+  icon?: ComponentProps<typeof Ionicons>['name'];
 };
 
-export function Button({ title, onPress, secondary = false }: Props) {
+export function Button({ title, onPress, secondary = false, icon }: Props) {
   const { colors } = useTheme();
+  const color = secondary ? colors.accent : colors.onAccent;
 
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={title}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
@@ -25,15 +30,16 @@ export function Button({ title, onPress, secondary = false }: Props) {
         pressed && styles.pressed,
       ]}
     >
-      <Text style={[styles.title, { color: secondary ? colors.accent : colors.onAccent }]}>
-        {title}
-      </Text>
+      {icon ? <Ionicons name={icon} size={22} color={color} /> : null}
+      <Text style={[styles.title, { color }]}>{title}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   button: {
+    flexDirection: 'row',
+    gap: spacing.sm,
     minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',

@@ -7,12 +7,6 @@ export function countSets(workout: Workout): number {
   return workout.exercises.reduce((total, { sets }) => total + sets.length, 0);
 }
 
-/** It does nothing when the exercise is already there. */
-export function addExercise(workout: Workout, exerciseId: string, perSide: boolean): Workout {
-  if (workout.exercises.some((each) => each.exerciseId === exerciseId)) return workout;
-  return { ...workout, exercises: [...workout.exercises, { exerciseId, perSide, sets: [] }] };
-}
-
 export function removeExercise(workout: Workout, exerciseId: string): Workout {
   const exercises = workout.exercises.filter((each) => each.exerciseId !== exerciseId);
   return { ...workout, exercises };
@@ -40,17 +34,29 @@ function editSets(
   return { ...workout, exercises };
 }
 
-export function addSet(workout: Workout, exerciseId: string, set: WorkoutSet, now: Date): Workout {
-  const changed = editSets(workout, exerciseId, (sets) => [...sets, set]);
-  return { ...changed, lastSetAt: now.toISOString() };
+/** The first set of an exercise is what adds it to the workout. */
+export function addSet(
+  workout: Workout,
+  { exerciseId, perSide }: Pick<WorkoutExercise, 'exerciseId' | 'perSide'>,
+  set: WorkoutSet,
+  now: Date,
+): Workout {
+  const exists = workout.exercises.some((each) => each.exerciseId === exerciseId);
+  const exercises = exists
+    ? workout.exercises
+    : [...workout.exercises, { exerciseId, perSide, sets: [] }];
+  const changed = editSets({ ...workout, exercises }, exerciseId, (sets) => [...sets, set]);
+  return { ...editExercise(changed, exerciseId, { perSide }), lastSetAt: now.toISOString() };
 }
 
 export function replaceSet(workout: Workout, exerciseId: string, index: number, set: WorkoutSet) {
   return editSets(workout, exerciseId, (sets) => sets.map((each, i) => (i === index ? set : each)));
 }
 
-export function removeSet(workout: Workout, exerciseId: string, index: number) {
-  return editSets(workout, exerciseId, (sets) => sets.filter((_, i) => i !== index));
+/** With its last set, the exercise leaves the workout too. */
+export function removeSet(workout: Workout, exerciseId: string, index: number): Workout {
+  const changed = editSets(workout, exerciseId, (sets) => sets.filter((_, i) => i !== index));
+  return { ...changed, exercises: changed.exercises.filter(({ sets }) => sets.length > 0) };
 }
 
 /**
@@ -78,7 +84,7 @@ export function finishWorkout(
   };
 }
 
-/** The exercise to open when none was chosen: the last one with sets, or the first one. */
+/** The exercise to go back to: the last one of the list. */
 export function exerciseToOpen({ exercises }: Workout): string | undefined {
-  return (exercises.findLast(({ sets }) => sets.length > 0) ?? exercises[0])?.exerciseId;
+  return exercises.at(-1)?.exerciseId;
 }

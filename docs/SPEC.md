@@ -220,10 +220,13 @@ The date defaults to today, but an earlier day can be chosen to log something th
 - **Every set has its own row with its own boxes**, whichever method the plan used:
   - **Exercises with reps:** an optional weight, in kg or lb, and reps done. With no weight, as in a pull-up, the set is saved as reps only.
   - **Timed exercises:** time done, and an optional weight, such as a weighted plank.
-- **One exercise at a time.** The screen shows a single exercise, with its saved sets and the boxes of the next one. Tapping its name opens a drawer with every exercise of the workout, to jump to any of them or add another. Below there are the previous and the next one. A free workout has no progress bar, because it grows as it is done and has no total to reach.
+- **One exercise at a time.** The screen shows a single exercise, with its saved sets and the boxes of the next one. A free workout has no progress bar, because it grows as it is done and has no total to reach.
+- **The exercise picker is the main screen of a free workout.** The user chooses an exercise, logs its sets, and **Finish exercise** goes back to the picker, clean and ready for the next one. A set that is written but not saved is saved too. The exercises already done have a check and their number of sets, and tapping one goes back to it.
+- **An exercise joins the workout with its first saved set.** Before that, going back returns to the picker as it was left, with nothing to undo.
+- **The list of the workout** opens only from the picker, with a button at the top right that says how many exercises there are, such as "Workout · 2", or by swiping from the right edge. It is a side panel with every exercise and its number of sets. From it the user goes back to any exercise, removes one by swiping it, or finishes the workout.
 - **Reps or time in a free workout:** cardio and planks start with time, and the rest with reps. If the exercise was done before, it starts as it was the last time. It can be changed while it has no sets.
 - **Suggestions in gray:** the boxes show the values of the previous set. For the first one, they show those of the first set of the last time. Saving with a box empty accepts its suggestion. Typing 0 as the weight saves the set with no weight.
-- A saved set can be corrected or removed by tapping it. An exercise can be removed from the workout, and adding one that is already there goes to it.
+- A saved set can be corrected or removed by tapping it. An exercise leaves the workout with its last set, and choosing one that is already there goes to it.
 - The plan is the guide and the row is the record. The planned reps or time appear next to the boxes, and the user enters what was really done. If a set planned for 10 reps reaches failure at 7, 7 is saved.
 - Each exercise in a workout has a **Per side** checkbox. Checked means the weight is for one side, such as one dumbbell. Unchecked means it is the combined weight. The user decides, and the app shows the label next to the weight.
 - The checkbox is only a label: the app never doubles or changes the number.
@@ -238,6 +241,8 @@ The date defaults to today, but an earlier day can be chosen to log something th
 - Only one workout can be in progress. If the app is closed, it is still there on return.
 
 ### 7.3 Finishing
+
+The button says **Finish workout**, and it is in the list of the workout, away from the exercise, so it is not taken for finishing the exercise. It opens a screen with the name, the note and **Save workout**, and going back continues the workout.
 
 Finishing never asks for anything: the name and the note are optional, only the saved sets count, and exercises with no sets are left out. A workout with no sets at all is not saved.
 

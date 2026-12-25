@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { type Ref, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -14,7 +14,7 @@ import { useTheme } from '@/shared/theme/useTheme';
 import type { WorkoutExercise } from '@/shared/types/workout';
 
 import { CommentField } from './CommentField';
-import { SetForm } from './SetForm';
+import { SetForm, type SetFormHandle } from './SetForm';
 import {
   type Method,
   methodOf,
@@ -28,35 +28,44 @@ import { useWorkoutTexts } from './useWorkoutTexts';
 import { addSet, editExercise, removeSet, replaceSet } from './workout';
 
 type Props = {
-  done: WorkoutExercise;
+  exerciseId: string;
+  /** What is saved of it. Undefined until its first set. */
+  done: WorkoutExercise | undefined;
   timed: boolean;
-  /** Only counts while the exercise has no sets. */
-  chosenMethod: Method | undefined;
-  onChooseMethod: (method: Method) => void;
+  /** The set that is being written. */
+  formRef: Ref<SetFormHandle>;
 };
 
 /** One exercise of the workout: its saved sets, and the boxes of the next one. */
-export function ExerciseLog({ done, timed, chosenMethod, onChooseMethod }: Props) {
+export function ExerciseLog({ exerciseId, done, timed, formRef }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
   const save = useSave();
   const texts = useWorkoutTexts();
-  const { status, data, reload } = useLastTime(done.exerciseId);
+  const { status, data, reload } = useLastTime(exerciseId);
   const [editing, setEditing] = useState<number | null>(null);
+  // What was chosen before the first set. It is saved with it.
+  const [chosen, setChosen] = useState<{ method?: Method; perSide?: boolean }>({});
 
   if (status === 'error') return <LoadError onRetry={() => void reload()} />;
   if (status !== 'ready') return null;
 
-  const { exerciseId, sets, perSide, comment } = done;
+  const sets = done?.sets ?? [];
   const { last, preferredUnit } = data;
   const started = startingMethod(sets, last, timed);
-  const method = sets.length > 0 ? started : (chosenMethod ?? started);
+  const method = sets.length > 0 ? started : (chosen.method ?? started);
+  const perSide = done?.perSide ?? chosen.perSide ?? last?.perSide ?? false;
   const unit = startingUnit(sets, last, preferredUnit);
   const edited = editing === null ? undefined : sets[editing];
 
   const change = (edit: Parameters<typeof workoutsRepo.change>[0]) =>
     save(() => workoutsRepo.change(edit));
+
+  function togglePerSide() {
+    setChosen((all) => ({ ...all, perSide: !perSide }));
+    if (done) void change((latest) => editExercise(latest, exerciseId, { perSide: !perSide }));
+  }
 
   function openSet(index: number) {
     Keyboard.dismiss();
@@ -74,7 +83,7 @@ export function ExerciseLog({ done, timed, chosenMethod, onChooseMethod }: Props
           label={t('workout.method')}
           options={methods}
           selected={method}
-          onSelect={onChooseMethod}
+          onSelect={(option) => setChosen((all) => ({ ...all, method: option }))}
           names={t('workout.methods', { returnObjects: true })}
         />
       ) : null}
@@ -84,9 +93,7 @@ export function ExerciseLog({ done, timed, chosenMethod, onChooseMethod }: Props
           accessibilityRole="checkbox"
           accessibilityLabel={t('workout.perSide')}
           accessibilityState={{ checked: perSide }}
-          onPress={() =>
-            void change((latest) => editExercise(latest, exerciseId, { perSide: !perSide }))
-          }
+          onPress={togglePerSide}
           style={styles.checkbox}
         >
           <Ionicons
@@ -140,6 +147,7 @@ export function ExerciseLog({ done, timed, chosenMethod, onChooseMethod }: Props
 
       {edited && editing !== null ? (
         <SetForm
+          ref={formRef}
           key={`edit-${editing}`}
           title={t('workout.editSet', { number: editing + 1 })}
           saveTitle={t('workout.saveChanges')}
@@ -164,6 +172,7 @@ export function ExerciseLog({ done, timed, chosenMethod, onChooseMethod }: Props
         </SetForm>
       ) : (
         <SetForm
+          ref={formRef}
           // A saved set leaves the boxes ready for the next one.
           key={`new-${sets.length}-${method}`}
           title={t('workout.set', { number: sets.length + 1 })}
@@ -172,14 +181,18 @@ export function ExerciseLog({ done, timed, chosenMethod, onChooseMethod }: Props
           unit={unit}
           set={null}
           suggestion={suggestedSet(sets, last, method)}
-          onSave={(set) => change((latest) => addSet(latest, exerciseId, set, new Date()))}
+          onSave={(set) =>
+            change((latest) => addSet(latest, { exerciseId, perSide }, set, new Date()))
+          }
         />
       )}
 
-      <CommentField
-        saved={comment}
-        onSave={(text) => change((latest) => editExercise(latest, exerciseId, { comment: text }))}
-      />
+      {done ? (
+        <CommentField
+          saved={done.comment}
+          onSave={(text) => change((latest) => editExercise(latest, exerciseId, { comment: text }))}
+        />
+      ) : null}
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, type Ref, useImperativeHandle, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, StyleSheet, Text, View } from 'react-native';
 
@@ -21,7 +21,14 @@ import {
   weightLimitText,
 } from './setDraft';
 
+/** To save what is written from outside of the form. */
+export type SetFormHandle = {
+  /** False when it is not valid or could not be saved. With nothing written, there is nothing to do. */
+  saveWritten: () => Promise<boolean>;
+};
+
 type Props = {
+  ref?: Ref<SetFormHandle>;
   title: string;
   saveTitle: string;
   method: Method;
@@ -36,7 +43,7 @@ type Props = {
 };
 
 export function SetForm(props: Props) {
-  const { title, saveTitle, method, unit, set, suggestion, onSave, children } = props;
+  const { ref, title, saveTitle, method, unit, set, suggestion, onSave, children } = props;
   const { t } = useTranslation();
   const language = useLanguage();
   const { colors } = useTheme();
@@ -56,17 +63,27 @@ export function SetForm(props: Props) {
         })
       : undefined;
 
-  async function onPress() {
-    if (saving) return;
+  async function submit() {
+    if (saving) return false;
     if (!checked.set) {
       setShowErrors(true);
-      return;
+      return false;
     }
     Keyboard.dismiss();
     setSaving(true);
     // Once saved, another form takes its place, so a second tap never saves the set twice.
-    if (!(await onSave(checked.set))) setSaving(false);
+    const saved = await onSave(checked.set);
+    if (!saved) setSaving(false);
+    return saved;
   }
+
+  useImperativeHandle(ref, () => ({
+    async saveWritten() {
+      const start = toDraft(set, unit, language);
+      const fields = ['weight', 'reps', 'minutes', 'seconds'] as const;
+      return fields.every((field) => draft[field] === start[field]) || submit();
+    },
+  }));
 
   const number = (field: 'reps' | 'minutes' | 'seconds', invalid: boolean) => (
     <TextBox
@@ -123,7 +140,7 @@ export function SetForm(props: Props) {
           {errorOf('reps')}
         </Text>
       ) : null}
-      <Button title={saveTitle} onPress={() => void onPress()} />
+      <Button title={saveTitle} onPress={() => void submit()} />
       {children}
     </View>
   );

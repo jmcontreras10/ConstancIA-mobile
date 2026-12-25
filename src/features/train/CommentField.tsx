@@ -35,6 +35,7 @@ export function CommentField({ saved, onSave }: Props) {
           accessibilityLabel={t('workout.comment')}
           value={text}
           onChangeText={setText}
+          onSubmitEditing={() => void onPress()}
           maxLength={workoutTextLimits.comment}
         />
         <Button secondary title={t('workout.saveComment')} onPress={() => void onPress()} />

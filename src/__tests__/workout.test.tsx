@@ -68,8 +68,6 @@ afterEach(() => jest.restoreAllMocks());
 test('does a whole workout, with kg and lb, reps and time', async () => {
   await open('/train');
   await press(train.start);
-  await header(workout.title);
-  await press(workout.add);
   await type(exercises.search, 'row');
   await press('Dumbbell row');
 
@@ -84,7 +82,7 @@ test('does a whole workout, with kg and lb, reps and time', async () => {
   await press(workout.saveSet);
   await savedSet(2, '20 kg per side × 10');
 
-  await press(workout.add);
+  await press(workout.finishExercise);
   await type(exercises.search, 'plank');
   await press('Plank');
   await type(workout.seconds, '45');
@@ -96,9 +94,11 @@ test('does a whole workout, with kg and lb, reps and time', async () => {
   await press(workout.saveSet);
   await savedSet(2, '45 s');
 
+  await press(workout.finishExercise);
+  await press('Workout · 2');
   await press(workout.finish);
   await type(workout.name, 'Back');
-  await press(workout.finish);
+  await press(workout.save);
   await header(tabs.train);
   expect(await screen.findByText(train.start)).toBeOnTheScreen();
 
@@ -132,23 +132,82 @@ test('does a whole workout, with kg and lb, reps and time', async () => {
 });
 
 test('an unfinished workout is closed as it is and another one starts, in one tap', async () => {
-  await begin(addDays(today, -1), [squat, { ...squat, exerciseId: 'plank', sets: [] }]);
+  await begin(addDays(today, -1), [squat]);
   await open('/train');
   expect(await screen.findByText('Yesterday · 1 set')).toBeOnTheScreen();
   await press(train.finishAndStart);
 
-  expect(await screen.findByText(workout.empty)).toBeOnTheScreen();
+  await header(workout.add);
   const [old, current] = await all();
   expect(old).toMatchObject({ status: 'finished', date: addDays(today, -1), exercises: [squat] });
   expect(current).toMatchObject({ status: 'inProgress', date: today, exercises: [] });
 });
 
-test('one without sets is not kept', async () => {
+test('one without sets leaves no trace', async () => {
   await begin(addDays(today, -1));
   await open('/train');
-  await press(train.finishAndStart);
-  await screen.findByText(workout.empty);
+  await press(train.start);
+  await header(workout.add);
   expect(await all()).toEqual([expect.objectContaining({ date: today, status: 'inProgress' })]);
+
+  await press(tabs.train);
+  expect(await screen.findByText(train.start)).toBeOnTheScreen();
+  expect(screen.queryByText(train.unfinished)).toBeNull();
+});
+
+test('an exercise can be changed before its first set, with nothing to undo', async () => {
+  await open('/train');
+  await press(train.start);
+  await type(exercises.search, 'row');
+  await press('Barbell row');
+  await header('Barbell row');
+  expect(screen.getByText(workout.notAdded)).toBeOnTheScreen();
+  expect((await workoutsRepo.inProgress())?.exercises).toEqual([]);
+
+  // The picker opens as it was left.
+  await press(workout.exercises);
+  expect(await screen.findByLabelText(exercises.search)).toHaveDisplayValue('row');
+  await press('Dumbbell row');
+  await header('Dumbbell row');
+});
+
+test('finishing an exercise goes back to the picker, as at the start and with it marked', async () => {
+  await begin(today);
+  await open('/workout');
+  await type(exercises.search, 'squat');
+  await press('Squat');
+  await header('Squat');
+  expect(screen.queryByRole('button', { name: workout.finishExercise })).toBeNull();
+  await type(workout.reps, '5');
+  await press(workout.saveSet);
+  await savedSet(1, '5 reps');
+  expect(screen.queryByRole('button', { name: 'Workout · 1' })).toBeNull();
+
+  await press(workout.finishExercise);
+  expect(await screen.findByLabelText(exercises.search)).toHaveDisplayValue('');
+  expect(screen.getByRole('button', { name: 'Workout · 1' })).toBeOnTheScreen();
+  const values = screen
+    .getAllByRole('button', { name: 'Squat' })
+    .map((each) => each.props.accessibilityValue.text);
+  // One in the picker, and one in the panel.
+  expect(values).toContain(`${exercises.groups.quads} · 1 set`);
+});
+
+test('finishing an exercise saves the set that is written, or says what is missing', async () => {
+  await begin(today, [squat]);
+  await open('/workout?exercise=squat');
+  await savedSet(1, '60 kg × 5');
+  await type(workout.reps, '0');
+  await press(workout.finishExercise);
+  expect(await screen.findByText(workout.errors.reps)).toBeOnTheScreen();
+
+  await type(workout.reps, '4');
+  await press(workout.finishExercise);
+  await header(workout.add);
+  expect((await workoutsRepo.inProgress())?.exercises[0].sets).toEqual([
+    ...squat.sets,
+    { reps: 4, weight: { value: 60, unit: 'kg' } },
+  ]);
 });
 
 test('continues where it was, and discards only after asking', async () => {
@@ -156,6 +215,8 @@ test('continues where it was, and discards only after asking', async () => {
   await open('/train');
   await press(train.continue);
   await savedSet(1, '60 kg × 5');
+  await press(workout.finishExercise);
+  await press('Workout · 1');
   await press(workout.finish);
   await press(train.discard);
   expect(await all()).toHaveLength(1);
@@ -167,7 +228,7 @@ test('continues where it was, and discards only after asking', async () => {
 
 test('a saved set can be corrected and deleted', async () => {
   await begin(today, [squat]);
-  await open('/workout');
+  await open('/workout?exercise=squat');
   await press('Set 1');
   expect(await screen.findByLabelText(workout.reps)).toHaveDisplayValue('5');
   await type(workout.reps, '6');
@@ -177,31 +238,43 @@ test('a saved set can be corrected and deleted', async () => {
   await press('Set 1');
   await press(workout.deleteSet);
   await waitFor(() => expect(screen.queryByRole('button', { name: 'Set 1' })).toBeNull());
-  expect((await workoutsRepo.inProgress())?.exercises[0].sets).toEqual([]);
+  expect((await workoutsRepo.inProgress())?.exercises).toEqual([]);
 });
 
 test('says what is missing in a set and saves nothing', async () => {
-  await begin(today, [{ ...squat, sets: [] }]);
-  await open('/workout');
+  await begin(today);
+  await open('/workout?exercise=squat');
   await type(workout.weight, '5000');
   await press(workout.saveSet);
   expect(screen.getByText('Enter a weight up to 1000 kg, or 0 for none.')).toBeOnTheScreen();
   expect(screen.getByText(workout.errors.reps)).toBeOnTheScreen();
-  expect((await workoutsRepo.inProgress())?.exercises[0].sets).toEqual([]);
+  expect((await workoutsRepo.inProgress())?.exercises).toEqual([]);
 });
 
-test('moves between exercises with the drawer and the buttons below', async () => {
-  await begin(today, [squat, { ...squat, exerciseId: 'plank', sets: [] }]);
+test('the side panel goes back to any exercise, and removes one after asking', async () => {
+  const plank = { ...squat, exerciseId: 'plank', sets: [{ seconds: 45 }] };
+  await begin(today, [squat, plank]);
   await open('/workout');
-  expect(await screen.findByText('Exercise 1 of 2')).toBeOnTheScreen();
-  await press('Plank');
-  expect(await screen.findByText('Exercise 2 of 2')).toBeOnTheScreen();
-  expect(await screen.findByRole('radio', { name: workout.methods.time })).toBeChecked();
+  // The picker and the panel both have a button for it.
+  const inPanel = async (value: string) => {
+    await press('Workout · 2');
+    return screen
+      .getAllByRole('button', { name: 'Plank' })
+      .filter((each) => each.props.accessibilityValue.text === value)[0];
+  };
+  await fireEvent.press(await inPanel('1 set'));
+  await header('Plank');
+  await savedSet(1, '45 s');
+  await press(workout.finishExercise);
+  await header(workout.add);
 
-  await fireEvent.press(screen.getAllByRole('button', { name: 'Plank' })[0]);
-  await header(workout.exercises);
-  await press('Squat');
-  expect(await screen.findByText('Exercise 1 of 2')).toBeOnTheScreen();
+  await fireEvent(await inPanel('1 set'), 'accessibilityAction', {
+    nativeEvent: { actionName: 'remove' },
+  });
+  expect((await workoutsRepo.inProgress())?.exercises).toHaveLength(2);
+  await answer(workout.remove);
+  expect(await screen.findByText('Today · 1 set')).toBeOnTheScreen();
+  expect((await workoutsRepo.inProgress())?.exercises).toEqual([squat]);
 });
 
 test('starts an exercise as it was the last time', async () => {
@@ -214,7 +287,7 @@ test('starts an exercise as it was the last time', async () => {
   ]);
   await workoutsRepo.change((current) => ({ ...current, status: 'finished' }));
   await begin(today);
-  await open('/workout/add');
+  await open('/workout');
   await press('Dumbbell row');
 
   expect(await screen.findByRole('checkbox', { name: workout.perSide })).toBeChecked();
@@ -225,25 +298,24 @@ test('starts an exercise as it was the last time', async () => {
 
 test('explains Per side without leaving the workout', async () => {
   await begin(today, [squat]);
-  await open('/workout');
+  await open('/workout?exercise=squat');
   await press(workout.perSideInfo);
   expect(await screen.findByText(workout.perSideHelp)).toBeOnTheScreen();
   expect(await workoutsRepo.inProgress()).toMatchObject({ exercises: [squat] });
 });
 
-test('keeps a comment, and removes an exercise after asking', async () => {
+test('keeps a comment', async () => {
   await begin(today, [squat]);
-  await open('/workout');
+  await open('/workout?exercise=squat');
   await press(workout.addComment);
   await type(workout.comment, ' Slow ');
-  await press(workout.saveComment);
+  // The key of the keyboard closes it and saves, like the button.
+  const box = screen.getByLabelText(workout.comment);
+  expect(box.props).toMatchObject({ returnKeyType: 'done', submitBehavior: 'blurAndSubmit' });
+  await fireEvent(box, 'submitEditing');
   expect(await screen.findByText('Slow')).toBeOnTheScreen();
 
-  await press(workout.options);
-  await answer(workout.remove);
-  expect((await workoutsRepo.inProgress())?.exercises).toHaveLength(1);
-  await answer(workout.remove);
-  expect(await screen.findByText(workout.empty)).toBeOnTheScreen();
+  expect((await workoutsRepo.inProgress())?.exercises[0].comment).toBe('Slow');
 });
 
 test('logs an earlier day, with no times', async () => {

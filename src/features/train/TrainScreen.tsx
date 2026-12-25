@@ -25,11 +25,13 @@ import { countSets, exerciseToOpen, finishWorkout } from './workout';
 export function TrainScreen() {
   const { t } = useTranslation();
   const { status, data: workout, reload } = useWorkout();
+  // One with no sets has nothing to continue: the next one takes its place.
+  const unfinished = workout && countSets(workout) > 0 ? workout : null;
 
   return (
     <Screen title={t('tabs.train')}>
       {status === 'error' ? <LoadError onRetry={() => void reload()} /> : null}
-      {status === 'ready' ? workout ? <Unfinished workout={workout} /> : <Start /> : null}
+      {status === 'ready' ? unfinished ? <Unfinished workout={unfinished} /> : <Start /> : null}
     </Screen>
   );
 }
@@ -43,7 +45,7 @@ function Start() {
   const [earlier, setEarlier] = useState<LocalDay | null>(null);
 
   async function start(day: LocalDay) {
-    if (await save(() => workoutsRepo.start(day))) router.navigate('/workout');
+    if (await save(() => workoutsRepo.start(day, () => null))) router.navigate('/workout');
   }
 
   return (
@@ -84,10 +86,9 @@ function Unfinished({ workout }: { workout: Workout }) {
 
   async function finishAndStart() {
     const now = new Date();
-    const saved = await save(async () => {
-      await workoutsRepo.change((current) => finishWorkout(current, now));
-      await workoutsRepo.start(toLocalDay(now));
-    });
+    const saved = await save(() =>
+      workoutsRepo.start(toLocalDay(now), (current) => finishWorkout(current, now)),
+    );
     if (saved) router.navigate('/workout');
   }
 

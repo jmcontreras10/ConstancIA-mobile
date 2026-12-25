@@ -11,14 +11,12 @@ type Props = {
   title: string;
   onPress: () => void;
   icon?: IconName;
-  /** Puts the icon after the text, such as an arrow that goes forward. */
-  iconAtEnd?: boolean;
   /** For something that deletes. */
   destructive?: boolean;
 };
 
 /** An action written as plain text, quieter than a button. */
-export function LinkButton({ title, onPress, icon, iconAtEnd = false, destructive }: Props) {
+export function LinkButton({ title, onPress, icon, destructive }: Props) {
   const { colors } = useTheme();
   const color = destructive ? colors.error : colors.accent;
 
@@ -27,11 +25,7 @@ export function LinkButton({ title, onPress, icon, iconAtEnd = false, destructiv
       accessibilityRole="button"
       accessibilityLabel={title}
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.link,
-        iconAtEnd && styles.reversed,
-        pressed && styles.pressed,
-      ]}
+      style={({ pressed }) => [styles.link, pressed && styles.pressed]}
     >
       {icon ? <Ionicons name={icon} size={22} color={color} /> : null}
       <Text numberOfLines={1} style={[styles.title, { color }]}>
@@ -49,7 +43,6 @@ const styles = StyleSheet.create({
     minHeight: 44,
     flexShrink: 1,
   },
-  reversed: { flexDirection: 'row-reverse' },
   pressed: { opacity: 0.6 },
   title: { flexShrink: 1, fontSize: fontSizes.body, fontWeight: '600' },
 });
