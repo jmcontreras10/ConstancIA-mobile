@@ -103,9 +103,20 @@ src/
 - **Devices:** phones only, in portrait.
 - **Platforms:** each milestone is checked on iOS first. Android is checked later.
 - **Development:** Expo Go, which opens the app without installing it.
-- **Everyday use:** also Expo Go for now, with the development server running. Installing the app on the phone is left for later.
+- **Everyday use on iOS:** the app installed from TestFlight, which works without the development server. Only internal testers, so there is no Apple review. Each build can be used for 90 days.
+- **Everyday use on Android:** Expo Go for now. How to install it is still pending.
 - **Test data does not move.** What was logged in Expo Go does not pass to the installed app.
-- Until the app is installed, use only libraries that work in Expo Go.
+- Each milestone is still reviewed in Expo Go, so use only libraries that work in it.
+
+**A new version for TestFlight.** Expo builds the app on its servers, keeps the signing files and sends the build to Apple. It needs an Expo account and a paid Apple Developer account. From an updated `main`:
+
+```bash
+npx eas-cli@latest build --platform ios --profile production --auto-submit
+```
+
+- `eas.json` has the configuration. Expo raises the build number by itself. The visible version is `version` in `app.json`.
+- The app declares that it uses no encryption of its own, which Apple asks for in every build. Review it if that changes, for example when there is a server.
+- Never commit signing files, Apple keys or an account name.
 
 ## 5. Tests
 
@@ -117,7 +128,7 @@ src/
 
 - Each milestone has its own branch and one pull request into `main`.
 - The reviewer tries it on the phone, reviews the pull request and merges it. Nobody else merges.
-- **CI:** GitHub Actions checks types, lint and tests on every pull request. The configuration is in `.github/workflows/ci.yml`. There is no deployment.
+- **CI:** GitHub Actions checks types, lint and tests on every pull request. The configuration is in `.github/workflows/ci.yml`. It deploys nothing: a TestFlight build is started by hand. See section 4.
 - CI only reads the code and uses no private values. It needs three scripts in `package.json`: `typecheck`, `lint` and `test`. Milestone 1 creates them.
 
 ## 7. Pending
@@ -128,6 +139,6 @@ Each choice must be settled before the milestone in the last column starts.
 |---|---|---|---|
 | 18 | Where photos are kept | Only inside the app | 12 |
 | 19 | Chart library | react-native-gifted-charts | 13 |
-| – | How the app is installed on a phone | From Xcode, with a free Apple account. The signature lasts 7 days. On Android, an APK file | 15 |
+| – | How the app is installed on an Android phone. On iOS it is TestFlight | An APK file | 15 |
 
 The numbers are the ones used when the questions were asked.
