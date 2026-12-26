@@ -51,7 +51,8 @@ async function openApp(firstScreen: string) {
 async function chooseDate(label: string, date: Date) {
   await fireEvent.press(button(label));
   await fireEvent(screen.getByTestId('date-picker'), 'valueChange', {}, date);
-  await fireEvent.press(button(en.date.done));
+  // The bar of the description, which here is always drawn, has a button with the same name.
+  await fireEvent.press(screen.getAllByRole('button', { name: en.date.done })[0]);
 }
 
 beforeEach(async () => {
@@ -188,13 +189,16 @@ describe('with a saved profile', () => {
     });
   });
 
-  test('the number pad has a button to close it', async () => {
+  test('the keyboard of a number has a key to close it, and a tall box adds lines', async () => {
     await openApp('Home');
     await fireEvent.press(tab('Profile'));
 
-    const { inputAccessoryViewButtonLabel } = (await screen.findByLabelText(en.profile.height))
-      .props;
-    expect(inputAccessoryViewButtonLabel).toBe(en.date.done);
+    const height = await screen.findByLabelText(en.profile.height);
+    expect(height.props).toMatchObject({
+      keyboardType: 'numbers-and-punctuation',
+      returnKeyType: 'done',
+    });
+    expect(field(en.profile.description).props.submitBehavior).toBeUndefined();
   });
 
   test('Profile does not save an empty name', async () => {

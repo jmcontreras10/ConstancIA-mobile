@@ -309,18 +309,16 @@ test('explains Per side without leaving the workout', async () => {
   expect(await workoutsRepo.inProgress()).toMatchObject({ exercises: [squat] });
 });
 
-test('keeps a comment', async () => {
+test('keeps a comment, with its lines', async () => {
   await begin(today, [squat]);
   await open('/workout?exercise=squat');
   await press(workout.addComment);
-  await type(workout.comment, ' Slow ');
-  // The key of the keyboard closes it and saves, like the button.
-  const box = screen.getByLabelText(workout.comment);
-  expect(box.props).toMatchObject({ returnKeyType: 'done', submitBehavior: 'blurAndSubmit' });
-  await fireEvent(box, 'submitEditing');
-  expect(await screen.findByText('Slow')).toBeOnTheScreen();
+  await type(workout.comment, ' Slow\nand steady ');
+  // The return key adds a line, and the button above the keyboard closes it and saves.
+  await press(resources.en.translation.date.done);
+  expect(await screen.findByText('Slow\nand steady')).toBeOnTheScreen();
 
-  expect((await workoutsRepo.inProgress())?.exercises[0].comment).toBe('Slow');
+  expect((await workoutsRepo.inProgress())?.exercises[0].comment).toBe('Slow\nand steady');
 });
 
 test('logs an earlier day, with no times', async () => {
@@ -452,4 +450,12 @@ test('the history of an exercise is the same one in both languages', async () =>
   });
   expect(await screen.findByText('Ayer')).toBeOnTheScreen();
   expect(screen.getByText('60 kg × 5, 8 reps')).toBeOnTheScreen();
+});
+
+test('a number box leaves out what is not part of a number', async () => {
+  await begin(today);
+  await open('/workout?exercise=squat');
+  await type(workout.weight, '22,5 kg');
+  expect(screen.getByLabelText(workout.weight)).toHaveDisplayValue('22,5');
+  expect(screen.getByLabelText(workout.weight).props.returnKeyType).toBe('done');
 });

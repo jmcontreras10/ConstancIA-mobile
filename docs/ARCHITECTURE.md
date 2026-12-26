@@ -90,6 +90,7 @@ src/
 - **Exercises:** they have no section. The picker lives in `shared/exercises/`, and only Train and Plan open it.
 - **Suggested values:** shown in gray inside the empty box, and accepted by saving. The first case is a new set, which suggests the last weight and reps.
 - **Drawers:** the ones that come from the bottom are the phone's own sheet (`formSheet`). The list of the workout is the side `Drawer` of Expo Router. Both open and close like in any other app.
+- **Keyboards:** on iOS, numbers use the phone's keyboard of numbers and signs, because the number pads have no key to close them. A tall box keeps the return key for new lines and has a Done button in a solid bar above the keyboard.
 - **Light and dark:** both exist from the first milestone and follow the phone's setting. Every screen is reviewed in both.
 - **Spanish:** the app speaks to the user as "tú".
 - **App icon:** a placeholder for now.
