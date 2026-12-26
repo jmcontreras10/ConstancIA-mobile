@@ -1,4 +1,5 @@
 import { addDays, daysBetween, type LocalDay } from '@/shared/dates/localDay';
+import { average } from '@/shared/quantity/average';
 import { convert } from '@/shared/quantity/quantity';
 import type { DailyLog } from '@/shared/types/dailyLog';
 import type { Weight } from '@/shared/types/quantity';
@@ -12,12 +13,6 @@ const periodDays: Record<Period, number> = { week: 7, month: 30, quarter: 90, ye
 /** The first day of the period that ends on the given one, which counts too. */
 export function firstDay(period: Period, lastDay: LocalDay): LocalDay {
   return addDays(lastDay, 1 - periodDays[period]);
-}
-
-/** Null when there is nothing to average, so an empty period is never shown as 0. */
-export function average(values: number[]): number | null {
-  if (values.length === 0) return null;
-  return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
 /**

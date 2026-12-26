@@ -28,14 +28,14 @@ A plan shows the progress of its goals, and the user can finish it, cancel it or
 
 From the spec:
 
-- [ ] There are never two active plans at once.
-- [ ] If a plan estimated to end on March 30 is finished on March 15, its card shows March 15.
-- [ ] With a goal of 7 to 8 hours and an average of 6 h 40 min, the sleep goal says "below".
-- [ ] A goal that was not set does not appear, and one without data says so.
-- [ ] Replacing a plan leaves the old one closed with its real end date and the new one as the only active plan.
+- [x] There are never two active plans at once.
+- [x] If a plan estimated to end on March 30 is finished on March 15, its card shows March 15.
+- [x] With a goal of 7 to 8 hours and an average of 6 h 40 min, the sleep goal says "below".
+- [x] A goal that was not set does not appear, and one without data says so.
+- [x] Replacing a plan leaves the old one closed with its real end date and the new one as the only active plan.
 
 Also:
 
-- [ ] Leaving Change plan halfway changes nothing.
+- [x] Leaving Change plan halfway changes nothing.
 
 Then stop and wait for the review. Do not start the next milestone.

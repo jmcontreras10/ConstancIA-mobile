@@ -1,7 +1,7 @@
 import { randomUUID } from 'expo-crypto';
 
 import { addDays, type LocalDay } from '@/shared/dates/localDay';
-import { type LockedPlan, type Plan, planSchema } from '@/shared/types/plan';
+import { type LockedPlan, type Plan, type PlanDraft, planSchema } from '@/shared/types/plan';
 
 import { getDatabase } from './database';
 import { createQueue } from './inOrder';
@@ -74,6 +74,30 @@ export const plansRepo = {
       if (!next || !isNext(next)) throw new Error('A plan that started cannot start again');
       const active = plans.find(isActive);
       await save(...(active && close ? [{ ...active, ...close }] : []), start(next));
+    }),
+
+  /** Saves a new draft, in the place of the next plan if there is one. */
+  replaceNext: (draft: PlanDraft) =>
+    inOrder(async () => {
+      const next = (await all()).find(isNext);
+      if (!next) return save(draft);
+      const valid = planSchema.parse(draft);
+      const db = await getDatabase();
+      // One statement, so the old one is never lost without the new one.
+      await db.runAsync(
+        'UPDATE plans SET id = ?, doc = ? WHERE id = ?',
+        valid._id,
+        JSON.stringify(valid),
+        next._id,
+      );
+    }),
+
+  /** Closes the active plan. */
+  close: (id: string, closing: Closing) =>
+    inOrder(async () => {
+      const plan = await get(id);
+      if (!plan || !isActive(plan)) throw new Error('Only an active plan can be closed');
+      await save({ ...plan, ...closing });
     }),
 
   /** Makes the scheduled plan active once its day comes. The one before it finished the day before. */

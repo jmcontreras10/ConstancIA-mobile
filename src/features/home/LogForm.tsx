@@ -4,10 +4,11 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/shared/components/Button';
 import { Field } from '@/shared/components/Field';
+import { NumberField } from '@/shared/components/NumberField';
 import { QuantityInput } from '@/shared/components/QuantityInput';
-import { TextBox } from '@/shared/components/TextBox';
 import type { LocalDay } from '@/shared/dates/localDay';
 import { useLanguage } from '@/shared/i18n';
+import { limitTexts, type LogField } from '@/shared/quantity/limits';
 import { dailyLogsRepo } from '@/shared/repositories/dailyLogsRepo';
 import { useSave } from '@/shared/repositories/useSave';
 import { fontSizes, spacing } from '@/shared/theme/theme';
@@ -15,16 +16,7 @@ import { useTheme } from '@/shared/theme/useTheme';
 import type { DailyLog } from '@/shared/types/dailyLog';
 import type { Weight } from '@/shared/types/quantity';
 
-import {
-  checkDraft,
-  hasEntry,
-  limitTexts,
-  type LogDraft,
-  type LogField,
-  type LogItem,
-  removal,
-  toDraft,
-} from './dailyLog';
+import { checkDraft, hasEntry, type LogDraft, type LogItem, removal, toDraft } from './dailyLog';
 
 type Props = {
   item: LogItem;
@@ -129,27 +121,6 @@ export function LogForm({ item, day, log, unit, onSaved }: Props) {
         <Text style={[styles.note, { color: colors.textMuted }]}>{t(`log.${item}.hint`)}</Text>
       ) : null}
     </View>
-  );
-}
-
-type NumberFieldProps = {
-  label: string;
-  text: string;
-  onChangeText: (text: string) => void;
-  error?: string;
-};
-
-function NumberField({ label, text, onChangeText, error }: NumberFieldProps) {
-  return (
-    <Field label={label} error={error}>
-      <TextBox
-        accessibilityLabel={label}
-        inputMode="numeric"
-        value={text}
-        onChangeText={onChangeText}
-        invalid={Boolean(error)}
-      />
-    </Field>
   );
 }
 

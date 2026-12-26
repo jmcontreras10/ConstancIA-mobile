@@ -1,10 +1,10 @@
+import { limitTexts } from '@/shared/quantity/limits';
 import type { DailyLog } from '@/shared/types/dailyLog';
 
 import {
   checkDraft,
   hasEntry,
   isLogged,
-  limitTexts,
   type LogDraft,
   type LogItem,
   savedText,

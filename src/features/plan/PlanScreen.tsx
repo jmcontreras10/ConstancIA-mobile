@@ -6,28 +6,33 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/shared/components/Button';
 import { LoadError } from '@/shared/components/LoadError';
 import { Screen } from '@/shared/components/Screen';
-import type { LocalDay } from '@/shared/dates/localDay';
+import { formatLocalDay, type LocalDay } from '@/shared/dates/localDay';
+import { useToday } from '@/shared/dates/useToday';
+import { useLanguage } from '@/shared/i18n';
 import { plansRepo } from '@/shared/repositories/plansRepo';
 import { useSave } from '@/shared/repositories/useSave';
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
-import type { Plan } from '@/shared/types/plan';
+import type { LockedPlan, Plan } from '@/shared/types/plan';
 
-import { replacedOn, sortPlans } from './plan';
+import { isOverdue, replacedOn, sortPlans } from './plan';
 import { PlanStatusText } from './PlanStatusText';
 import { usePlans } from './usePlan';
 import { usePlanTexts } from './usePlanTexts';
+import { useReplacePlan } from './useReplacePlan';
 
 export function PlanScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
   const save = useSave();
+  const today = useToday();
   const { status, data, reload } = usePlans();
   const plans = sortPlans(data ?? []);
   const hasNext = plans.some((plan) => plan.status === 'draft' || plan.status === 'scheduled');
 
   const open = (id: string) => router.navigate({ pathname: '/plans/[id]', params: { id } });
+  const replacing = useReplacePlan(open);
   const create = () => save(async () => open(await plansRepo.draft()));
 
   return (
@@ -36,6 +41,16 @@ export function PlanScreen() {
       {status === 'ready' && plans.length === 0 ? (
         <Text style={[styles.text, { color: colors.textMuted }]}>{t('plan.empty')}</Text>
       ) : null}
+      {plans.map((plan) =>
+        plan.status === 'active' && isOverdue(plan, plans, today) ? (
+          <EndedNotice
+            key={`ended-${plan._id}`}
+            plan={plan}
+            onFinish={() => replacing.askToFinish(plan)}
+            onContinue={() => void replacing.change(plan)}
+          />
+        ) : null,
+      )}
       {plans.map((plan) => (
         <PlanCard
           key={plan._id}
@@ -53,6 +68,28 @@ export function PlanScreen() {
         />
       ) : null}
     </Screen>
+  );
+}
+
+type NoticeProps = { plan: LockedPlan; onFinish: () => void; onContinue: () => void };
+
+/** Asks what to do with a plan that passed its estimated end. It stays until the user decides. */
+function EndedNotice({ plan, onFinish, onContinue }: NoticeProps) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const language = useLanguage();
+
+  return (
+    <View style={[styles.notice, { borderColor: colors.accent }]}>
+      <Text accessibilityRole="header" style={[styles.name, { color: colors.text }]}>
+        {t('plan.endedTitle', { name: plan.name })}
+      </Text>
+      <Text style={[styles.text, { color: colors.textMuted }]}>
+        {t('plan.endedMessage', { date: formatLocalDay(plan.estimatedEndDate, language) })}
+      </Text>
+      <Button title={t('plan.finish')} onPress={onFinish} />
+      <Button secondary title={t('plan.continue')} onPress={onContinue} />
+    </View>
   );
 }
 
@@ -100,6 +137,7 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     borderRadius: radii.md,
   },
+  notice: { gap: spacing.md, padding: spacing.md, borderWidth: 1, borderRadius: radii.md },
   pressed: { opacity: 0.6 },
   texts: { flex: 1, gap: spacing.xs },
   name: { fontSize: fontSizes.heading, fontWeight: '700' },

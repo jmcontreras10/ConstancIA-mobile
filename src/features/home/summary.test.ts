@@ -1,6 +1,7 @@
+import { average } from '@/shared/quantity/average';
 import type { DailyLog } from '@/shared/types/dailyLog';
 
-import { average, firstDay, summarize, weeklyTrend } from './summary';
+import { firstDay, summarize, weeklyTrend } from './summary';
 
 const day = (date: string, values: Partial<DailyLog>): DailyLog => ({ _id: date, date, ...values });
 const kg = (value: number) => ({ weight: { value, unit: 'kg' as const } });

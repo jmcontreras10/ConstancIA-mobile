@@ -6,6 +6,7 @@ import {
   closeNow,
   finishDay,
   isBlank,
+  isOverdue,
   missingIn,
   overlaps,
   putExercise,
@@ -110,4 +111,21 @@ test('the active plan makes room for the new one', () => {
   const next = startPlan({ ...draft, startDate: '2027-02-01' }, today);
   expect(replacedOn([active, next])).toBe('2027-01-31');
   expect(replacedOn([active, draft])).toBeUndefined();
+});
+
+test('a plan that passed its end asks what to do, unless another one is scheduled', () => {
+  const active = locked('now', 'active');
+  const next = startPlan(
+    { ...draft, startDate: '2027-04-10', estimatedEndDate: '2027-06-01' },
+    today,
+  );
+  expect(isOverdue(active, [active], '2027-03-28')).toBe(false);
+  expect(isOverdue(active, [active, draft], '2027-03-29')).toBe(true);
+  expect(isOverdue(active, [active, next], '2027-03-29')).toBe(false);
+});
+
+test('a draft with only a goal is not blank', () => {
+  const blank: PlanDraft = { _id: 'p', status: 'draft', sessions: [] };
+  expect(isBlank({ ...blank, goals: { kcal: undefined } })).toBe(true);
+  expect(isBlank({ ...blank, goals: { kcal: { min: 1, max: 2 } } })).toBe(false);
 });

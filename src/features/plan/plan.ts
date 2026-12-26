@@ -21,6 +21,7 @@ export const isBlank = (plan: Plan) =>
   !plan.name &&
   !plan.startDate &&
   !plan.estimatedEndDate &&
+  Object.values(plan.goals ?? {}).every((goal) => goal === undefined) &&
   usedSessions(plan).length === 0;
 
 const position: Record<PlanStatus, number> = {
@@ -151,3 +152,7 @@ export function closeNow(
   if (choice === 'canceled') return { status: 'canceled', endDate: today };
   return start > today ? undefined : { status: 'finished', endDate: addDays(start, -1) };
 }
+
+/** Whether the active plan passed its estimated end and nothing is going to replace it. */
+export const isOverdue = (plan: Plan, plans: Plan[], today: LocalDay) =>
+  plan.status === 'active' && plan.estimatedEndDate < today && !replacedOn(plans);
