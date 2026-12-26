@@ -26,6 +26,7 @@ import {
   type GoalErrors,
   type GoalKind,
   goalKinds,
+  needsMin,
   putGoal,
   type SideDraft,
   toGoalDraft,
@@ -132,9 +133,9 @@ function GoalForm({ kind, initial, isSet, onSave }: FormProps) {
       </Text>
       {side('from')}
       {side('to')}
-      {errors.together ? (
+      {errors.together || errors.empty ? (
         <Text accessibilityRole="alert" style={[styles.hint, { color: colors.error }]}>
-          {t(`plan.goals.together.${group}`)}
+          {t(errors.empty ? 'plan.goals.empty' : `plan.goals.together.${group}`)}
         </Text>
       ) : null}
       <Button title={t('plan.goals.save')} onPress={() => void submit(checked.goal)} />
@@ -184,7 +185,7 @@ function GoalSide({ kind, end, value, onChange, invalid }: SideProps) {
   }
 
   const label = t(end === 'from' ? 'plan.goals.min' : 'plan.goals.max');
-  const optional = end === 'to';
+  const optional = end === 'to' || !needsMin(kind);
   if (kind !== 'sleepMinutes') {
     return (
       <NumberField

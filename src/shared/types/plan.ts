@@ -58,6 +58,13 @@ const range = (value: z.ZodNumber) =>
     .object({ min: value, max: value.optional() })
     .refine(({ min, max }) => max === undefined || min < max);
 
+/** Calories can have only a maximum too, but never neither of the two. */
+const kcalRange = z
+  .object({ min: kcalSchema.optional(), max: kcalSchema.optional() })
+  .refine(({ min, max }) =>
+    min === undefined ? max !== undefined : max === undefined || min < max,
+  );
+
 /** All of them are optional. What is left out has no goal. */
 const goalsSchema = z.object({
   weight: z
@@ -65,7 +72,7 @@ const goalsSchema = z.object({
     .refine(({ start, target }) => convert(start, target.unit).value !== target.value)
     .optional(),
   sleepMinutes: range(sleepMinutesSchema).optional(),
-  kcal: range(kcalSchema).optional(),
+  kcal: kcalRange.optional(),
   proteinG: range(proteinSchema).optional(),
 });
 

@@ -48,9 +48,11 @@ export function useGoalTexts() {
       }
       const range = goals?.[kind];
       if (!range) return null;
-      if (range.max === undefined)
-        return t('plan.goals.atLeast', { value: value(kind, range.min) });
-      return t('plan.goals.fromTo', { from: value(kind, range.min), to: value(kind, range.max) });
+      const { min, max } = range;
+      if (min === undefined)
+        return max === undefined ? null : t('plan.goals.atMost', { value: value(kind, max) });
+      if (max === undefined) return t('plan.goals.atLeast', { value: value(kind, min) });
+      return t('plan.goals.fromTo', { from: value(kind, min), to: value(kind, max) });
     },
     /** The average, and what it means for the goal. */
     progress(progress: GoalProgress): { average: string; result: string; good: boolean } {

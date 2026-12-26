@@ -48,6 +48,19 @@ test('without a maximum, the goal is below or reached', () => {
   expect(progress('sleepMinutes', sleep, night(600))).toMatchObject({ status: 'reached' });
 });
 
+test('calories can have only a maximum', () => {
+  const kcal = plan({ kcal: { max: 2300 } });
+  const eaten = (amount: number) => [day('2027-01-10', { nutrition: { kcal: amount } })];
+  expect(progress('kcal', kcal, eaten(1500))).toMatchObject({ status: 'within' });
+  expect(progress('kcal', kcal, eaten(2300))).toMatchObject({ status: 'within' });
+  expect(progress('kcal', kcal, eaten(2301))).toMatchObject({ status: 'above' });
+
+  const draft = toGoalDraft('kcal', kcal.goals, null, 'kg', 'es');
+  expect(checkGoal('kcal', draft).goal).toEqual(kcal.goals);
+  const nothing = toGoalDraft('kcal', undefined, null, 'kg', 'es');
+  expect(checkGoal('kcal', nothing).errors).toEqual({ empty: true });
+});
+
 test('an average uses the days of the plan that have an entry', () => {
   const protein = plan({ proteinG: { min: 140, max: 160 } });
   const logs = [

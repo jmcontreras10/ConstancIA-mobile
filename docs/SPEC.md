@@ -197,8 +197,9 @@ All goals are optional and are compared with the daily data from Home.
 
 - The starting weight is prefilled with the latest entry and can be changed. The target must be different from it.
 - A range needs its minimum. The maximum is optional and is higher than the minimum. Without it, the goal is to get at least to the minimum.
+- Calories can also have only a maximum, and the goal is then not to go over it. At least one of the two is needed.
 - The weight goal says how much is left, or that it was reached once the average gets to the target or passes it.
-- Sleep, calories and protein show the average and whether it is **below, within or above** the range. Without a maximum, it is below or reached.
+- Sleep, calories and protein show the average and whether it is **below, within or above** the range. Without a maximum, it is below or reached. Without a minimum, it is within or above.
 - Averages follow the Home rule: an empty day does not count as zero.
 - When the plan closes, its results are calculated up to its closing date. A scheduled plan shows its goals without results.
 

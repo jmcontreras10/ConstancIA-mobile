@@ -51,6 +51,9 @@ export function toGoalDraft(
   return { from: side(range.min), to: side(range.max) };
 }
 
+/** Only calories can have a maximum without a minimum. */
+export const needsMin = (kind: GoalKind) => kind !== 'kcal';
+
 const wholeSchemas = { kcal: kcalSchema, proteinG: proteinSchema };
 
 export type GoalErrors = {
@@ -58,6 +61,8 @@ export type GoalErrors = {
   to?: boolean;
   /** The two ends are fine on their own, but not together. */
   together?: boolean;
+  /** Neither end of the range was written. */
+  empty?: boolean;
 };
 
 /** The goal to save, or what is wrong with it. */
@@ -81,15 +86,14 @@ export function checkGoal(
     kind === 'sleepMinutes'
       ? sleepMinutesSchema.safeParse(readHours(text, minutes))
       : wholeSchemas[kind].safeParse(parseWhole(text));
-  const min = read(from);
-  // The maximum can be left empty.
-  const noMax = to.text.trim() === '' && to.minutes.trim() === '';
-  if (noMax && min.success) return { goal: { [kind]: { min: min.data } } };
-  const max = read(to);
-  if (!min.success || !max.success)
-    return { goal: null, errors: { from: !min.success, to: !noMax && !max.success } };
-  if (min.data >= max.data) return { goal: null, errors: { together: true } };
-  return { goal: { [kind]: { min: min.data, max: max.data } } };
+  const isEmpty = ({ text, minutes }: SideDraft) => text.trim() === '' && minutes.trim() === '';
+  const min = isEmpty(from) && !needsMin(kind) ? undefined : read(from);
+  const max = isEmpty(to) ? undefined : read(to);
+  if (!min && !max) return { goal: null, errors: { empty: true } };
+  if (min?.success === false || max?.success === false)
+    return { goal: null, errors: { from: min?.success === false, to: max?.success === false } };
+  if (min && max && min.data >= max.data) return { goal: null, errors: { together: true } };
+  return { goal: { [kind]: { ...(min && { min: min.data }), ...(max && { max: max.data }) } } };
 }
 
 /** Sets a goal of a draft, or removes it when it is undefined. */
@@ -124,8 +128,8 @@ export type GoalProgress =
   | { kind: 'weight'; average: Weight; left: number }
   | { kind: Exclude<GoalKind, 'weight'>; average: number; status: RangeStatus };
 
-function rangeStatus(value: number, { min, max }: { min: number; max?: number }): RangeStatus {
-  if (value < min) return 'below';
+function rangeStatus(value: number, { min, max }: { min?: number; max?: number }): RangeStatus {
+  if (min !== undefined && value < min) return 'below';
   if (max === undefined) return 'reached';
   return value > max ? 'above' : 'within';
 }

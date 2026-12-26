@@ -193,7 +193,9 @@
       "below": "Below",
       "within": "Within",
       "above": "Above",
-      "atLeast": "At least {{value}}"
+      "atLeast": "At least {{value}}",
+      "atMost": "At most {{value}}",
+      "empty": "Write a minimum, a maximum, or both."
     },
     "replaceDraft": "There can be only one next plan. To prepare another one from the active plan, your draft {{name}} has to be deleted.",
     "replaceScheduled": "There can be only one next plan. To prepare another one from the active plan, your scheduled plan {{name}} has to be deleted.",

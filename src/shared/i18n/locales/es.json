@@ -193,7 +193,9 @@
       "below": "Por debajo",
       "within": "Dentro",
       "above": "Por encima",
-      "atLeast": "Al menos {{value}}"
+      "atLeast": "Al menos {{value}}",
+      "atMost": "Máximo {{value}}",
+      "empty": "Escribe un mínimo, un máximo o ambos."
     },
     "replaceDraft": "Solo puede haber un plan siguiente. Para preparar otro a partir del activo, hay que borrar tu borrador {{name}}.",
     "replaceScheduled": "Solo puede haber un plan siguiente. Para preparar otro a partir del activo, hay que borrar tu plan programado {{name}}.",

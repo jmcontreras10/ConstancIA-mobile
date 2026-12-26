@@ -129,3 +129,13 @@ test('a new draft takes the place of the next plan, and never of the active one'
   await plansRepo.replaceNext(draft(second));
   expect((await plansRepo.all()).map(({ _id }) => _id)).toEqual([active, second]);
 });
+
+test('a range of calories needs at least one end, in order', async () => {
+  const id = await plansRepo.draft();
+  const save = (kcal: { min?: number; max?: number }) =>
+    plansRepo.changeNext(id, (plan) => ({ ...plan, goals: { kcal } }));
+  await save({ max: 2300 });
+  expect(await plansRepo.get(id)).toMatchObject({ goals: { kcal: { max: 2300 } } });
+  await expect(save({})).rejects.toThrow();
+  await expect(save({ min: 2300, max: 2000 })).rejects.toThrow();
+});

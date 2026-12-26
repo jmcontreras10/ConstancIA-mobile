@@ -339,6 +339,13 @@ test('sets, corrects and removes the goals of a draft', async () => {
   await press(plan.goals.save);
   expect(await screen.findByText('At least 6 h')).toBeOnTheScreen();
 
+  await press(summary.kcal);
+  await press(plan.goals.save);
+  expect(await screen.findByText(plan.goals.empty)).toBeOnTheScreen();
+  await type(`${plan.goals.max} (kcal)`, '2300');
+  await press(plan.goals.save);
+  expect(await screen.findByText('At most 2,300 kcal')).toBeOnTheScreen();
+
   await press(log.weight.name);
   await press(plan.goals.remove);
   await header(plan.new);
