@@ -13,6 +13,7 @@ A plan shows the progress of its goals, and the user can finish it, cancel it or
 - Allow closing a plan as Finished or Canceled.
 - Add Change plan, which opens a new plan already filled in.
 - Ask what to do when the estimated end date passes.
+- Settle what happens to the active plan when a scheduled one reaches its start date.
 
 ## Not in this milestone
 

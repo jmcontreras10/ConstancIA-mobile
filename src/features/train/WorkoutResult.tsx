@@ -10,7 +10,7 @@ import { useTheme } from '@/shared/theme/useTheme';
 import { units } from '@/shared/types/quantity';
 import type { Workout } from '@/shared/types/workout';
 
-import { formatDuration } from './setDraft';
+import { formatDuration } from '@/shared/dates/duration';
 import { compareLoad, durationOf, totalLoad, totalTime } from './summary';
 import { countSets } from './workout';
 

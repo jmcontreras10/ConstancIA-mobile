@@ -10,7 +10,7 @@ import { Screen } from '@/shared/components/Screen';
 import { useSave } from '@/shared/repositories/useSave';
 import { workoutsRepo } from '@/shared/repositories/workoutsRepo';
 
-import { BackTo } from './BackTo';
+import { BackTo } from '@/shared/components/BackTo';
 import { NameAndNote } from './NameAndNote';
 import { useDiscard } from './useDiscard';
 import { useWorkout } from './useWorkout';

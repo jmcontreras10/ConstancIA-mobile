@@ -1,8 +1,8 @@
-import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ExercisePicker, type PickerFilter } from '@/shared/exercises/ExercisePicker';
+import { usePickerLinks } from '@/shared/exercises/usePickerLinks';
 import type { Workout } from '@/shared/types/workout';
 
 type Props = {
@@ -14,7 +14,7 @@ type Props = {
 /** The exercise picker, with a mark on what the workout already has. */
 export function WorkoutPicker({ workout, start, onPick }: Props) {
   const { t } = useTranslation();
-  const router = useRouter();
+  const links = usePickerLinks();
   const marks = useMemo(
     () =>
       Object.fromEntries(
@@ -31,10 +31,7 @@ export function WorkoutPicker({ workout, start, onPick }: Props) {
       start={start}
       marks={marks}
       onPick={({ id }, used) => onPick(id, used)}
-      onDetails={({ id }) => router.navigate({ pathname: '/exercises/[id]', params: { id } })}
-      onCreate={(name, group) =>
-        router.navigate({ pathname: '/exercises/form', params: { name, ...(group && { group }) } })
-      }
+      {...links}
     />
   );
 }

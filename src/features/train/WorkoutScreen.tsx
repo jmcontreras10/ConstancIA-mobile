@@ -12,7 +12,7 @@ import { useExercises } from '@/shared/exercises/useExercises';
 import { useSave } from '@/shared/repositories/useSave';
 import { workoutsRepo } from '@/shared/repositories/workoutsRepo';
 
-import { BackTo } from './BackTo';
+import { BackTo } from '@/shared/components/BackTo';
 import { ExerciseLog } from './ExerciseLog';
 import type { SetFormHandle } from './SetForm';
 import { useWorkout } from './useWorkout';

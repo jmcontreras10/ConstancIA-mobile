@@ -7,7 +7,7 @@ import { LinkButton } from '@/shared/components/LinkButton';
 import { LoadError } from '@/shared/components/LoadError';
 import { Screen } from '@/shared/components/Screen';
 
-import { BackTo } from './BackTo';
+import { BackTo } from '@/shared/components/BackTo';
 import { useFinishedWorkout } from './useWorkout';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { WorkoutResult } from './WorkoutResult';
