@@ -129,7 +129,7 @@ export function DraftScreen({ plan, onBack }: Props) {
   return (
     <Screen
       title={t('plan.new')}
-      backTitle={t('tabs.plan')}
+      backTitle={t('plan.plans')}
       onBack={onBack}
       footer={<Button title={t('plan.startPlan')} onPress={() => void askToStart()} />}
     >

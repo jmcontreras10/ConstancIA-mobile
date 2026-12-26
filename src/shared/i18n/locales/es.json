@@ -68,6 +68,7 @@
   },
   "plan": {
     "empty": "Aquí verás tus planes de entrenamiento.",
+    "plans": "Planes",
     "create": "Crear plan",
     "new": "Nuevo plan",
     "untitled": "Plan sin nombre",

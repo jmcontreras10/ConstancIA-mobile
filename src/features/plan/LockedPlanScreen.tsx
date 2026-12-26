@@ -32,7 +32,7 @@ export function LockedPlanScreen({ plan, onBack }: Props) {
     );
 
   return (
-    <Screen title={plan.name} backTitle={t('tabs.plan')} onBack={onBack}>
+    <Screen title={plan.name} backTitle={t('plan.plans')} onBack={onBack}>
       <View style={styles.texts}>
         <PlanStatusText status={plan.status} />
         {texts.dates(plan).map((line) => (

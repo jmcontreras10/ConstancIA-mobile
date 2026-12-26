@@ -68,6 +68,7 @@
   },
   "plan": {
     "empty": "Your training plans will appear here.",
+    "plans": "Plans",
     "create": "Create plan",
     "new": "New plan",
     "untitled": "Unnamed plan",

@@ -17,7 +17,7 @@ jest.mock('@react-native-community/datetimepicker', () => {
   };
 });
 
-const { date, exercises, plan, tabs, train, workout } = resources.en.translation;
+const { date, exercises, plan, train, workout } = resources.en.translation;
 const today = toLocalDay(new Date());
 
 const open = (initialUrl: string) => renderRouter('./src/app', { initialUrl });
@@ -141,7 +141,7 @@ test('creates a plan with two sessions and the three methods, and starts it', as
   expect(screen.getByText('12 + drop 8 reps')).toBeOnTheScreen();
   expect(screen.getAllByRole('button')).toHaveLength(1);
 
-  await press(tabs.plan);
+  await press(plan.plans);
   expect(await screen.findByRole('button', { name: 'Strength' })).toBeOnTheScreen();
 });
 
