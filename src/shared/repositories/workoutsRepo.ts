@@ -85,10 +85,10 @@ export const workoutsRepo = {
   },
 
   /**
-   * Starts a free workout, after closing the one in progress with `close` if there is one. Only a
+   * Starts a workout, free or from a session of a plan, after closing the one in progress with `close` if there is one. Only a
    * workout of today has a start time: for another day it is not known.
    */
-  start: (date: LocalDay, close?: Edit) =>
+  start: (date: LocalDay, close?: Edit, session?: { planId: string; sessionId: string }) =>
     inOrder(async () => {
       const now = new Date();
       const current = await inProgress();
@@ -98,11 +98,24 @@ export const workoutsRepo = {
         date,
         status: 'inProgress',
         startedAt: date === toLocalDay(now) ? now.toISOString() : undefined,
-        planId: null,
-        sessionId: null,
+        planId: session?.planId ?? null,
+        sessionId: session?.sessionId ?? null,
         exercises: [],
       });
     }),
+
+  /** The last day each session of a plan was done, by its id. */
+  async lastBySession(): Promise<Record<string, LocalDay>> {
+    const db = await getDatabase();
+    const rows = await db.getAllAsync<{ session: string; date: LocalDay }>(
+      `SELECT json_extract(doc, '$.sessionId') AS session, MAX(json_extract(doc, '$.date')) AS date
+       FROM workouts
+       WHERE json_extract(doc, '$.status') = 'finished'
+         AND json_extract(doc, '$.sessionId') IS NOT NULL
+       GROUP BY session`,
+    );
+    return Object.fromEntries(rows.map(({ session, date }) => [session, date]));
+  },
 
   /** Changes the workout in progress, always from its latest version. Null deletes it. */
   change: (edit: Edit) =>

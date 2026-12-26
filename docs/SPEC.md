@@ -223,6 +223,7 @@ This is where the work actually done at the gym is logged. The plan says what wa
 For each workout, the user chooses:
 
 - **Follow my plan:** pick any session from the active plan. There are no fixed days. Each session shows when it was last done.
+  - The app suggests one: first the ones never done, in the order of the plan, and then the one that has waited the longest. The others are listed below, and any of them can be chosen.
 - **Free workout:** a session made on the fly. It starts empty, and the user adds each exercise with the exercise picker from section 6.3. No plan is needed.
 
 The date defaults to today, but an earlier day can be chosen to log something that was forgotten.
@@ -230,7 +231,7 @@ The date defaults to today, but an earlier day can be chosen to log something th
 **An unfinished workout never gets in the way.** If there is one, Train shows its date and its sets, with three options:
 
 - **Continue** goes back to it, to its exercise picker.
-- **Finish and start another** saves it with whatever it has and starts a new one, in one tap.
+- **Finish and start another** saves it with whatever it has and starts a new one, in one tap. With an active plan, it goes to the sessions to choose from.
 - **Discard** deletes it, after asking.
 
 ### 7.2 Logging
@@ -250,11 +251,17 @@ The date defaults to today, but an earlier day can be chosen to log something th
 - The checkbox is only a label: the app never doubles or changes the number.
 - An **info icon** next to Per side opens a short explanation from the bottom of the screen, since phones have no hover: "Turn this on if the weight is for one side only. With a 20 kg dumbbell in each hand, enter 20 and turn it on."
 - The checkbox starts as it was the last time that exercise was done.
-- When following the plan, the session's exercises and sets are already listed. They are read from the plan, not copied. See section 9.4.
+- When following the plan, the main screen is **the list of the session**, in place of the picker. It has a progress bar, every exercise with what the plan asks for, **Add exercise** and **Finish workout**. The exercises are read from the plan, not copied. See section 9.4.
+  - They can be done in any order. **Finish exercise** goes back to the list.
+  - An exercise counts as done from its first set, and the list says how many of its sets were done, such as "3 of 4 sets". More or fewer sets than planned can be saved.
+  - The bar shows the exercises done out of the ones for today: the added ones count, and the skipped ones do not.
+  - The reps or the time suggested in gray are the planned ones, and the weight comes from the previous set or the last time. For a range, the reps of the previous set are suggested if they are inside it, and otherwise its lowest number.
 - Each exercise in a workout, planned or free, has an optional **comment**, written while logging its weights, such as "last set was hard".
 - While following the plan, the user can **add**, **skip** or **replace** an exercise, for example when the gym does not have the machine. This affects only today's workout. The plan does not change.
+  - **Skip** and **Replace** are inside the exercise while it has no sets. A skipped exercise stays in the list, and tapping it brings it back.
+  - An exercise that is already in the session cannot replace another one.
 - **Replace** opens the exercise picker. The new exercise takes the place of the planned one and keeps its sets and reps as the guide. What is logged counts in the history of the exercise actually done.
-- A small **History** button on each exercise opens a drawer with its past workouts, planned or free, from newest to oldest. Each line has the date and every set, such as "Dec 22: 20 kg × 10, 20 kg × 9, 50 lb × 7".
+- A small **History** button on each exercise opens a drawer with its past workouts, planned or free, from newest to oldest. Each line has the date and every set, such as "Dec 22: 20 kg × 10 | 20 kg × 9 | 50 lb × 7".
 - A workout can have a name and a note, both optional.
 - **Limits,** to catch typing mistakes: each set has up to 1,000 kg or the same in lb, 1,000 reps and 24 hours. A name has up to 60 characters, and a note or a comment up to 500.
 - Only one workout can be in progress. If the app is closed, it is still there on return.
@@ -292,7 +299,9 @@ If the user forgot to tap Finish, the finish time can be corrected in the summar
 
 ### 7.4 History
 
-A single list of every workout, from newest to oldest. Each one shows its plan session or the label **Free**. It opens from a **History** button in Train. A workout with no name shows its exercises instead.
+A single list of every workout, from newest to oldest. Each one shows its plan session or the label **Free**. It opens from a **History** button in Train. A workout with no name shows its exercises instead, such as "Squat | Plank".
+
+A workout that followed a plan shows, for each exercise, a table with every set: what the plan asked for and what was done. It also says which exercises replaced another one, which were added that day and which were not done.
 
 Opening a workout shows its exercises with their sets and comments, its load, its duration and its note. **Everything in it can be corrected:** the sets, comments, Per side, name, note and finish time. Exercises can be added or removed, and the whole workout can be deleted, after asking. A saved workout always has at least one set, so removing the last one offers to delete the workout.
 
@@ -485,7 +494,7 @@ A workout that follows the plan above. It points to the plan and its session, an
 - **What is referenced is never deleted.** Closed plans stay, and so do exercises. If an exercise is renamed, its history shows the new name.
 - **An unfinished draft** leaves out what is missing, such as its name or its end date.
 - **An exercise appears once in each session,** so `exerciseId` is enough to match what was planned with what was done.
-- **A replacement remembers what it replaced:** the exercise done also stores `replacesExerciseId`. A skipped exercise is simply missing from the workout.
+- **A replacement remembers what it replaced:** the exercise done also stores `replacesExerciseId`. A skipped exercise is simply missing from the workout. Only while it is in progress, `skipped` keeps the ones marked as skipped, so they are still marked if the app is closed.
 - **Start and finish times:** a workout stores `startedAt` and `finishedAt`, the exact date and time of each, in UTC. The duration in minutes is calculated from them. A workout logged for an earlier day leaves both out, because the real times are not known. While a workout is in progress, it also stores `lastSetAt`, the time its last set was saved.
 - **Identifiers** are generated on the phone and are unique (UUID). They are shortened in the examples. Starter exercises have a fixed one instead, such as `dumbbell-row`, which never changes.
 - **Dates** are `YYYY-MM-DD` text using the local day, so a late-night entry does not move to another day.

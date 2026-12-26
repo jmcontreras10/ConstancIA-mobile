@@ -1,6 +1,7 @@
 import { type DurationDraft, readDuration, toDurationDraft } from '@/shared/dates/duration';
 import type { Language } from '@/shared/i18n/languages';
 import { convert, formatNumber, parseNumber, parseWhole } from '@/shared/quantity/quantity';
+import type { PlannedSet } from '@/shared/plans/plannedSets';
 import type { Weight } from '@/shared/types/quantity';
 import {
   repsSchema,
@@ -29,14 +30,26 @@ export function startingMethod(
   return timed ? 'time' : 'reps';
 }
 
-/** The set to suggest: the previous one of today, or the first one of the last time. */
+/**
+ * The set to suggest: the previous one of today, or the first one of the last time. The plan
+ * decides the reps or the time, if it says something about this set.
+ */
 export function suggestedSet(
   sets: WorkoutSet[],
   last: WorkoutExercise | null,
   method: Method,
+  planned?: PlannedSet,
 ): WorkoutSet | null {
-  const set = sets.at(-1) ?? last?.sets[0];
-  return set && methodOf(set) === method ? set : null;
+  const known = sets.at(-1) ?? last?.sets[0];
+  const set = known && methodOf(known) === method ? known : null;
+  if (!planned || method !== ('reps' in planned ? 'reps' : 'time')) return set;
+
+  const weight = set?.weight && { weight: set.weight };
+  if ('seconds' in planned) return { seconds: planned.seconds, ...weight };
+  if (typeof planned.reps === 'number') return { reps: planned.reps, ...weight };
+  const { min, max } = planned.reps;
+  const inside = set && 'reps' in set && set.reps >= min && set.reps <= max;
+  return { reps: inside ? set.reps : min, ...weight };
 }
 
 /** The last unit used for the exercise, or the preferred one. */

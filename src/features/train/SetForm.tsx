@@ -31,6 +31,8 @@ export type SetFormHandle = {
 type Props = {
   ref?: Ref<SetFormHandle>;
   title: string;
+  /** What the plan asks for in this set. */
+  planned?: string;
   saveTitle: string;
   method: Method;
   /** The unit a weight starts in. */
@@ -44,7 +46,7 @@ type Props = {
 };
 
 export function SetForm(props: Props) {
-  const { ref, title, saveTitle, method, unit, set, suggestion, onSave, children } = props;
+  const { ref, title, planned, saveTitle, method, unit, set, suggestion, onSave, children } = props;
   const { t } = useTranslation();
   const language = useLanguage();
   const { colors } = useTheme();
@@ -88,7 +90,12 @@ export function SetForm(props: Props) {
 
   return (
     <View style={styles.form}>
-      <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+      <View style={styles.header}>
+        <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+        {planned ? (
+          <Text style={[styles.planned, { color: colors.textMuted }]}>{planned}</Text>
+        ) : null}
+      </View>
       {method === 'time' ? (
         <DurationInput
           label={t('workout.time')}
@@ -141,7 +148,15 @@ export function SetForm(props: Props) {
 
 const styles = StyleSheet.create({
   form: { gap: spacing.md },
+  header: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    columnGap: spacing.md,
+  },
   title: { fontSize: fontSizes.heading, fontWeight: '700' },
+  planned: { fontSize: fontSizes.body },
   pair: { flexDirection: 'row', gap: spacing.md },
   half: { flex: 1 },
   reps: { width: 84 },

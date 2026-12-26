@@ -6,7 +6,7 @@ import { useTheme } from '@/shared/theme/useTheme';
 
 type Props = {
   name: string;
-  details: string;
+  details?: string;
   /** What the user wrote about it. */
   comment?: string;
   /** Draws a line above, for the rows after the first one of a group. */
@@ -31,7 +31,9 @@ export function RemovableRow(props: Props) {
         style={({ pressed }) => [styles.content, pressed && styles.pressed]}
       >
         <Text style={[styles.name, { color: colors.text }]}>{name}</Text>
-        <Text style={[styles.small, { color: colors.textMuted }]}>{details}</Text>
+        {details ? (
+          <Text style={[styles.small, { color: colors.textMuted }]}>{details}</Text>
+        ) : null}
         {comment ? (
           <Text style={[styles.small, styles.comment, { color: colors.textMuted }]}>{comment}</Text>
         ) : null}

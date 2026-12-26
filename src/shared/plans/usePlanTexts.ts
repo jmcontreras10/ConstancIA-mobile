@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { formatDuration } from '@/shared/dates/duration';
 import { formatLocalDay, type LocalDay } from '@/shared/dates/localDay';
 import { useLanguage } from '@/shared/i18n';
+import type { PlannedSet } from './plannedSets';
 import type { Plan, PlanExercise, PlanReps, PlanSession } from '@/shared/types/plan';
 
 /** How the parts of a plan are written, in the active language. */
@@ -34,6 +35,15 @@ export function usePlanTexts() {
             time: formatDuration(exercise.seconds),
           });
       }
+    },
+    /** What it asks for in one set, such as 10 reps, 8–12 reps or 45 s. */
+    set(set: PlannedSet) {
+      if ('seconds' in set) return formatDuration(set.seconds);
+      const reps =
+        typeof set.reps === 'number'
+          ? t('workout.done.reps', { count: set.reps })
+          : t('plan.repsRange', { reps: repsText(set.reps) });
+      return set.drop ? t('plan.dropSet', { reps }) : reps;
     },
     exerciseCount: ({ exercises }: Pick<PlanSession, 'exercises'>) =>
       exercises.length === 0

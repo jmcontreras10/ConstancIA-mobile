@@ -18,7 +18,7 @@ import { planLimits, type PlanSession } from '@/shared/types/plan';
 
 import { removeExercise, renameSession } from './plan';
 import { useDraftSession } from './usePlan';
-import { usePlanTexts } from './usePlanTexts';
+import { usePlanTexts } from '@/shared/plans/usePlanTexts';
 
 /** One session of a draft: its name and its exercises. */
 export function SessionScreen() {

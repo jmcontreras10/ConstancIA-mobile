@@ -200,7 +200,9 @@
     "replaceDraft": "There can be only one next plan. To prepare another one from the active plan, your draft {{name}} has to be deleted.",
     "replaceScheduled": "There can be only one next plan. To prepare another one from the active plan, your scheduled plan {{name}} has to be deleted.",
     "openDraft": "Open the draft",
-    "openScheduled": "Open the scheduled plan"
+    "openScheduled": "Open the scheduled plan",
+    "repsRange": "{{reps}} reps",
+    "dropSet": "drop {{reps}}"
   },
   "exercises": {
     "search": "Search",
@@ -261,7 +263,14 @@
     "discardMessage": "Its sets will be deleted. This cannot be undone.",
     "cancel": "Cancel",
     "history": "History",
-    "free": "Free"
+    "free": "Free",
+    "suggested": "Suggested",
+    "startSession": "Start {{name}}",
+    "last": "Last time: {{day}}",
+    "neverDone": "Not done yet",
+    "otherSessions": "Other sessions",
+    "freeWorkout": "Free workout",
+    "backToToday": "Back to today"
   },
   "workout": {
     "finish": "Finish workout",
@@ -317,7 +326,21 @@
       "reps": "Enter the reps you did, from 1 to 1000.",
       "time": "Enter a time up to 24 hours, with seconds from 0 to 59."
     },
-    "history": "History"
+    "history": "History",
+    "planned": "Plan: {{plan}}",
+    "progress": "Exercises done",
+    "of": "{{done}} of {{total}}",
+    "setsOf_one": "{{count}} of {{total}} sets",
+    "setsOf_other": "{{count}} of {{total}} sets",
+    "skipped": "Skipped. Tap to bring it back.",
+    "addedToday": "Added",
+    "insteadOf": "Instead of {{name}}",
+    "notToday": "Can't do it today?",
+    "replace": "Replace",
+    "skip": "Skip",
+    "replaceNamed": "Replace {{name}}",
+    "alreadyIn": "{{name}} is already in this session",
+    "chooseOther": "Choose a different exercise."
   },
   "result": {
     "title": "Well done!",
@@ -360,7 +383,12 @@
     "deleteMessage": "It will be deleted with all its sets. This cannot be undone.",
     "lastSet": "A saved workout needs at least one set. Do you want to delete the whole workout?",
     "exerciseTitle": "History: {{name}}",
-    "exerciseEmpty": "Once you finish a workout with this exercise, it appears here."
+    "exerciseEmpty": "Once you finish a workout with this exercise, it appears here.",
+    "set": "Set",
+    "planned": "Plan",
+    "done": "Done",
+    "added": "Added that day",
+    "notDone": "Not done"
   },
   "progress": {
     "empty": "Your progress will appear here."

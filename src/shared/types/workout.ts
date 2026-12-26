@@ -34,6 +34,8 @@ const workoutExerciseSchema = z.object({
   /** Only a label: the weight is for one side. It never changes the number. */
   perSide: z.boolean(),
   comment: text(workoutTextLimits.comment),
+  /** The exercise of the plan it was done instead of. */
+  replacesExerciseId: z.string().min(1).optional(),
   sets: z.array(setSchema),
 });
 
@@ -50,10 +52,13 @@ export const workoutSchema = z
     /** Both are null in a free workout. */
     planId: z.string().nullable(),
     sessionId: z.string().nullable(),
+    /** The planned exercises that will not be done today. Only while it is in progress. */
+    skipped: z.array(z.string().min(1)).optional(),
     name: text(workoutTextLimits.name),
     note: text(workoutTextLimits.note),
     exercises: z.array(workoutExerciseSchema),
   })
+  .refine(({ planId, sessionId }) => (planId === null) === (sessionId === null))
   .refine(
     ({ exercises }) => new Set(exercises.map((each) => each.exerciseId)).size === exercises.length,
   )

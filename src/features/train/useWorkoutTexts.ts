@@ -37,15 +37,15 @@ export function useWorkoutTexts() {
     day: dayText,
     sets: (count: number) => (count === 0 ? t('train.noSets') : t('train.sets', { count })),
     set: setText,
-    /** Every set of an exercise, such as 20 kg × 10, 20 kg × 9. */
+    /** Every set of an exercise, such as 20 kg × 10 | 20 kg × 9. */
     allSets: ({ sets, perSide }: WorkoutExercise) =>
-      sets.map((set) => setText(set, perSide)).join(', '),
-    /** When it was done, what it followed and how long it took. */
-    about(workout: Workout) {
+      sets.map((set) => setText(set, perSide)).join(' | '),
+    /** When it was done, the session it followed and how long it took. */
+    about(workout: Workout, session: { name?: string } | null) {
       const minutes = durationOf(workout);
       return [
         dayText(workout.date),
-        t('train.free'),
+        workout.planId ? session?.name : t('train.free'),
         minutes !== null && t('result.minutes', { count: minutes }),
       ]
         .filter(Boolean)
