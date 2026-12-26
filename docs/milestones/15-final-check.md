@@ -8,7 +8,7 @@ The complete demo, ready for everyday use on iOS and Android.
 
 ## To settle first
 
-How the app is installed on a phone. See section 7 of [ARCHITECTURE.md](../ARCHITECTURE.md).
+How the app is installed on an Android phone. On iOS it is TestFlight. See section 7 of [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 ## Build
 

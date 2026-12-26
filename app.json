@@ -10,7 +10,10 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "fit.constancia.app",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "fit.constancia.app"
