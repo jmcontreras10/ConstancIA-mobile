@@ -137,7 +137,7 @@ Each plan is a card with its name, status, start date and end date. While it is 
 2. **Goals:** see 6.5.
 3. **Sessions:** one or more. Each has a name, such as "Legs", and a list of exercises.
 
-All of it is on one screen, in any order. Tapping a session opens its exercises. Sessions and exercises stay in the order they were added.
+All of it is on one screen, in any order. Tapping a session opens its exercises, and **Done** goes back to the plan. Sessions and exercises stay in the order they were added.
 
 Everything can be changed while the plan is being created, and a draft can be discarded after asking. The start date is today unless another one is chosen.
 

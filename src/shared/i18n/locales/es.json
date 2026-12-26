@@ -89,6 +89,8 @@
     "addSession": "Añadir sesión",
     "newSession": "Nueva sesión",
     "sessionName": "Nombre de la sesión",
+    "backToPlan": "Volver al plan",
+    "sessionDone": "Listo",
     "untitledSession": "Sesión sin nombre",
     "noExercises": "Sin ejercicios",
     "removeSession": "Sus ejercicios se quitarán del plan.",

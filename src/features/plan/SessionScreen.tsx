@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, StyleSheet, View } from 'react-native';
 
 import { BackTo } from '@/shared/components/BackTo';
+import { Button } from '@/shared/components/Button';
 import { Field } from '@/shared/components/Field';
 import { LinkButton } from '@/shared/components/LinkButton';
 import { LoadError } from '@/shared/components/LoadError';
@@ -26,13 +27,17 @@ export function SessionScreen() {
   const { id, session: sessionId } = useLocalSearchParams<{ id: string; session: string }>();
   const { status, session, reload } = useDraftSession(id, sessionId);
 
+  const back = () => (router.canGoBack() ? router.back() : router.replace(`/plans/${id}`));
+
   if (status === 'ready' && !session) return <BackTo href={`/plans/${id}`} />;
 
   return (
     <Screen
       title={session?.name ?? t('plan.newSession')}
-      backTitle={t('plan.new')}
-      onBack={() => (router.canGoBack() ? router.back() : router.replace(`/plans/${id}`))}
+      backTitle={t('plan.backToPlan')}
+      onBack={back}
+      // Everything is already saved: it only says that the session is finished.
+      footer={<Button title={t('plan.sessionDone')} onPress={back} />}
     >
       {status === 'error' ? <LoadError onRetry={() => void reload()} /> : null}
       {session ? <SessionForm planId={id} session={session} /> : null}

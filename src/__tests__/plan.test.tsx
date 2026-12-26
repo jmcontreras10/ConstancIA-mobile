@@ -118,7 +118,7 @@ test('creates a plan with two sessions and the three methods, and starts it', as
   expect(await screen.findByText('3 × 45 s')).toBeOnTheScreen();
 
   // The same exercise can be in another session.
-  await press(plan.new);
+  await press(plan.sessionDone);
   await press(plan.addSession);
   await type(plan.sessionName, 'Legs');
   await press(workout.add);
@@ -128,7 +128,7 @@ test('creates a plan with two sessions and the three methods, and starts it', as
   await type(plan.reps, '5');
   await press(plan.addTo);
   await screen.findByText('5 × 5 reps');
-  await press(plan.new);
+  await press(plan.sessionDone);
 
   await press(plan.startPlan);
   expect(message()).toContain('2 sessions and 4 exercises');
@@ -179,7 +179,7 @@ test('continues a draft, and changes or removes what it has', async () => {
   await answer(workout.remove);
   expect(screen.queryByText('6 × 10 reps')).toBeNull();
 
-  await press(plan.new);
+  await press(plan.sessionDone);
   await press('Remove Push');
   await answer(workout.remove);
   expect(await screen.findByText(plan.noSessions)).toBeOnTheScreen();
@@ -205,7 +205,7 @@ test('an exercise created for one session is available in another', async () => 
   await press(plan.addTo);
   await screen.findByText('3 × 10 reps');
 
-  await press(plan.new);
+  await press(plan.backToPlan);
   await press(plan.addSession);
   await press(workout.add);
   await type(exercises.search, 'sled');
