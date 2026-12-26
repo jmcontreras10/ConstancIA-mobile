@@ -5,6 +5,7 @@ type Props = {
   label: string;
   /** For screen readers, when the label alone does not say which one it is. */
   spoken?: string;
+  optional?: boolean;
   text: string;
   onChangeText: (text: string) => void;
   error?: string;
@@ -12,9 +13,17 @@ type Props = {
 };
 
 /** A whole number with its label. */
-export function NumberField({ label, spoken, text, onChangeText, error, invalid }: Props) {
+export function NumberField({
+  label,
+  spoken,
+  optional,
+  text,
+  onChangeText,
+  error,
+  invalid,
+}: Props) {
   return (
-    <Field label={label} error={error}>
+    <Field label={label} optional={optional} error={error}>
       <TextBox
         accessibilityLabel={spoken ?? label}
         inputMode="numeric"

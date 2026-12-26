@@ -173,7 +173,7 @@
       "start": "Peso inicial",
       "target": "Peso objetivo",
       "min": "Mínimo",
-      "max": "Máximo opcional",
+      "max": "Máximo",
       "save": "Guardar meta",
       "remove": "Quitar meta",
       "hints": {
@@ -399,5 +399,8 @@
   },
   "navigation": {
     "back": "Volver"
+  },
+  "common": {
+    "optionalMark": "(opcional)"
   }
 }

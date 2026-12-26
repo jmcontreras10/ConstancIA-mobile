@@ -184,10 +184,12 @@ function GoalSide({ kind, end, value, onChange, invalid }: SideProps) {
   }
 
   const label = t(end === 'from' ? 'plan.goals.min' : 'plan.goals.max');
+  const optional = end === 'to';
   if (kind !== 'sleepMinutes') {
     return (
       <NumberField
         label={`${label} (${kind === 'kcal' ? 'kcal' : 'g'})`}
+        optional={optional}
         text={value.text}
         onChangeText={onChangeText}
         error={error}
@@ -195,7 +197,7 @@ function GoalSide({ kind, end, value, onChange, invalid }: SideProps) {
     );
   }
   return (
-    <Field label={label} error={error}>
+    <Field label={label} optional={optional} error={error}>
       <View style={styles.pair}>
         <View style={styles.half}>
           <NumberField

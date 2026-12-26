@@ -173,7 +173,7 @@
       "start": "Starting weight",
       "target": "Target weight",
       "min": "Minimum",
-      "max": "Optional maximum",
+      "max": "Maximum",
       "save": "Save goal",
       "remove": "Remove goal",
       "hints": {
@@ -399,5 +399,8 @@
   },
   "navigation": {
     "back": "Back"
+  },
+  "common": {
+    "optionalMark": "(optional)"
   }
 }
