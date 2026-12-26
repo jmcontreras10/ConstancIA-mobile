@@ -16,6 +16,8 @@ export function TextBox({ invalid = false, grow = false, inset, multiline, ...pr
 
   return (
     <TextInput
+      // In a tall box the return key would add a line, and nothing would close the keyboard.
+      {...(multiline && { returnKeyType: 'done', submitBehavior: 'blurAndSubmit' })}
       {...props}
       // iOS shows its own bar with this button above the number pads, which have no return key.
       inputAccessoryViewButtonLabel={t('date.done')}

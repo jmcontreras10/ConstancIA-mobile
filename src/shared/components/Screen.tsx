@@ -1,10 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fontSizes, spacing } from '@/shared/theme/theme';
+import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
 type Props = {
@@ -12,12 +12,39 @@ type Props = {
   children: ReactNode;
   /** For a screen opened over the tabs: shows an arrow to leave it. */
   onBack?: () => void;
+  /** Where the arrow goes, written next to it. The title moves below. */
+  backTitle?: string;
+  /** What the title is about, in smaller text below it. */
+  subtitle?: string;
+  /** A button at the top right. */
+  action?: { title: string; icon: ComponentProps<typeof Ionicons>['name']; onPress: () => void };
+  /** Stays at the bottom while the content scrolls. */
+  footer?: ReactNode;
 };
 
 /** The common frame of every screen: background, safe area and title. */
-export function Screen({ title, children, onBack }: Props) {
+export function Screen(props: Props) {
+  const { title, children, onBack, backTitle, subtitle, action, footer } = props;
   const { t } = useTranslation();
   const { colors } = useTheme();
+
+  const back = onBack ? (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={backTitle ?? t('navigation.back')}
+      hitSlop={spacing.md}
+      onPress={onBack}
+      style={styles.back}
+    >
+      <Ionicons name="chevron-back" size={28} color={colors.accent} />
+      {backTitle ? (
+        <Text numberOfLines={1} style={[styles.barText, { color: colors.accent }]}>
+          {backTitle}
+        </Text>
+      ) : null}
+    </Pressable>
+  ) : null;
+  const inBar = Boolean(backTitle || action);
 
   return (
     <SafeAreaView
@@ -30,24 +57,39 @@ export function Screen({ title, children, onBack }: Props) {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.content}
       >
-        <View style={styles.header}>
-          {onBack ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('navigation.back')}
-              hitSlop={spacing.md}
-              onPress={onBack}
-              style={styles.back}
-            >
-              <Ionicons name="chevron-back" size={28} color={colors.accent} />
-            </Pressable>
+        {inBar ? (
+          <View style={styles.bar}>
+            {back ?? <View />}
+            {action ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={action.title}
+                hitSlop={spacing.sm}
+                onPress={action.onPress}
+                style={[styles.action, { borderColor: colors.border }]}
+              >
+                <Ionicons name={action.icon} size={20} color={colors.accent} />
+                <Text style={[styles.barText, { color: colors.accent }]}>{action.title}</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+        <View>
+          <View style={styles.header}>
+            {inBar ? null : back}
+            <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
+              {title}
+            </Text>
+          </View>
+          {subtitle ? (
+            <Text style={[styles.subtitle, { color: colors.textMuted }]}>{subtitle}</Text>
           ) : null}
-          <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
-            {title}
-          </Text>
         </View>
         {children}
       </ScrollView>
+      {footer ? (
+        <View style={[styles.footer, { borderColor: colors.border }]}>{footer}</View>
+      ) : null}
     </SafeAreaView>
   );
 }
@@ -56,6 +98,29 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.lg },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  back: { marginLeft: -spacing.sm },
   title: { flexShrink: 1, fontSize: fontSizes.title, fontWeight: '700' },
+  subtitle: { marginTop: spacing.xs, fontSize: fontSizes.small },
+  bar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.md,
+    minHeight: 44,
+  },
+  barText: { flexShrink: 1, fontSize: fontSizes.body, fontWeight: '600' },
+  action: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    minHeight: 44,
+    paddingHorizontal: spacing.md,
+    borderWidth: 1,
+    borderRadius: radii.full,
+  },
+  footer: {
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  back: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, marginLeft: -spacing.sm },
 });

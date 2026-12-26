@@ -123,7 +123,7 @@ describe('with a saved profile', () => {
 
   test.each([
     ['Plan', en.plan.empty],
-    ['Train', en.train.empty],
+    ['Train', en.train.start],
     ['Progress', en.progress.empty],
     ['Profile', en.profile.language],
     ['Home', en.log.steps.time],
@@ -154,11 +154,13 @@ describe('with a saved profile', () => {
     expect(await profileRepo.get()).toEqual({ ...before, language: 'es' });
     await fireEvent.press(tab(es.tabs.home));
     expect(await screen.findByRole('button', { name: es.log.steps.name })).toBeOnTheScreen();
-    for (const key of ['plan', 'train', 'progress'] as const) {
+    for (const key of ['plan', 'progress'] as const) {
       await fireEvent.press(tab(es.tabs[key]));
       expect(heading(es.tabs[key])).toBeOnTheScreen();
       expect(screen.getByText(es[key].empty)).toBeOnTheScreen();
     }
+    await fireEvent.press(tab(es.tabs.train));
+    expect(await screen.findByText(es.train.start)).toBeOnTheScreen();
   });
 
   test('every field can be changed in Profile, with one Save button', async () => {

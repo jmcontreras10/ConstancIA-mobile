@@ -53,6 +53,8 @@ export const catalogSchema = z.object({
       name: inEachLanguage(exerciseLimits.name),
       description: inEachLanguage(exerciseLimits.description),
       muscleGroup: z.enum(muscleGroups),
+      /** Done for a time instead of reps. Cardio always is, so there it is left out. */
+      timed: z.boolean().optional(),
       link: linkSchema.optional(),
     }),
   ),

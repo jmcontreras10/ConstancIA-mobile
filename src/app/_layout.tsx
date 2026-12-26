@@ -11,6 +11,13 @@ import { useProfile } from '@/shared/profile/useProfile';
 import { spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
+/** The phone's own sheet, which comes up from the bottom and closes by dragging it down. */
+const sheet = {
+  presentation: 'formSheet' as const,
+  sheetAllowedDetents: [0.5, 1],
+  sheetGrabberVisible: true,
+};
+
 export default function RootLayout() {
   const { colors } = useTheme();
   const { status, data: profile, reload } = useProfile();
@@ -43,6 +50,9 @@ export default function RootLayout() {
             <Stack.Screen name="log/[item]" />
             <Stack.Screen name="exercises/[id]" />
             <Stack.Screen name="exercises/form" />
+            <Stack.Screen name="workout/(log)" />
+            <Stack.Screen name="workout/finish" />
+            <Stack.Screen name="workout/per-side" options={sheet} />
           </Stack.Protected>
           <Stack.Protected guard={!profile}>
             <Stack.Screen name="onboarding" />

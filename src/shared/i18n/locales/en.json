@@ -107,10 +107,81 @@
       "calves": "Calves",
       "abs": "Abs",
       "cardio": "Cardio"
-    }
+    },
+    "details": "Details: {{name}}"
   },
   "train": {
-    "empty": "You will start your workouts here."
+    "start": "Start a free workout",
+    "earlier": "Log an earlier day",
+    "earlierDay": "Day of the workout",
+    "startEarlier": "Log this day",
+    "intro": "Add exercises as you go. No plan needed.",
+    "unfinished": "Unfinished workout",
+    "sets_one": "{{count}} set",
+    "sets_other": "{{count}} sets",
+    "noSets": "No sets",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "continue": "Continue",
+    "finishAndStart": "Finish and start another",
+    "discard": "Discard workout",
+    "discardMessage": "Its sets will be deleted. This cannot be undone.",
+    "cancel": "Cancel"
+  },
+  "workout": {
+    "finish": "Finish workout",
+    "save": "Save workout",
+    "keepGoing": "Keep training",
+    "add": "Add exercise",
+    "finishExercise": "Finish exercise",
+    "exercises": "Exercises",
+    "notAdded": "Added when you save the first set",
+    "list": "Workout · {{count}}",
+    "listTitle": "Your workout",
+    "close": "Close",
+    "remove": "Remove",
+    "removeNamed": "Remove {{name}}",
+    "count_one": "{{count}} exercise",
+    "count_other": "{{count}} exercises",
+    "removeTitle": "Remove {{name}}?",
+    "removeMessage": "Its saved sets will be deleted.",
+    "method": "Counted by",
+    "methods": {
+      "reps": "Reps",
+      "time": "Time"
+    },
+    "perSide": "Per side",
+    "perSideInfo": "What is Per side?",
+    "perSideHelp": "Turn this on if the weight is for one side only. With a 20 kg dumbbell in each hand, enter 20 and turn it on.",
+    "perSideNote": "It is only a label: the number you enter never changes.",
+    "set": "Set {{number}}",
+    "editSet": "Correct set {{number}}",
+    "saveSet": "Save set",
+    "saveChanges": "Save changes",
+    "deleteSet": "Delete set",
+    "weight": "Weight (optional)",
+    "noWeight": "No weight",
+    "reps": "Reps",
+    "time": "Time",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "done": {
+      "reps_one": "{{count}} rep",
+      "reps_other": "{{count}} reps",
+      "weightReps": "{{weight}} × {{reps}}",
+      "weightTime": "{{time}} with {{weight}}",
+      "perSide": "{{weight}} per side"
+    },
+    "comment": "Comment",
+    "addComment": "Add a comment",
+    "saveComment": "Save comment",
+    "name": "Name (optional)",
+    "note": "Note (optional)",
+    "errors": {
+      "weight": "Enter a weight up to {{max}} {{unit}}, or 0 for none.",
+      "reps": "Enter the reps you did, from 1 to 1000.",
+      "time": "Enter a time up to 24 hours, with seconds from 0 to 59."
+    }
   },
   "progress": {
     "empty": "Your progress will appear here."

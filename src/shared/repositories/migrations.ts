@@ -16,6 +16,13 @@ export const migrations: Migration[] = [
     `),
   (db) => db.execAsync('CREATE TABLE exercises (id TEXT PRIMARY KEY NOT NULL, doc TEXT NOT NULL)'),
   (db) => db.execAsync('CREATE TABLE catalog (id TEXT PRIMARY KEY NOT NULL, doc TEXT NOT NULL)'),
+  // The index makes sure that only one workout can be in progress.
+  (db) =>
+    db.execAsync(`
+      CREATE TABLE workouts (id TEXT PRIMARY KEY NOT NULL, doc TEXT NOT NULL);
+      CREATE UNIQUE INDEX workoutInProgress ON workouts (json_extract(doc, '$.status'))
+        WHERE json_extract(doc, '$.status') = 'inProgress';
+    `),
 ];
 
 /** The version is saved with each step, so a failed step is undone and tried again next time. */
