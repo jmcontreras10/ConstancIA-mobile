@@ -6,7 +6,7 @@ import { useLanguage } from '@/shared/i18n';
 import { formatQuantity } from '@/shared/quantity/quantity';
 import type { Workout, WorkoutExercise, WorkoutSet } from '@/shared/types/workout';
 
-import { formatDuration } from './setDraft';
+import { formatDuration } from '@/shared/dates/duration';
 import { durationOf } from './summary';
 
 /** How the parts of a workout are written, in the active language. */

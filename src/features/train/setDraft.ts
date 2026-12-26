@@ -1,3 +1,4 @@
+import { type DurationDraft, readDuration, toDurationDraft } from '@/shared/dates/duration';
 import type { Language } from '@/shared/i18n/languages';
 import { convert, formatNumber, parseNumber, parseWhole } from '@/shared/quantity/quantity';
 import type { Weight } from '@/shared/types/quantity';
@@ -49,12 +50,10 @@ export function startingUnit(
 }
 
 /** What is written in the boxes of a set. */
-export type SetDraft = {
+export type SetDraft = DurationDraft & {
   weight: string;
   unit: Weight['unit'];
   reps: string;
-  minutes: string;
-  seconds: string;
 };
 
 /** The texts of a set: to correct it, or to suggest it in gray. */
@@ -64,27 +63,17 @@ export function toDraft(
   language: Language,
 ): SetDraft {
   const time = set && 'seconds' in set ? set.seconds : null;
-  const minutes = time === null ? 0 : Math.floor(time / 60);
   return {
     weight: set?.weight ? formatNumber(set.weight.value, language) : '',
     unit: set?.weight?.unit ?? unit,
     reps: set && 'reps' in set ? String(set.reps) : '',
-    minutes: minutes > 0 ? String(minutes) : '',
-    seconds: time === null ? '' : String(time % 60),
+    ...toDurationDraft(time),
   };
 }
 
 export type SetField = 'weight' | 'reps' | 'time';
 
 const isEmpty = (text: string) => text.trim() === '';
-
-function readTime({ minutes, seconds }: SetDraft): number | null {
-  const m = isEmpty(minutes) ? 0 : parseWhole(minutes);
-  const s = isEmpty(seconds) ? 0 : parseWhole(seconds);
-  if (m === null || s === null) return null;
-  // On their own, 90 seconds are fine. Next to minutes, they are probably a mistake.
-  return m > 0 && s > 59 ? null : m * 60 + s;
-}
 
 /**
  * The set to save and what is wrong with it. An empty box takes its suggestion, and with none the
@@ -119,7 +108,7 @@ export function checkSet(
 
   const suggested = suggestion && 'seconds' in suggestion ? suggestion.seconds : null;
   const empty = isEmpty(draft.minutes) && isEmpty(draft.seconds);
-  const seconds = secondsSchema.safeParse(empty ? suggested : readTime(draft));
+  const seconds = secondsSchema.safeParse(empty ? suggested : readDuration(draft));
   if (!seconds.success) errors.push('time');
   else if (errors.length === 0) {
     return { set: { seconds: seconds.data, ...(weight && { weight }) } };
@@ -130,11 +119,4 @@ export function checkSet(
 /** The highest weight a set accepts, in the unit being typed. */
 export function weightLimitText(unit: Weight['unit'], language: Language): string {
   return formatNumber(Math.floor(convert(setLimits.weight, unit).value), language);
-}
-
-/** A time to be read, such as 45 s, 30 min or 1 min 30 s. */
-export function formatDuration(seconds: number): string {
-  const minutes = Math.floor(seconds / 60);
-  const parts = [minutes > 0 && `${minutes} min`, seconds % 60 > 0 && `${seconds % 60} s`];
-  return parts.filter(Boolean).join(' ');
 }

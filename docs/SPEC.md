@@ -118,13 +118,17 @@ Each plan is a card with its name, status, start date and end date. While it is 
 
 | Status | Meaning |
 |---|---|
+| Draft | Being created. It is saved as it is built, so closing the app loses nothing |
+| Scheduled | Locked and waiting for its start date, which is in the future |
 | Active | The current plan. There can be only one |
 | Finished | Completed, on the estimated date or earlier |
 | Canceled | Abandoned |
 
-- The active plan comes first, with closed plans below it from newest to oldest.
-- Creating a plan while another is active replaces it. The current plan stays active until the new one starts, and the user chooses whether it closes as Finished or Canceled. See section 12.2.
-- When the estimated date passes, the plan does not close by itself. The app asks whether to finish it or continue with a new one.
+- The active plan comes first, then the next one, and closed plans below from newest to oldest.
+- There is only one next plan, either a draft or scheduled. While there is one, another cannot be created.
+- A draft with nothing in it is not shown.
+- A plan can be created while another is active. The current one does not change until the new one is started and confirmed. See section 12.2.
+- When the estimated date passes and no other plan is scheduled, the plan does not close by itself. The app asks whether to finish it or continue with a new one.
 - A closed plan can be viewed but not edited.
 
 ### 6.2 Creating a plan
@@ -133,7 +137,16 @@ Each plan is a card with its name, status, start date and end date. While it is 
 2. **Goals:** see 6.5.
 3. **Sessions:** one or more. Each has a name, such as "Legs", and a list of exercises.
 
-Everything can be changed while the plan is being created. Once the user taps **Start plan**, it is locked: changing it means closing it and opening a new one with new dates. See section 12.
+All of it is on one screen, in any order. Tapping a session opens its exercises, and **Done** goes back to the plan. Sessions and exercises stay in the order they were added.
+
+Everything can be changed while the plan is being created, and a draft can be discarded after asking. The start date is today unless another one is chosen.
+
+**Start plan** needs a name, both dates and at least one session, and every session needs a name and an exercise. If something is missing, it says what. It shows a short summary and asks before locking the plan:
+
+- **With a start date of today or earlier,** the plan becomes Active.
+- **With a future start date,** it becomes Scheduled, and turns Active by itself on that day. Until then it can go back to being a draft, to change it or discard it.
+
+Once locked, changing a plan means closing it and opening a new one with new dates. See section 12.
 
 ### 6.3 Exercises
 
@@ -166,7 +179,8 @@ When an exercise is added to a session, its name and description are already fil
 | Time | Sets and duration | Plank: 3 sets of 45 seconds |
 
 - Methods that use reps also accept a range, such as 8 to 12.
-- In Custom, a set can be marked as a **drop**: it is done right after the previous one, with no rest and less weight.
+- **Limits,** to catch typing mistakes: up to 50 sets, 1,000 reps and 24 hours per set. The names of plans and sessions have up to 60 characters.
+- In Custom, a set can be marked as a **drop**: it is done right after the previous one, with no rest and less weight. The first set cannot be one.
 - The plan does not ask for the weight to lift. That is logged while training.
 
 ### 6.5 Goals
@@ -238,6 +252,7 @@ The date defaults to today, but an earlier day can be chosen to log something th
 - **Replace** opens the exercise picker. The new exercise takes the place of the planned one and keeps its sets and reps as the guide. What is logged counts in the history of the exercise actually done.
 - A small **History** button on each exercise opens a drawer with its past workouts, planned or free, from newest to oldest. Each line has the date and every set, such as "Dec 22: 20 kg × 10, 20 kg × 9, 50 lb × 7".
 - A workout can have a name and a note, both optional.
+- **Limits,** to catch typing mistakes: each set has up to 1,000 kg or the same in lb, 1,000 reps and 24 hours. A name has up to 60 characters, and a note or a comment up to 500.
 - Only one workout can be in progress. If the app is closed, it is still there on return.
 
 ### 7.3 Finishing
@@ -427,7 +442,7 @@ A free workout:
         { "weight": { "value": 50, "unit": "lb" }, "reps": 8 }
       ]
     },
-    { "exerciseId": "e3", "sets": [{ "seconds": 45, "weight": { "value": 10, "unit": "kg" } }, { "seconds": 40 }] }
+    { "exerciseId": "e3", "perSide": false, "sets": [{ "seconds": 45, "weight": { "value": 10, "unit": "kg" } }, { "seconds": 40 }] }
   ]
 }
 ```
@@ -464,6 +479,7 @@ A workout that follows the plan above. It points to the plan and its session, an
 - **Together or apart:** sessions live inside the plan and sets inside the workout, because they are always read together. Exercises live apart, because they are reused.
 - **Reference, do not copy:** a workout stores `planId`, `sessionId` and each `exerciseId`, plus what was actually done. What was planned is read from the plan. This is safe because a plan is locked once it starts, and changing it creates a new plan with its own id.
 - **What is referenced is never deleted.** Closed plans stay, and so do exercises. If an exercise is renamed, its history shows the new name.
+- **An unfinished draft** leaves out what is missing, such as its name or its end date.
 - **An exercise appears once in each session,** so `exerciseId` is enough to match what was planned with what was done.
 - **A replacement remembers what it replaced:** the exercise done also stores `replacesExerciseId`. A skipped exercise is simply missing from the workout.
 - **Start and finish times:** a workout stores `startedAt` and `finishedAt`, the exact date and time of each, in UTC. The duration in minutes is calculated from them. A workout logged for an earlier day leaves both out, because the real times are not known. While a workout is in progress, it also stores `lastSetAt`, the time its last set was saved.
@@ -588,7 +604,8 @@ The app is internationalized (i18n) from the first version. It supports English 
 | Weight, sleep, nutrition and steps | Yes, for any day | From its row in Home |
 | Measurements and photos | Yes | From its row in Home |
 | Plan being created | Yes, all of it | Sessions, exercises, sets, goals and dates |
-| Active plan | No | Changing it means replacing it. See 12.2 |
+| Scheduled plan | No | It can go back to being a draft until its start date |
+| Active plan | No | Changing it means replacing it, which can also make it end earlier. See 12.2 |
 | Closed plan | No | It can only be viewed |
 | Workout in progress | Yes | While training |
 | Finished workout | Yes, all of it | From History. It can also be deleted |
@@ -600,7 +617,19 @@ The app is internationalized (i18n) from the first version. It supports English 
 
 - A plan is locked once it starts. To change it, the user closes it and opens a new one with new dates.
 - The app makes this one step: **Change plan** opens a new plan already filled in with the current sessions, exercises and goals.
-- The current plan closes only when the new one starts, and the user chooses whether it is marked Finished or Canceled. Leaving halfway changes nothing.
+- Leaving the new plan halfway changes nothing in the current one.
+
+**Starting a plan while another is active.** The app compares the dates of both. If the new plan starts on or before the day the current one is estimated to end, the user chooses what happens to the current one:
+
+- **Finish it the day before the new one starts.** It stays active until then, showing its new end date, and closes by itself as Finished. If the new one starts today, it finished yesterday. This is not offered when the current plan would end before its own start date.
+- **Cancel it.** It closes today as Canceled. If the new one starts later, there is no active plan until that day.
+- **Go back.** Nothing changes, and the new plan is still a draft.
+
+If the dates do not overlap, there is nothing to choose: the current plan closes as Finished the day before the new one starts.
+
+In every case, a last message says what will happen to each plan and when, and nothing changes until the user confirms it. The new plan is then Active or Scheduled, as in section 6.2.
+
+- If the new plan goes back to being a draft before it starts, a current plan that was going to finish earlier keeps its original end date. One that was canceled stays canceled.
 - Workouts already logged stay with the plan they were done in.
 
 ### 12.3 Logging an earlier day

@@ -6,8 +6,10 @@ import { I18nextProvider } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { LoadError } from '@/shared/components/LoadError';
+import { useToday } from '@/shared/dates/useToday';
 import { i18n } from '@/shared/i18n';
 import { useProfile } from '@/shared/profile/useProfile';
+import { plansRepo } from '@/shared/repositories/plansRepo';
 import { spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
@@ -22,6 +24,7 @@ export default function RootLayout() {
   const { colors } = useTheme();
   const { status, data: profile, reload } = useProfile();
   const [languageReady, setLanguageReady] = useState(false);
+  const today = useToday();
   const savedLanguage = profile?.language;
 
   // The color behind every screen, seen for a moment when the app opens or the theme changes.
@@ -35,6 +38,11 @@ export default function RootLayout() {
     const applied = savedLanguage ? i18n.changeLanguage(savedLanguage) : Promise.resolve();
     void applied.then(() => setLanguageReady(true));
   }, [status, savedLanguage]);
+
+  // A scheduled plan starts by itself. If this fails, it is tried again the next time.
+  useEffect(() => {
+    if (status === 'ready') plansRepo.activateDue(today).catch(() => {});
+  }, [status, today]);
 
   return (
     <I18nextProvider i18n={i18n}>
@@ -55,6 +63,10 @@ export default function RootLayout() {
             <Stack.Screen name="workout/per-side" options={sheet} />
             <Stack.Screen name="workout/exercise-history" options={sheet} />
             <Stack.Screen name="workout/summary" />
+            <Stack.Screen name="plans/[id]/index" />
+            <Stack.Screen name="plans/[id]/session" />
+            <Stack.Screen name="plans/[id]/add" />
+            <Stack.Screen name="plans/[id]/exercise" />
             <Stack.Screen name="history/index" />
             <Stack.Screen name="history/[id]/index" />
             <Stack.Screen name="history/[id]/exercise" />

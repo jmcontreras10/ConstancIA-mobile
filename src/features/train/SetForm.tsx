@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Keyboard, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/shared/components/Button';
+import { DurationInput } from '@/shared/components/DurationInput';
 import { Field } from '@/shared/components/Field';
 import { QuantityInput } from '@/shared/components/QuantityInput';
 import { TextBox } from '@/shared/components/TextBox';
@@ -85,34 +86,17 @@ export function SetForm(props: Props) {
     },
   }));
 
-  const number = (field: 'reps' | 'minutes' | 'seconds', invalid: boolean) => (
-    <TextBox
-      accessibilityLabel={t(`workout.${field}`)}
-      inputMode="numeric"
-      value={draft[field]}
-      // Once a part of the time is written, the other one is no longer suggested.
-      placeholder={field === 'reps' || (!draft.minutes && !draft.seconds) ? gray[field] : undefined}
-      onChangeText={(text) => edit({ [field]: text })}
-      invalid={invalid}
-    />
-  );
-
   return (
     <View style={styles.form}>
       <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
       {method === 'time' ? (
-        <Field label={t('workout.time')} error={errorOf('time')}>
-          <View style={styles.pair}>
-            {(['minutes', 'seconds'] as const).map((part) => (
-              <View key={part} style={styles.half}>
-                {number(part, Boolean(errorOf('time')))}
-                <Text style={[styles.small, { color: colors.textMuted }]}>
-                  {t(`workout.${part}`)}
-                </Text>
-              </View>
-            ))}
-          </View>
-        </Field>
+        <DurationInput
+          label={t('workout.time')}
+          value={draft}
+          suggestion={gray}
+          onChange={edit}
+          error={errorOf('time')}
+        />
       ) : null}
       {/* Side by side, so the keyboard never covers the reps while the weight is written. */}
       <View style={styles.pair}>
@@ -131,7 +115,16 @@ export function SetForm(props: Props) {
         </View>
         {method === 'reps' ? (
           <View style={styles.reps}>
-            <Field label={t('workout.reps')}>{number('reps', Boolean(errorOf('reps')))}</Field>
+            <Field label={t('workout.reps')}>
+              <TextBox
+                accessibilityLabel={t('workout.reps')}
+                inputMode="numeric"
+                value={draft.reps}
+                placeholder={gray.reps}
+                onChangeText={(reps) => edit({ reps })}
+                invalid={Boolean(errorOf('reps'))}
+              />
+            </Field>
           </View>
         ) : null}
       </View>
@@ -150,7 +143,7 @@ const styles = StyleSheet.create({
   form: { gap: spacing.md },
   title: { fontSize: fontSizes.heading, fontWeight: '700' },
   pair: { flexDirection: 'row', gap: spacing.md },
-  half: { flex: 1, gap: spacing.xs },
+  half: { flex: 1 },
   reps: { width: 84 },
   small: { fontSize: fontSizes.small },
 });

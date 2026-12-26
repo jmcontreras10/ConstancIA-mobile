@@ -13,7 +13,7 @@ import { fontSizes } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import type { Workout } from '@/shared/types/workout';
 
-import { BackTo } from './BackTo';
+import { BackTo } from '@/shared/components/BackTo';
 import { NameAndNote } from './NameAndNote';
 import { durationOf, finishTimeAt } from './summary';
 import { useCorrection } from './useCorrection';

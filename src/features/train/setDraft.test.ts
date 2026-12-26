@@ -1,8 +1,8 @@
+import { formatDuration } from '@/shared/dates/duration';
 import type { WorkoutExercise, WorkoutSet } from '@/shared/types/workout';
 
 import {
   checkSet,
-  formatDuration,
   type SetDraft,
   startingMethod,
   startingUnit,

@@ -7,7 +7,7 @@ import { LoadError } from '@/shared/components/LoadError';
 import { Screen } from '@/shared/components/Screen';
 import { useExercises } from '@/shared/exercises/useExercises';
 
-import { BackTo } from './BackTo';
+import { BackTo } from '@/shared/components/BackTo';
 import { ExerciseLog } from './ExerciseLog';
 import type { SetFormHandle } from './SetForm';
 import { useCorrection } from './useCorrection';

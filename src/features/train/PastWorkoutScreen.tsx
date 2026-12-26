@@ -9,7 +9,7 @@ import { Screen } from '@/shared/components/Screen';
 import { fontSizes, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
-import { BackTo } from './BackTo';
+import { BackTo } from '@/shared/components/BackTo';
 import { DoneExercises } from './DoneExercises';
 import { useCorrection } from './useCorrection';
 import { useFinishedWorkout } from './useWorkout';

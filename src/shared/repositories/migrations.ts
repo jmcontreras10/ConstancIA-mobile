@@ -23,6 +23,15 @@ export const migrations: Migration[] = [
       CREATE UNIQUE INDEX workoutInProgress ON workouts (json_extract(doc, '$.status'))
         WHERE json_extract(doc, '$.status') = 'inProgress';
     `),
+  // One index for the only active plan, and another for the only next one.
+  (db) =>
+    db.execAsync(`
+      CREATE TABLE plans (id TEXT PRIMARY KEY NOT NULL, doc TEXT NOT NULL);
+      CREATE UNIQUE INDEX activePlan ON plans (json_extract(doc, '$.status'))
+        WHERE json_extract(doc, '$.status') = 'active';
+      CREATE UNIQUE INDEX nextPlan ON plans (json_extract(doc, '$.status') IN ('draft', 'scheduled'))
+        WHERE json_extract(doc, '$.status') IN ('draft', 'scheduled');
+    `),
 ];
 
 /** The version is saved with each step, so a failed step is undone and tried again next time. */
