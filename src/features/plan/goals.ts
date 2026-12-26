@@ -42,10 +42,12 @@ export function toGoalDraft(
   }
   const range = goals?.[kind];
   if (!range) return { from: empty, to: empty };
-  const side = (value: number): SideDraft =>
-    kind === 'sleepMinutes'
+  const side = (value: number | undefined): SideDraft => {
+    if (value === undefined) return empty;
+    return kind === 'sleepMinutes'
       ? { ...empty, text: String(Math.floor(value / 60)), minutes: String(value % 60) }
       : { ...empty, text: String(value) };
+  };
   return { from: side(range.min), to: side(range.max) };
 }
 
@@ -80,9 +82,12 @@ export function checkGoal(
       ? sleepMinutesSchema.safeParse(readHours(text, minutes))
       : wholeSchemas[kind].safeParse(parseWhole(text));
   const min = read(from);
+  // The maximum can be left empty.
+  const noMax = to.text.trim() === '' && to.minutes.trim() === '';
+  if (noMax && min.success) return { goal: { [kind]: { min: min.data } } };
   const max = read(to);
   if (!min.success || !max.success)
-    return { goal: null, errors: { from: !min.success, to: !max.success } };
+    return { goal: null, errors: { from: !min.success, to: !noMax && !max.success } };
   if (min.data >= max.data) return { goal: null, errors: { together: true } };
   return { goal: { [kind]: { min: min.data, max: max.data } } };
 }
@@ -112,11 +117,18 @@ function weightLeft(goal: NonNullable<PlanGoals['weight']>, current: Weight): nu
   return Math.max(0, Math.round(left * 10) / 10);
 }
 
-export type RangeStatus = 'below' | 'within' | 'above';
+/** `reached` is for a goal without a maximum. */
+export type RangeStatus = 'below' | 'within' | 'above' | 'reached';
 
 export type GoalProgress =
   | { kind: 'weight'; average: Weight; left: number }
   | { kind: Exclude<GoalKind, 'weight'>; average: number; status: RangeStatus };
+
+function rangeStatus(value: number, { min, max }: { min: number; max?: number }): RangeStatus {
+  if (value < min) return 'below';
+  if (max === undefined) return 'reached';
+  return value > max ? 'above' : 'within';
+}
 
 /** How a goal is going. Null when it has no data. The weight is in `unit`. */
 export function goalProgress(
@@ -150,8 +162,7 @@ export function goalProgress(
   if (exact === null || !range) return null;
   // Compared as it is shown, so the number and the words always agree.
   const value = Math.round(exact);
-  const status = value < range.min ? 'below' : value > range.max ? 'above' : 'within';
-  return { kind, average: value, status };
+  return { kind, average: value, status: rangeStatus(value, range) };
 }
 
 /** A new draft like the given plan, without its dates. */

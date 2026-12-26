@@ -333,6 +333,12 @@ test('sets, corrects and removes the goals of a draft', async () => {
   await press(plan.goals.save);
   expect(await screen.findByText('6 h to 7 h')).toBeOnTheScreen();
 
+  await press(log.sleep.name);
+  await type(`${plan.goals.max}: ${log.fields.hours}`, '');
+  await type(`${plan.goals.max}: ${log.fields.minutes}`, '');
+  await press(plan.goals.save);
+  expect(await screen.findByText('At least 6 h')).toBeOnTheScreen();
+
   await press(log.weight.name);
   await press(plan.goals.remove);
   await header(plan.new);

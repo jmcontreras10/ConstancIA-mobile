@@ -52,8 +52,11 @@ const noneRepeated = (all: { exerciseId: string }[]) =>
 
 const exercises = z.array(planExerciseSchema);
 
+/** Without a maximum, the goal is to get at least to the minimum. */
 const range = (value: z.ZodNumber) =>
-  z.object({ min: value, max: value }).refine(({ min, max }) => min < max);
+  z
+    .object({ min: value, max: value.optional() })
+    .refine(({ min, max }) => max === undefined || min < max);
 
 /** All of them are optional. What is left out has no goal. */
 const goalsSchema = z.object({

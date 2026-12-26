@@ -40,6 +40,14 @@ test('6 h 40 min is below a goal of 7 to 8 hours', () => {
   expect(progress('sleepMinutes', sleep, nights(500))).toMatchObject({ status: 'above' });
 });
 
+test('without a maximum, the goal is below or reached', () => {
+  const sleep = plan({ sleepMinutes: { min: 420 } });
+  const night = (sleepMinutes: number) => [day('2027-01-10', { sleepMinutes })];
+  expect(progress('sleepMinutes', sleep, night(400))).toMatchObject({ status: 'below' });
+  expect(progress('sleepMinutes', sleep, night(420))).toMatchObject({ status: 'reached' });
+  expect(progress('sleepMinutes', sleep, night(600))).toMatchObject({ status: 'reached' });
+});
+
 test('an average uses the days of the plan that have an entry', () => {
   const protein = plan({ proteinG: { min: 140, max: 160 } });
   const logs = [
@@ -76,8 +84,9 @@ test('checks a goal, and opening and saving it changes nothing', () => {
     weight: { start: kg(74.5), target: { value: 170, unit: 'lb' } },
     sleepMinutes: { min: 420, max: 465 },
     kcal: { min: 2000, max: 2300 },
+    proteinG: { min: 140 },
   };
-  for (const kind of ['weight', 'sleepMinutes', 'kcal'] as const) {
+  for (const kind of ['weight', 'sleepMinutes', 'kcal', 'proteinG'] as const) {
     const draft = toGoalDraft(kind, goals, null, 'kg', 'es');
     expect(checkGoal(kind, draft).goal).toEqual({ [kind]: goals[kind] });
   }
@@ -87,6 +96,8 @@ test('checks a goal, and opening and saving it changes nothing', () => {
     checkGoal(kind, { from: side(from), to: side(to) }).errors;
   expect(errors('kcal', '2300', '2300')).toEqual({ together: true });
   expect(errors('proteinG', '', '160')).toEqual({ from: true, to: false });
+  expect(errors('proteinG', '', '')).toEqual({ from: true, to: false });
+  expect(errors('sleepMinutes', '7', '')).toBeUndefined();
   expect(errors('weight', '75', '75')).toEqual({ together: true });
   expect(errors('sleepMinutes', '7', '25')).toEqual({ from: false, to: true });
 });

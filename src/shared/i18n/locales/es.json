@@ -173,7 +173,7 @@
       "start": "Peso inicial",
       "target": "Peso objetivo",
       "min": "Mínimo",
-      "max": "Máximo",
+      "max": "Máximo opcional",
       "save": "Guardar meta",
       "remove": "Quitar meta",
       "hints": {
@@ -192,7 +192,8 @@
       "reached": "Meta alcanzada",
       "below": "Por debajo",
       "within": "Dentro",
-      "above": "Por encima"
+      "above": "Por encima",
+      "atLeast": "Al menos {{value}}"
     },
     "replaceDraft": "Solo puede haber un plan siguiente. Para preparar otro a partir del activo, hay que borrar tu borrador {{name}}.",
     "replaceScheduled": "Solo puede haber un plan siguiente. Para preparar otro a partir del activo, hay que borrar tu plan programado {{name}}.",
