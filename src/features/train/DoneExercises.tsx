@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { RemovableRow } from '@/shared/components/RemovableRow';
 import { useExercises } from '@/shared/exercises/useExercises';
+import { ExerciseBlocks } from '@/shared/supersets/ExerciseBlocks';
 import type { WorkoutExercise } from '@/shared/types/workout';
 
 import { useAskToRemove } from './useAskToRemove';
@@ -27,21 +28,26 @@ export function DoneExercises({ exercises, describe, comments = false, onOpen, o
 
   return (
     <View>
-      {exercises.map((exercise) => {
-        const { exerciseId } = exercise;
-        const name = listed.find(({ id }) => id === exerciseId)?.name ?? '';
-        return (
-          <RemovableRow
-            key={exerciseId}
-            name={name}
-            details={describe(exercise)}
-            comment={comments ? exercise.comment : undefined}
-            onOpen={() => onOpen(exerciseId)}
-            removeLabel={t('workout.removeNamed', { name })}
-            onRemove={() => askToRemove(exerciseId, name)}
-          />
-        );
-      })}
+      <ExerciseBlocks
+        items={exercises}
+        idOf={({ supersetId }) => supersetId}
+        dividers={false}
+        render={(exercise) => {
+          const { exerciseId } = exercise;
+          const name = listed.find(({ id }) => id === exerciseId)?.name ?? '';
+          return (
+            <RemovableRow
+              key={exerciseId}
+              name={name}
+              details={describe(exercise)}
+              comment={comments ? exercise.comment : undefined}
+              onOpen={() => onOpen(exerciseId)}
+              removeLabel={t('workout.removeNamed', { name })}
+              onRemove={() => askToRemove(exerciseId, name)}
+            />
+          );
+        }}
+      />
     </View>
   );
 }

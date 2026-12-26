@@ -1,5 +1,6 @@
 import { addDays, type LocalDay } from '@/shared/dates/localDay';
 import type { Closing } from '@/shared/repositories/plansRepo';
+import { ungroupSingles } from '@/shared/supersets/supersets';
 import type {
   LockedPlan,
   Plan,
@@ -76,7 +77,10 @@ export const putExercise = (plan: PlanDraft, sessionId: string, exercise: PlanEx
     return {
       ...session,
       exercises: session.exercises.some(isSame)
-        ? session.exercises.map((other) => (isSame(other) ? exercise : other))
+        ? session.exercises.map((other) =>
+            // Changing how it is counted does not take it out of its superset.
+            isSame(other) ? { ...exercise, supersetId: other.supersetId } : other,
+          )
         : [...session.exercises, exercise],
     };
   });
@@ -84,7 +88,33 @@ export const putExercise = (plan: PlanDraft, sessionId: string, exercise: PlanEx
 export const removeExercise = (plan: PlanDraft, sessionId: string, exerciseId: string) =>
   editSession(plan, sessionId, (session) => ({
     ...session,
-    exercises: session.exercises.filter((other) => other.exerciseId !== exerciseId),
+    exercises: ungroupSingles(session.exercises.filter((other) => other.exerciseId !== exerciseId)),
+  }));
+
+/** Groups exercises to do them together. They move to the place of the first one. */
+export const groupExercises = (
+  plan: PlanDraft,
+  sessionId: string,
+  exerciseIds: string[],
+  supersetId: string,
+) =>
+  editSession(plan, sessionId, (session) => {
+    const isChosen = ({ exerciseId }: PlanExercise) => exerciseIds.includes(exerciseId);
+    const chosen = session.exercises
+      .filter(isChosen)
+      .map((exercise) => ({ ...exercise, supersetId }));
+    const exercises = session.exercises.flatMap((exercise) =>
+      exercise.exerciseId === chosen[0]?.exerciseId ? chosen : isChosen(exercise) ? [] : [exercise],
+    );
+    return { ...session, exercises: ungroupSingles(exercises) };
+  });
+
+export const ungroup = (plan: PlanDraft, sessionId: string, supersetId: string) =>
+  editSession(plan, sessionId, (session) => ({
+    ...session,
+    exercises: session.exercises.map((exercise) =>
+      exercise.supersetId === supersetId ? { ...exercise, supersetId: undefined } : exercise,
+    ),
   }));
 
 export const endsBeforeStart = (start: LocalDay, end: LocalDay | undefined) =>

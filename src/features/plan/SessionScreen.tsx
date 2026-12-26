@@ -12,11 +12,12 @@ import { RemovableRow } from '@/shared/components/RemovableRow';
 import { Screen } from '@/shared/components/Screen';
 import { TextBox } from '@/shared/components/TextBox';
 import { useExercises } from '@/shared/exercises/useExercises';
+import { ExerciseBlocks } from '@/shared/supersets/ExerciseBlocks';
 import { radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import { planLimits, type PlanSession } from '@/shared/types/plan';
 
-import { removeExercise, renameSession } from './plan';
+import { removeExercise, renameSession, ungroup } from './plan';
 import { useDraftSession } from './usePlan';
 import { usePlanTexts } from '@/shared/plans/usePlanTexts';
 
@@ -83,26 +84,38 @@ function SessionForm({ planId, session }: { planId: string; session: PlanSession
       <View>
         {session.exercises.length > 0 ? (
           <View style={[styles.group, { backgroundColor: colors.surface }]}>
-            {session.exercises.map((exercise, index) => {
-              const { exerciseId } = exercise;
-              const title = listed.find((each) => each.id === exerciseId)?.name ?? '';
-              return (
-                <RemovableRow
-                  key={exerciseId}
-                  divider={index > 0}
-                  name={title}
-                  details={texts.exercise(exercise)}
-                  onOpen={() =>
-                    router.navigate({
-                      pathname: '/plans/[id]/exercise',
-                      params: { ...params, exercise: exerciseId },
-                    })
-                  }
-                  removeLabel={t('workout.removeNamed', { name: title })}
-                  onRemove={() => askToRemove(exerciseId, title)}
-                />
-              );
-            })}
+            <ExerciseBlocks
+              items={session.exercises}
+              idOf={({ supersetId }) => supersetId}
+              action={(supersetId) => (
+                <View style={styles.ungroup}>
+                  <LinkButton
+                    title={t('superset.ungroup')}
+                    onPress={() => void edit((latest) => ungroup(latest, session._id, supersetId))}
+                  />
+                </View>
+              )}
+              render={(exercise, divider) => {
+                const { exerciseId } = exercise;
+                const title = listed.find((each) => each.id === exerciseId)?.name ?? '';
+                return (
+                  <RemovableRow
+                    key={exerciseId}
+                    divider={divider}
+                    name={title}
+                    details={texts.exercise(exercise)}
+                    onOpen={() =>
+                      router.navigate({
+                        pathname: '/plans/[id]/exercise',
+                        params: { ...params, exercise: exerciseId },
+                      })
+                    }
+                    removeLabel={t('workout.removeNamed', { name: title })}
+                    onRemove={() => askToRemove(exerciseId, title)}
+                  />
+                );
+              }}
+            />
           </View>
         ) : null}
         <LinkButton
@@ -110,6 +123,13 @@ function SessionForm({ planId, session }: { planId: string; session: PlanSession
           title={t('workout.add')}
           onPress={() => router.navigate({ pathname: '/plans/[id]/add', params })}
         />
+        {session.exercises.length > 1 ? (
+          <LinkButton
+            icon="link"
+            title={t('superset.group')}
+            onPress={() => router.navigate({ pathname: '/plans/[id]/group', params })}
+          />
+        ) : null}
       </View>
     </>
   );
@@ -117,4 +137,5 @@ function SessionForm({ planId, session }: { planId: string; session: PlanSession
 
 const styles = StyleSheet.create({
   group: { borderRadius: radii.md, paddingLeft: spacing.md },
+  ungroup: { marginRight: spacing.md },
 });

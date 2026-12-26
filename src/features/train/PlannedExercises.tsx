@@ -5,6 +5,7 @@ import { RemovableRow } from '@/shared/components/RemovableRow';
 import { useExercises } from '@/shared/exercises/useExercises';
 import { plannedSets } from '@/shared/plans/plannedSets';
 import { usePlanTexts } from '@/shared/plans/usePlanTexts';
+import { ExerciseBlocks } from '@/shared/supersets/ExerciseBlocks';
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import type { PlanExercise } from '@/shared/types/plan';
@@ -33,30 +34,36 @@ export function PlannedExercises({ items, onOpen, onRemove }: Props) {
 
   return (
     <>
-      {items.map(({ exerciseId, planned, done }) => {
-        if (!done) return null;
-        const name = nameOf(exerciseId);
-        const { replacesExerciseId } = done;
-        return (
-          <View key={exerciseId} style={[styles.card, { backgroundColor: colors.surface }]}>
-            <RemovableRow
-              name={name}
-              details={
-                replacesExerciseId
-                  ? t('workout.insteadOf', { name: nameOf(replacesExerciseId) })
-                  : planned
-                    ? undefined
-                    : t('history.added')
-              }
-              comment={done.comment}
-              onOpen={() => onOpen(exerciseId)}
-              removeLabel={t('workout.removeNamed', { name })}
-              onRemove={() => askToRemove(exerciseId, name)}
-            />
-            <SetTable planned={planned} done={done} />
-          </View>
-        );
-      })}
+      <ExerciseBlocks
+        items={items.filter(({ done }) => done)}
+        idOf={({ planned }) => planned?.supersetId}
+        dividers={false}
+        gap={spacing.md}
+        render={({ exerciseId, planned, done }) => {
+          if (!done) return null;
+          const name = nameOf(exerciseId);
+          const { replacesExerciseId } = done;
+          return (
+            <View key={exerciseId} style={[styles.card, { backgroundColor: colors.surface }]}>
+              <RemovableRow
+                name={name}
+                details={
+                  replacesExerciseId
+                    ? t('workout.insteadOf', { name: nameOf(replacesExerciseId) })
+                    : planned
+                      ? undefined
+                      : t('history.added')
+                }
+                comment={done.comment}
+                onOpen={() => onOpen(exerciseId)}
+                removeLabel={t('workout.removeNamed', { name })}
+                onRemove={() => askToRemove(exerciseId, name)}
+              />
+              <SetTable planned={planned} done={done} />
+            </View>
+          );
+        }}
+      />
       {missed.length > 0 ? (
         <View style={styles.missed}>
           <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>

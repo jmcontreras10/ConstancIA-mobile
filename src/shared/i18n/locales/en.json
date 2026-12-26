@@ -342,6 +342,27 @@
     "alreadyIn": "{{name}} is already in this session",
     "chooseOther": "Choose a different exercise."
   },
+  "superset": {
+    "two": "Superset",
+    "three": "Superset",
+    "more": "Superset",
+    "finish": "Finish {{name}}",
+    "group": "Group exercises",
+    "choose": "Choose the exercises that you do one after the other, with no rest.",
+    "confirm": "Group {{count}} exercises",
+    "ungroup": "Ungroup",
+    "groupWith": "Group with another exercise",
+    "addAnother": "Add another to the group",
+    "saveSet": "Save set {{number}}",
+    "total": "of {{total}}",
+    "options": "Options for {{name}}",
+    "box": "{{name}}: {{label}}",
+    "leaveOut": "Leave out of this set",
+    "include": "Include",
+    "leftOut": "Not in this set",
+    "takeOut": "Take out of the group",
+    "alreadyIn": "{{name}} is already in this workout"
+  },
   "result": {
     "title": "Well done!",
     "load": "Total load",

@@ -65,7 +65,11 @@ export function addSet(
 }
 
 export function replaceSet(workout: Workout, exerciseId: string, index: number, set: WorkoutSet) {
-  return editSets(workout, exerciseId, (sets) => sets.map((each, i) => (i === index ? set : each)));
+  return editSets(workout, exerciseId, (sets) =>
+    sets.map((each, i) =>
+      i === index ? { ...set, ...(each.round && { round: each.round }) } : each,
+    ),
+  );
 }
 
 /** With its last set, the exercise leaves the workout too. */

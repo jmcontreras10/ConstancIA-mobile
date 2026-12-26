@@ -342,6 +342,27 @@
     "alreadyIn": "{{name}} ya está en esta sesión",
     "chooseOther": "Elige un ejercicio distinto."
   },
+  "superset": {
+    "two": "Biserie",
+    "three": "Triserie",
+    "more": "Superserie",
+    "finish": "Terminar {{name}}",
+    "group": "Agrupar ejercicios",
+    "choose": "Elige los ejercicios que haces uno tras otro, sin descanso.",
+    "confirm": "Agrupar {{count}} ejercicios",
+    "ungroup": "Desagrupar",
+    "groupWith": "Agrupar con otro ejercicio",
+    "addAnother": "Añadir otro al grupo",
+    "saveSet": "Guardar serie {{number}}",
+    "total": "de {{total}}",
+    "options": "Opciones de {{name}}",
+    "box": "{{name}}: {{label}}",
+    "leaveOut": "Dejarlo fuera de esta serie",
+    "include": "Incluirlo",
+    "leftOut": "Fuera de esta serie",
+    "takeOut": "Sacar del grupo",
+    "alreadyIn": "{{name}} ya está en este entrenamiento"
+  },
   "result": {
     "title": "¡Buen trabajo!",
     "load": "Carga total",

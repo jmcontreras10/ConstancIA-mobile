@@ -1,20 +1,18 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { useRouter } from 'expo-router';
 import { type Ref, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, StyleSheet, View } from 'react-native';
 
 import { LinkButton } from '@/shared/components/LinkButton';
 import { LoadError } from '@/shared/components/LoadError';
 import { OptionSelector } from '@/shared/components/OptionSelector';
 import { plannedSets } from '@/shared/plans/plannedSets';
 import { usePlanTexts } from '@/shared/plans/usePlanTexts';
-import { fontSizes, radii, spacing } from '@/shared/theme/theme';
-import { useTheme } from '@/shared/theme/useTheme';
 import type { PlanExercise } from '@/shared/types/plan';
 import type { Workout, WorkoutExercise } from '@/shared/types/workout';
 
 import { CommentField } from './CommentField';
+import { PerSideRow } from './PerSideRow';
+import { SavedSets } from './SavedSets';
 import { SetForm, type SetFormHandle } from './SetForm';
 import {
   type Method,
@@ -47,8 +45,6 @@ type Props = {
 export function ExerciseLog(props: Props) {
   const { exerciseId, done, timed, planned, replaces, formRef, change } = props;
   const { t } = useTranslation();
-  const { colors } = useTheme();
-  const router = useRouter();
   const texts = useWorkoutTexts();
   const planTexts = usePlanTexts();
   const { status, data, reload } = useLastTime(exerciseId);
@@ -102,75 +98,13 @@ export function ExerciseLog(props: Props) {
         />
       ) : null}
 
-      <View style={styles.perSide}>
-        <Pressable
-          accessibilityRole="checkbox"
-          accessibilityLabel={t('workout.perSide')}
-          accessibilityState={{ checked: perSide }}
-          onPress={togglePerSide}
-          style={styles.checkbox}
-        >
-          <Ionicons
-            name={perSide ? 'checkbox' : 'square-outline'}
-            size={24}
-            color={perSide ? colors.accent : colors.textMuted}
-          />
-          <Text style={[styles.text, { color: colors.text }]}>{t('workout.perSide')}</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('workout.perSideInfo')}
-          hitSlop={spacing.sm}
-          onPress={() => {
-            Keyboard.dismiss();
-            router.navigate('/workout/per-side');
-          }}
-          style={styles.checkbox}
-        >
-          <Ionicons name="information-circle-outline" size={24} color={colors.accent} />
-        </Pressable>
-        <View style={styles.history}>
-          <LinkButton
-            icon="time-outline"
-            title={t('workout.history')}
-            onPress={() => {
-              Keyboard.dismiss();
-              router.navigate({
-                pathname: '/workout/exercise-history',
-                params: { exercise: exerciseId },
-              });
-            }}
-          />
-        </View>
-      </View>
+      <PerSideRow exerciseId={exerciseId} perSide={perSide} onToggle={togglePerSide} />
 
-      {sets.length > 0 ? (
-        <View style={[styles.sets, { backgroundColor: colors.surface }]}>
-          {sets.map((set, index) => (
-            <Pressable
-              key={index}
-              accessibilityRole="button"
-              accessibilityLabel={t('workout.set', { number: index + 1 })}
-              accessibilityValue={{ text: texts.set(set, perSide) }}
-              accessibilityState={{ selected: editing === index }}
-              onPress={() => openSet(index)}
-              style={({ pressed }) => [
-                styles.set,
-                index > 0 && [styles.divider, { borderColor: colors.border }],
-                pressed && styles.pressed,
-              ]}
-            >
-              <Text style={[styles.number, { color: colors.textMuted }]}>{index + 1}</Text>
-              <Text style={[styles.value, { color: colors.text }]}>{texts.set(set, perSide)}</Text>
-              <Ionicons
-                name={editing === index ? 'pencil' : 'checkmark'}
-                size={20}
-                color={editing === index ? colors.accent : colors.success}
-              />
-            </Pressable>
-          ))}
-        </View>
-      ) : null}
+      <SavedSets
+        texts={sets.map((set) => texts.set(set, perSide))}
+        editing={editing}
+        onOpen={openSet}
+      />
 
       {edited && editing !== null ? (
         <SetForm
@@ -234,15 +168,5 @@ export function ExerciseLog(props: Props) {
 }
 
 const styles = StyleSheet.create({
-  text: { fontSize: fontSizes.body },
-  perSide: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  history: { flex: 1, alignItems: 'flex-end' },
-  checkbox: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44 },
-  sets: { borderRadius: radii.md, paddingHorizontal: spacing.md },
-  set: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 },
-  divider: { borderTopWidth: StyleSheet.hairlineWidth },
-  pressed: { opacity: 0.6 },
-  number: { minWidth: 16, fontSize: fontSizes.body },
-  value: { flex: 1, fontSize: fontSizes.body, fontWeight: '600' },
   actions: { flexDirection: 'row', justifyContent: 'space-between' },
 });
