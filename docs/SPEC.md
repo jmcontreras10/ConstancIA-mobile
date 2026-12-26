@@ -621,7 +621,7 @@ The app is internationalized (i18n) from the first version. It supports English 
 
 **Starting a plan while another is active.** The app compares the dates of both. If the new plan starts on or before the day the current one is estimated to end, the user chooses what happens to the current one:
 
-- **Finish it the day before the new one starts.** It stays active until then, and closes by itself as Finished. If the new one starts today, it finished yesterday. This is not offered when the current plan would end before its own start date.
+- **Finish it the day before the new one starts.** It stays active until then, showing its new end date, and closes by itself as Finished. If the new one starts today, it finished yesterday. This is not offered when the current plan would end before its own start date.
 - **Cancel it.** It closes today as Canceled. If the new one starts later, there is no active plan until that day.
 - **Go back.** Nothing changes, and the new plan is still a draft.
 

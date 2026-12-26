@@ -2,7 +2,7 @@ import { randomUUID } from 'expo-crypto';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Keyboard, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/shared/components/Button';
 import { DateInput } from '@/shared/components/DateInput';
@@ -11,25 +11,16 @@ import { LinkButton } from '@/shared/components/LinkButton';
 import { RemovableRow } from '@/shared/components/RemovableRow';
 import { Screen } from '@/shared/components/Screen';
 import { TextBox } from '@/shared/components/TextBox';
-import { addDays, formatLocalDay, toLocalDay } from '@/shared/dates/localDay';
+import { addDays } from '@/shared/dates/localDay';
 import { useToday } from '@/shared/dates/useToday';
-import { useLanguage } from '@/shared/i18n';
-import { plansRepo } from '@/shared/repositories/plansRepo';
-import { useSave } from '@/shared/repositories/useSave';
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import { planDays, type PlanDraft, planLimits, type PlanSession } from '@/shared/types/plan';
 
-import {
-  addSession,
-  endsBeforeStart,
-  missingIn,
-  removeSession,
-  startPlan,
-  usedSessions,
-} from './plan';
+import { addSession, endsBeforeStart, removeSession, usedSessions } from './plan';
 import { useEditDraft } from './usePlan';
 import { usePlanTexts } from './usePlanTexts';
+import { useStartPlan } from './useStartPlan';
 
 /** Where the end date starts when it is chosen for the first time. */
 const usualDays = 12 * 7;
@@ -40,11 +31,10 @@ type Props = { plan: PlanDraft; onBack: () => void };
 export function DraftScreen({ plan, onBack }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const language = useLanguage();
   const router = useRouter();
   const texts = usePlanTexts();
   const today = useToday();
-  const save = useSave();
+  const askToStart = useStartPlan(plan._id);
   const edit = useEditDraft(plan._id);
   // What is on the screen, which never waits for the database.
   const [name, setName] = useState(plan.name ?? '');
@@ -86,45 +76,6 @@ export function DraftScreen({ plan, onBack }: Props) {
       { text: t('train.cancel'), style: 'cancel' },
       { text: t('plan.discard'), style: 'destructive', onPress: () => void edit(() => null) },
     ]);
-
-  const askToStart = () =>
-    save(async () => {
-      Keyboard.dismiss();
-      const plans = await plansRepo.all();
-      const latest = plans.find(({ _id }) => _id === plan._id);
-      if (latest?.status !== 'draft') return;
-      const day = toLocalDay(new Date());
-
-      const missing = missingIn(latest, day);
-      if (missing.length > 0) {
-        const lines = missing.map((each) => `• ${t(`plan.missing.${each}`)}`);
-        Alert.alert(t('plan.missingTitle'), lines.join('\n'));
-        return;
-      }
-      if (plans.some(({ status }) => status === 'active')) {
-        Alert.alert(t('plan.otherActiveTitle'), t('plan.otherActive'));
-        return;
-      }
-
-      const ready = startPlan(latest, day);
-      const summary = t('plan.summary', {
-        sessions: t('plan.sessionCount', { count: ready.sessions.length }),
-        exercises: t('workout.count', {
-          count: ready.sessions.reduce((sum, { exercises }) => sum + exercises.length, 0),
-        }),
-        start: formatLocalDay(ready.startDate ?? day, language),
-        end: formatLocalDay(ready.estimatedEndDate ?? day, language),
-      });
-      const lock = t(ready.status === 'scheduled' ? 'plan.lockLater' : 'plan.lockNow');
-      Alert.alert(t('plan.startPlan'), `${summary}\n\n${lock}`, [
-        { text: t('train.cancel'), style: 'cancel' },
-        {
-          text: t('plan.startPlan'),
-          onPress: () =>
-            void save(() => plansRepo.changeNext(plan._id, (current) => startPlan(current, day))),
-        },
-      ]);
-    });
 
   return (
     <Screen

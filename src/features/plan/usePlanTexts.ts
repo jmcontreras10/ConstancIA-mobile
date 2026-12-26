@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { formatDuration } from '@/shared/dates/duration';
-import { formatLocalDay } from '@/shared/dates/localDay';
+import { formatLocalDay, type LocalDay } from '@/shared/dates/localDay';
 import { useLanguage } from '@/shared/i18n';
 import type { Plan, PlanExercise, PlanReps, PlanSession } from '@/shared/types/plan';
 
@@ -39,9 +39,10 @@ export function usePlanTexts() {
       exercises.length === 0
         ? t('plan.noExercises')
         : t('workout.count', { count: exercises.length }),
-    /** The dates it has. Once closed, the day it really ended. */
-    dates(plan: Plan): string[] {
-      const ended = plan.status === 'draft' ? null : plan.endDate;
+    /** The dates it has. Once closed or about to be replaced, the day it really ends. */
+    dates(plan: Plan, replaced?: LocalDay): string[] {
+      const ended =
+        plan.status === 'draft' ? null : plan.status === 'active' ? replaced : plan.endDate;
       const line = (label: string, day: string | undefined | null) =>
         day ? [`${label}: ${formatLocalDay(day, language)}`] : [];
       return [

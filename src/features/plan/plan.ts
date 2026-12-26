@@ -1,4 +1,5 @@
-import type { LocalDay } from '@/shared/dates/localDay';
+import { addDays, type LocalDay } from '@/shared/dates/localDay';
+import type { Closing } from '@/shared/repositories/plansRepo';
 import type {
   LockedPlan,
   Plan,
@@ -124,4 +125,29 @@ export function backToDraft(plan: Plan, today: LocalDay): PlanDraft {
     throw new Error('Only a plan that has not started can go back');
   const { endDate: _none, ...rest } = plan;
   return { ...rest, status: 'draft' };
+}
+
+/** Whether a plan that starts that day begins before the active one was going to end. */
+export const overlaps = (active: LockedPlan, start: LocalDay) => start <= active.estimatedEndDate;
+
+/** The day the active plan would finish to make room. Null if that is before it started. */
+export function finishDay(active: LockedPlan, start: LocalDay): LocalDay | null {
+  const day = addDays(start, -1);
+  return day >= active.startDate ? day : null;
+}
+
+/** The day the active plan finishes because another one is scheduled after it. */
+export function replacedOn(plans: Plan[]): LocalDay | undefined {
+  const next = plans.find(({ status }) => status === 'scheduled');
+  return next?.startDate && addDays(next.startDate, -1);
+}
+
+/** What to save in the active plan now. Nothing if it stays active until the new one starts. */
+export function closeNow(
+  choice: Closing['status'],
+  start: LocalDay,
+  today: LocalDay,
+): Closing | undefined {
+  if (choice === 'canceled') return { status: 'canceled', endDate: today };
+  return start > today ? undefined : { status: 'finished', endDate: addDays(start, -1) };
 }

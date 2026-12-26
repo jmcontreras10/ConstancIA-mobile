@@ -6,13 +6,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/shared/components/Button';
 import { LoadError } from '@/shared/components/LoadError';
 import { Screen } from '@/shared/components/Screen';
+import type { LocalDay } from '@/shared/dates/localDay';
 import { plansRepo } from '@/shared/repositories/plansRepo';
 import { useSave } from '@/shared/repositories/useSave';
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import type { Plan } from '@/shared/types/plan';
 
-import { sortPlans } from './plan';
+import { replacedOn, sortPlans } from './plan';
 import { PlanStatusText } from './PlanStatusText';
 import { usePlans } from './usePlan';
 import { usePlanTexts } from './usePlanTexts';
@@ -36,7 +37,12 @@ export function PlanScreen() {
         <Text style={[styles.text, { color: colors.textMuted }]}>{t('plan.empty')}</Text>
       ) : null}
       {plans.map((plan) => (
-        <PlanCard key={plan._id} plan={plan} onPress={() => open(plan._id)} />
+        <PlanCard
+          key={plan._id}
+          plan={plan}
+          replaced={replacedOn(plans)}
+          onPress={() => open(plan._id)}
+        />
       ))}
       {status === 'ready' && !hasNext ? (
         <Button
@@ -50,12 +56,14 @@ export function PlanScreen() {
   );
 }
 
-function PlanCard({ plan, onPress }: { plan: Plan; onPress: () => void }) {
+type CardProps = { plan: Plan; replaced: LocalDay | undefined; onPress: () => void };
+
+function PlanCard({ plan, replaced, onPress }: CardProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const texts = usePlanTexts();
   const name = plan.name ?? t('plan.untitled');
-  const dates = texts.dates(plan);
+  const dates = texts.dates(plan, replaced);
 
   return (
     <Pressable

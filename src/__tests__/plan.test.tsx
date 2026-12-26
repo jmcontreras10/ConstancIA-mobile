@@ -1,7 +1,7 @@
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { Alert, type AlertButton } from 'react-native';
 
-import { addDays, fromLocalDay, toLocalDay } from '@/shared/dates/localDay';
+import { addDays, formatLocalDay, fromLocalDay, toLocalDay } from '@/shared/dates/localDay';
 import { i18n, resources } from '@/shared/i18n';
 import { getDatabase } from '@/shared/repositories/database';
 import { plansRepo } from '@/shared/repositories/plansRepo';
@@ -217,7 +217,9 @@ test('a future plan is scheduled, and goes back to being a draft', async () => {
   await open('/plan');
   await press('Strength');
   await press(plan.startPlan);
-  expect(message()).toContain(plan.lockLater);
+  expect(message()).toContain(
+    plan.lockLater.replace('{{date}}', formatLocalDay(addDays(today, 3), 'en')),
+  );
   await answer(plan.startPlan);
   expect(await screen.findByText(plan.status.scheduled)).toBeOnTheScreen();
 
@@ -243,27 +245,60 @@ test('a scheduled plan is active when the app opens on its day', async () => {
   expect(await screen.findByText(plan.status.active)).toBeOnTheScreen();
 });
 
-test('another plan cannot start while one is active, and nothing opens an editor for it', async () => {
-  const active = await saveDraft();
+async function saveActive(startDate: string) {
+  const id = await saveDraft({ name: 'Current' });
   await plansRepo.changeNext(
-    active,
-    (draft) =>
-      ({
-        ...(draft as PlanDraft),
-        status: 'active',
-        startDate: today,
-        endDate: null,
-      }) as never,
+    id,
+    (draft) => ({ ...(draft as PlanDraft), status: 'active', startDate, endDate: null }) as never,
   );
+  return id;
+}
+
+test('a plan that overlaps the active one can make it finish earlier', async () => {
+  const active = await saveActive(addDays(today, -10));
+  await saveDraft({ name: 'Next', startDate: addDays(today, 5) });
+  const finish = plan.finishCurrent.replace('{{date}}', formatLocalDay(addDays(today, 4), 'en'));
+  await open('/plan');
+  await press('Next');
+  await press(plan.startPlan);
+  expect(alert.mock.lastCall?.[0]).toBe(plan.overlapTitle);
+
+  // Nothing changes until the last message is confirmed.
+  await answer(finish);
+  expect(message()).toContain('Current will be Finished');
+  await answer(plan.goBack);
+  expect(await plansRepo.all()).toMatchObject([{ status: 'active' }, { status: 'draft' }]);
+
+  await press(plan.startPlan);
+  await answer(finish);
+  await answer(plan.startPlan);
+  await screen.findByText(plan.status.scheduled);
+  expect(await plansRepo.get(active)).toMatchObject({ status: 'active', endDate: null });
+  await press(plan.plans);
+  const ends = `${plan.ended}: ${formatLocalDay(addDays(today, 4), 'en')}`;
+  expect(await screen.findByText(ends)).toBeOnTheScreen();
+});
+
+test('a plan that starts today can cancel the active one', async () => {
+  const active = await saveActive(today);
   await saveDraft({ name: 'Next' });
   await open('/plan');
   await press('Next');
   await press(plan.startPlan);
-  expect(alert.mock.lastCall?.[0]).toBe(plan.otherActiveTitle);
+  // The current one started today too, so it cannot have finished yesterday.
+  const buttons = alert.mock.lastCall?.[2] as AlertButton[];
+  expect(buttons.map(({ text }) => text)).toEqual([plan.cancelCurrent, plan.goBack]);
+  await answer(plan.cancelCurrent);
+  expect(message()).toContain('Current will be canceled today');
+  await answer(plan.startPlan);
+  await screen.findByText(plan.status.active);
+  expect(await plansRepo.get(active)).toMatchObject({ status: 'canceled', endDate: today });
+});
 
-  await screen.unmount();
+test('nothing opens an editor for an active plan', async () => {
+  const active = await saveActive(today);
   await open(`/plans/${active}/session?session=5b1c2f0e-6c0b-4c39-9c83-0d8f2b1f7a11`);
-  await header('Strength');
+  await header('Current');
   expect(screen.queryByLabelText(plan.sessionName)).toBeNull();
   expect(screen.queryByText(train.cancel)).toBeNull();
 });

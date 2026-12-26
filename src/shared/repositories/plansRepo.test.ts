@@ -49,10 +49,39 @@ test('an active plan never changes, and there are never two', async () => {
 
   const second = await plansRepo.draft();
   await expect(plansRepo.changeNext(second, (plan) => lock(plan, 'active'))).rejects.toThrow();
-  await plansRepo.changeNext(second, (plan) => lock(plan, 'scheduled'));
-  await plansRepo.activateDue('2027-02-01');
-  expect(await plansRepo.get(second)).toMatchObject({ status: 'scheduled' });
   expect(await plansRepo.get(first)).toEqual(active);
+  expect(await plansRepo.get(second)).toMatchObject({ status: 'draft' });
+});
+
+test('a scheduled plan closes the active one, on the day before it starts', async () => {
+  const first = await plansRepo.draft();
+  await plansRepo.changeNext(first, (plan) => lock(plan, 'active'));
+  const second = await plansRepo.draft();
+  await plansRepo.startNext(second, (plan) => lock(plan, 'scheduled', '2027-02-01'));
+
+  await plansRepo.activateDue('2027-01-31');
+  expect(await plansRepo.get(first)).toMatchObject({ status: 'active', endDate: null });
+  // Even if the app is opened days later.
+  await plansRepo.activateDue('2027-02-05');
+  expect(await plansRepo.get(first)).toMatchObject({ status: 'finished', endDate: '2027-01-31' });
+  expect(await plansRepo.get(second)).toMatchObject({ status: 'active' });
+});
+
+test('starting a plan closes the active one, or changes nothing if it fails', async () => {
+  const first = await plansRepo.draft();
+  await plansRepo.changeNext(first, (plan) => lock(plan, 'active'));
+  const second = await plansRepo.draft();
+  const close = { status: 'canceled', endDate: '2027-01-10' } as const;
+  const start = (plan: Plan) => lock(plan, 'active', '2027-01-10');
+
+  await expect(plansRepo.startNext(second, start)).rejects.toThrow();
+  const invalid = (plan: Plan) => ({ ...start(plan), sessions: [] }) as Plan;
+  await expect(plansRepo.startNext(second, invalid, close)).rejects.toThrow();
+  expect(await plansRepo.get(first)).toMatchObject({ status: 'active' });
+
+  await plansRepo.startNext(second, start, close);
+  expect(await plansRepo.get(first)).toMatchObject(close);
+  expect(await plansRepo.get(second)).toMatchObject({ status: 'active' });
 });
 
 test('a free workout does not change the active plan', async () => {

@@ -3,10 +3,14 @@ import type { LockedPlan, PlanDraft, PlanExercise } from '@/shared/types/plan';
 import {
   addSession,
   backToDraft,
+  closeNow,
+  finishDay,
   isBlank,
   missingIn,
+  overlaps,
   putExercise,
   removeExercise,
+  replacedOn,
   sortPlans,
   startPlan,
 } from './plan';
@@ -89,4 +93,21 @@ test('lists the active plan first, then the next one, then the closed ones by da
     locked('now', 'active'),
   ];
   expect(sortPlans(plans).map(({ _id }) => _id)).toEqual(['now', 'p1', 'new', 'old']);
+});
+
+test('the active plan makes room for the new one', () => {
+  const active = locked('now', 'active');
+  expect(overlaps(active, '2027-03-28')).toBe(true);
+  expect(overlaps(active, '2027-03-29')).toBe(false);
+  // It cannot finish before the day it started.
+  expect(finishDay(active, today)).toBeNull();
+  expect(finishDay(active, '2027-01-09')).toBe(today);
+
+  expect(closeNow('finished', '2027-02-01', today)).toBeUndefined();
+  expect(closeNow('finished', today, today)).toEqual({ status: 'finished', endDate: '2027-01-07' });
+  expect(closeNow('canceled', '2027-02-01', today)).toEqual({ status: 'canceled', endDate: today });
+
+  const next = startPlan({ ...draft, startDate: '2027-02-01' }, today);
+  expect(replacedOn([active, next])).toBe('2027-01-31');
+  expect(replacedOn([active, draft])).toBeUndefined();
 });

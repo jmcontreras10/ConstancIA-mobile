@@ -11,10 +11,8 @@ A plan shows the progress of its goals, and the user can finish it, cancel it or
 - Add the goals step to plan creation: weight, sleep, calories and protein.
 - Calculate goal progress from the daily data.
 - Allow closing a plan as Finished or Canceled.
-- Add Change plan, which opens a new plan already filled in.
+- Add Change plan, which opens a new plan already filled in. Starting it over the current one was built in milestone 8.
 - Ask what to do when the estimated end date passes.
-- When a new plan is started while another is active, ask what to do with the current one and confirm it, as in section 12.2.
-- Close the current plan by itself the day before a scheduled one starts.
 
 ## Not in this milestone
 
@@ -25,7 +23,6 @@ A plan shows the progress of its goals, and the user can finish it, cancel it or
 1. Set a sleep goal and compare it with the sleep logged in Home.
 2. Use Change plan, leave halfway and check that nothing changed.
 3. Use it again, start it today and check that the old plan is closed.
-4. Start a new plan on a day before the current one ends. Try finishing the current one earlier, canceling it and going back.
 
 ## Done when
 
@@ -40,8 +37,5 @@ From the spec:
 Also:
 
 - [ ] Leaving Change plan halfway changes nothing.
-- [ ] Starting a plan that overlaps the active one asks what to do with it, and changes nothing until it is confirmed.
-- [ ] A current plan that finishes earlier stays active until the day before the new one starts.
-- [ ] If the new plan goes back to being a draft, the current one keeps its original end date.
 
 Then stop and wait for the review. Do not start the next milestone.

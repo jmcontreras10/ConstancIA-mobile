@@ -12,8 +12,9 @@ import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import type { LockedPlan } from '@/shared/types/plan';
 
-import { backToDraft } from './plan';
+import { backToDraft, replacedOn } from './plan';
 import { PlanStatusText } from './PlanStatusText';
+import { usePlans } from './usePlan';
 import { usePlanTexts } from './usePlanTexts';
 
 type Props = { plan: LockedPlan; onBack: () => void };
@@ -24,6 +25,7 @@ export function LockedPlanScreen({ plan, onBack }: Props) {
   const { colors } = useTheme();
   const save = useSave();
   const texts = usePlanTexts();
+  const { data: plans } = usePlans();
   const { status, exercises: listed, reload } = useExercises();
 
   const unlock = () =>
@@ -35,7 +37,7 @@ export function LockedPlanScreen({ plan, onBack }: Props) {
     <Screen title={plan.name} backTitle={t('plan.plans')} onBack={onBack}>
       <View style={styles.texts}>
         <PlanStatusText status={plan.status} />
-        {texts.dates(plan).map((line) => (
+        {texts.dates(plan, replacedOn(plans ?? [])).map((line) => (
           <Text key={line} style={[styles.text, { color: colors.text }]}>
             {line}
           </Text>

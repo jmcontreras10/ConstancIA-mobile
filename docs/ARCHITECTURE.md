@@ -58,7 +58,7 @@ flowchart TD
 - Screens learn that data changed from SQLite's change notice: when a table changes, the hooks that show it read again.
 - The database has a version. Each change to the shape of the data is a new step in `migrations.ts`, and every phone runs the ones it is missing. A published step is never edited.
 - Only one workout can be in progress, only one plan can be active, and only one can be next. Indexes in the database make sure of it, not only the screens.
-- A scheduled plan becomes active when the app opens on its day, or at midnight if it was open.
+- A scheduled plan becomes active when the app opens on its day, or at midnight if it was open. The one that was active closes in the same step, as finished the day before.
 - The starter exercises are data, not app text, so they live in `catalog.json` and not in the translation files. `catalogRepo.update()` receives a newer catalog. Nothing calls it yet: it is where a future server connects.
 - The layers stay light: no extra classes or interfaces unless something needs them.
 
