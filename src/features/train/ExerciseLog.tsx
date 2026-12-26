@@ -7,8 +7,11 @@ import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinkButton } from '@/shared/components/LinkButton';
 import { LoadError } from '@/shared/components/LoadError';
 import { OptionSelector } from '@/shared/components/OptionSelector';
+import { plannedSets } from '@/shared/plans/plannedSets';
+import { usePlanTexts } from '@/shared/plans/usePlanTexts';
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
+import type { PlanExercise } from '@/shared/types/plan';
 import type { Workout, WorkoutExercise } from '@/shared/types/workout';
 
 import { CommentField } from './CommentField';
@@ -30,6 +33,10 @@ type Props = {
   /** What is saved of it. Undefined until its first set. */
   done: WorkoutExercise | undefined;
   timed: boolean;
+  /** What the plan asks for. */
+  planned?: PlanExercise;
+  /** The planned exercise it takes the place of. */
+  replaces?: string;
   /** The set that is being written. */
   formRef: Ref<SetFormHandle>;
   /** Saves a change to the workout it belongs to. Returns whether it worked. */
@@ -37,11 +44,13 @@ type Props = {
 };
 
 /** One exercise of the workout: its saved sets, and the boxes of the next one. */
-export function ExerciseLog({ exerciseId, done, timed, formRef, change }: Props) {
+export function ExerciseLog(props: Props) {
+  const { exerciseId, done, timed, planned, replaces, formRef, change } = props;
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
   const texts = useWorkoutTexts();
+  const planTexts = usePlanTexts();
   const { status, data, reload } = useLastTime(exerciseId);
   const [editing, setEditing] = useState<number | null>(null);
   // What was chosen before the first set. It is saved with it.
@@ -52,11 +61,19 @@ export function ExerciseLog({ exerciseId, done, timed, formRef, change }: Props)
 
   const sets = done?.sets ?? [];
   const { last, preferredUnit } = data;
-  const started = startingMethod(sets, last, timed);
+  const asked = planned ? plannedSets(planned) : [];
+  const plannedMethod = planned && (planned.method === 'time' ? 'time' : 'reps');
+  const started =
+    sets.length === 0 && plannedMethod ? plannedMethod : startingMethod(sets, last, timed);
   const method = sets.length > 0 ? started : (chosen.method ?? started);
   const perSide = done?.perSide ?? chosen.perSide ?? last?.perSide ?? false;
   const unit = startingUnit(sets, last, preferredUnit);
   const edited = editing === null ? undefined : sets[editing];
+
+  const askedIn = (index: number) => {
+    const set = asked[index];
+    return set && t('workout.planned', { plan: planTexts.set(set) });
+  };
 
   function togglePerSide() {
     setChosen((all) => ({ ...all, perSide: !perSide }));
@@ -74,7 +91,8 @@ export function ExerciseLog({ exerciseId, done, timed, formRef, change }: Props)
 
   return (
     <>
-      {sets.length === 0 ? (
+      {/* The plan already says it, except for an exercise that is not its own. */}
+      {sets.length === 0 && (!planned || replaces) ? (
         <OptionSelector
           label={t('workout.method')}
           options={methods}
@@ -159,6 +177,7 @@ export function ExerciseLog({ exerciseId, done, timed, formRef, change }: Props)
           ref={formRef}
           key={`edit-${editing}`}
           title={t('workout.editSet', { number: editing + 1 })}
+          planned={askedIn(editing)}
           saveTitle={t('workout.saveChanges')}
           method={methodOf(edited)}
           unit={unit}
@@ -185,13 +204,21 @@ export function ExerciseLog({ exerciseId, done, timed, formRef, change }: Props)
           // A saved set leaves the boxes ready for the next one.
           key={`new-${sets.length}-${method}`}
           title={t('workout.set', { number: sets.length + 1 })}
+          planned={askedIn(sets.length)}
           saveTitle={t('workout.saveSet')}
           method={method}
           unit={unit}
           set={null}
-          suggestion={suggestedSet(sets, last, method)}
+          suggestion={suggestedSet(sets, last, method, asked[sets.length])}
           onSave={(set) =>
-            change((latest) => addSet(latest, { exerciseId, perSide }, set, new Date()))
+            change((latest) =>
+              addSet(
+                latest,
+                { exerciseId, perSide, replacesExerciseId: replaces },
+                set,
+                new Date(),
+              ),
+            )
           }
         />
       )}

@@ -8,6 +8,7 @@ import { LoadError } from '@/shared/components/LoadError';
 import { Screen } from '@/shared/components/Screen';
 
 import { BackTo } from '@/shared/components/BackTo';
+import { useSessions } from './useSessions';
 import { useFinishedWorkout } from './useWorkout';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { WorkoutResult } from './WorkoutResult';
@@ -19,6 +20,7 @@ export function SummaryScreen() {
   const texts = useWorkoutTexts();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { status, data: workout, reload } = useFinishedWorkout(id);
+  const { sessionOf } = useSessions();
   const leave = () => router.dismissTo('/train');
 
   if (status === 'ready' && !workout) return <BackTo href="/train" />;
@@ -27,7 +29,11 @@ export function SummaryScreen() {
     <Screen
       title={t('result.title')}
       subtitle={
-        workout ? [workout.name, texts.day(workout.date)].filter(Boolean).join(' · ') : undefined
+        workout
+          ? [workout.name ?? sessionOf(workout)?.name, texts.day(workout.date)]
+              .filter(Boolean)
+              .join(' · ')
+          : undefined
       }
       backTitle={t('tabs.train')}
       onBack={leave}

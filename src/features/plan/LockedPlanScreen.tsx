@@ -17,7 +17,7 @@ import { GoalResults } from './GoalResults';
 import { backToDraft, replacedOn } from './plan';
 import { PlanStatusText } from './PlanStatusText';
 import { usePlans } from './usePlan';
-import { usePlanTexts } from './usePlanTexts';
+import { usePlanTexts } from '@/shared/plans/usePlanTexts';
 import { useReplacePlan } from './useReplacePlan';
 
 type Props = { plan: LockedPlan; onBack: () => void };

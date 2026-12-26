@@ -11,6 +11,7 @@ import { workoutsRepo } from '@/shared/repositories/workoutsRepo';
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
+import { useSessions } from './useSessions';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { titleOf } from './workout';
 
@@ -21,6 +22,7 @@ export function HistoryScreen() {
   const router = useRouter();
   const texts = useWorkoutTexts();
   const list = useExercises();
+  const sessions = useSessions();
   const { status, data: workouts, reload } = useLiveData(workoutsRepo.table, workoutsRepo.finished);
 
   return (
@@ -29,22 +31,23 @@ export function HistoryScreen() {
       backTitle={t('tabs.train')}
       onBack={() => (router.canGoBack() ? router.back() : router.replace('/train'))}
     >
-      {status === 'error' || list.status === 'error' ? (
-        <LoadError onRetry={() => void Promise.all([reload(), list.reload()])} />
+      {[status, list.status, sessions.status].includes('error') ? (
+        <LoadError onRetry={() => void Promise.all([reload(), list.reload(), sessions.reload()])} />
       ) : null}
       {workouts?.length === 0 ? (
         <Text style={[styles.text, { color: colors.textMuted }]}>{t('history.empty')}</Text>
       ) : null}
-      {workouts?.length && list.status === 'ready' ? (
+      {workouts?.length && list.status === 'ready' && sessions.status === 'ready' ? (
         <View style={[styles.list, { backgroundColor: colors.surface }]}>
           {workouts.map((workout, index) => {
             const title = titleOf(workout, list.exercises);
+            const about = texts.about(workout, sessions.sessionOf(workout));
             return (
               <Pressable
                 key={workout._id}
                 accessibilityRole="button"
                 accessibilityLabel={title}
-                accessibilityValue={{ text: texts.about(workout) }}
+                accessibilityValue={{ text: about }}
                 onPress={() =>
                   router.navigate({ pathname: '/history/[id]', params: { id: workout._id } })
                 }
@@ -58,9 +61,7 @@ export function HistoryScreen() {
                   <Text numberOfLines={1} style={[styles.name, { color: colors.text }]}>
                     {title}
                   </Text>
-                  <Text style={[styles.small, { color: colors.textMuted }]}>
-                    {texts.about(workout)}
-                  </Text>
+                  <Text style={[styles.small, { color: colors.textMuted }]}>{about}</Text>
                 </View>
                 <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
               </Pressable>

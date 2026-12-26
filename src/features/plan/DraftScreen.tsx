@@ -20,7 +20,7 @@ import { planDays, type PlanDraft, planLimits, type PlanSession } from '@/shared
 import { GoalList } from './GoalList';
 import { addSession, endsBeforeStart, removeSession, usedSessions } from './plan';
 import { useEditDraft } from './usePlan';
-import { usePlanTexts } from './usePlanTexts';
+import { usePlanTexts } from '@/shared/plans/usePlanTexts';
 import { useStartPlan } from './useStartPlan';
 
 /** Where the end date starts when it is chosen for the first time. */

@@ -10,7 +10,9 @@ import { useExercises } from '@/shared/exercises/useExercises';
 import { BackTo } from '@/shared/components/BackTo';
 import { ExerciseLog } from './ExerciseLog';
 import type { SetFormHandle } from './SetForm';
+import { sessionItems } from './session';
 import { useCorrection } from './useCorrection';
+import { useSessions } from './useSessions';
 import { useFinishedWorkout } from './useWorkout';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { useWorkoutView } from './useWorkoutView';
@@ -26,6 +28,12 @@ export function PastExerciseScreen() {
   const { exercise, filter, open, chooseAgain } = useWorkoutView();
   const { status, data: workout, reload } = useFinishedWorkout(id);
   const { correct } = useCorrection(workout);
+  const sessions = useSessions();
+  const session = sessions.sessionOf(workout);
+  const item =
+    session && workout
+      ? sessionItems(session, workout).find(({ exerciseId }) => exerciseId === exercise)
+      : undefined;
   const list = useExercises();
   const form = useRef<SetFormHandle>(null);
 
@@ -40,7 +48,7 @@ export function PastExerciseScreen() {
     router.canGoBack()
       ? router.back()
       : router.replace({ pathname: '/history/[id]', params: { id } });
-  const title = workout?.name ?? t('history.workout');
+  const title = workout?.name ?? session?.name ?? t('history.workout');
   const listed = list.exercises.find((each) => each.id === exercise);
 
   /** A set that is written but not saved is saved too, so it is never lost. */
@@ -48,10 +56,10 @@ export function PastExerciseScreen() {
     if ((await form.current?.saveWritten()) ?? true) leave();
   }
 
-  if (status === 'error' || list.status === 'error') {
+  if ([status, list.status, sessions.status].includes('error')) {
     return (
       <Screen title={title} onBack={leave}>
-        <LoadError onRetry={() => void Promise.all([reload(), list.reload()])} />
+        <LoadError onRetry={() => void Promise.all([reload(), list.reload(), sessions.reload()])} />
       </Screen>
     );
   }
@@ -90,11 +98,13 @@ export function PastExerciseScreen() {
         ) : null
       }
     >
-      {workout && list.status === 'ready' ? (
+      {workout && list.status === 'ready' && sessions.status === 'ready' ? (
         <ExerciseLog
           exerciseId={exercise}
           done={done}
           timed={listed?.timed ?? false}
+          planned={item?.planned}
+          replaces={done?.replacesExerciseId}
           formRef={form}
           change={correct}
         />

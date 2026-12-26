@@ -443,13 +443,13 @@ test('the history of an exercise is the same one in both languages', async () =>
   await open('/workout?exercise=squat');
   await press(workout.history);
   await header('History: Squat');
-  expect(await screen.findByText('60 kg × 5, 8 reps')).toBeOnTheScreen();
+  expect(await screen.findByText('60 kg × 5 | 8 reps')).toBeOnTheScreen();
 
   await act(async () => {
     await i18n.changeLanguage('es');
   });
   expect(await screen.findByText('Ayer')).toBeOnTheScreen();
-  expect(screen.getByText('60 kg × 5, 8 reps')).toBeOnTheScreen();
+  expect(screen.getByText('60 kg × 5 | 8 reps')).toBeOnTheScreen();
 });
 
 test('a number box leaves out what is not part of a number', async () => {

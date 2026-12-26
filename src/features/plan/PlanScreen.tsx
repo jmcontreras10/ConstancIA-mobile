@@ -18,7 +18,7 @@ import type { LockedPlan, Plan } from '@/shared/types/plan';
 import { isOverdue, replacedOn, sortPlans } from './plan';
 import { PlanStatusText } from './PlanStatusText';
 import { usePlans } from './usePlan';
-import { usePlanTexts } from './usePlanTexts';
+import { usePlanTexts } from '@/shared/plans/usePlanTexts';
 import { useReplacePlan } from './useReplacePlan';
 
 export function PlanScreen() {

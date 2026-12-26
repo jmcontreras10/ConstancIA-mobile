@@ -16,8 +16,12 @@ export function WorkoutLayout() {
 
   return (
     <Drawer
+      // Following a plan, the list of the session takes the place of the panel.
       drawerContent={({ navigation }) => (
-        <WorkoutPanel workout={workout ?? null} onClose={() => navigation.closeDrawer()} />
+        <WorkoutPanel
+          workout={workout?.planId ? null : (workout ?? null)}
+          onClose={() => navigation.closeDrawer()}
+        />
       )}
       screenOptions={{
         headerShown: false,
@@ -25,8 +29,8 @@ export function WorkoutLayout() {
         drawerType: 'front',
         overlayAccessibilityLabel: t('workout.close'),
         drawerStyle: { backgroundColor: colors.background, width: '82%' },
-        // Only from the picker, and once there is something to list.
-        swipeEnabled: !exercise && Boolean(workout?.exercises.length),
+        // Only from the picker of a free workout, and once there is something to list.
+        swipeEnabled: !exercise && !workout?.planId && Boolean(workout?.exercises.length),
       }}
     >
       <Drawer.Screen name="index" />

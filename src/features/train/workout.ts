@@ -13,7 +13,7 @@ export function titleOf(workout: Workout, listed: { id: string; name: string }[]
   return workout.exercises
     .map(({ exerciseId }) => listed.find(({ id }) => id === exerciseId)?.name)
     .filter(Boolean)
-    .join(', ');
+    .join(' | ');
 }
 
 export function removeExercise(workout: Workout, exerciseId: string): Workout {
@@ -46,14 +46,18 @@ function editSets(
 /** The first set of an exercise is what adds it to the workout. */
 export function addSet(
   workout: Workout,
-  { exerciseId, perSide }: Pick<WorkoutExercise, 'exerciseId' | 'perSide'>,
+  {
+    exerciseId,
+    perSide,
+    replacesExerciseId,
+  }: Pick<WorkoutExercise, 'exerciseId' | 'perSide' | 'replacesExerciseId'>,
   set: WorkoutSet,
   now: Date,
 ): Workout {
   const exists = workout.exercises.some((each) => each.exerciseId === exerciseId);
   const exercises = exists
     ? workout.exercises
-    : [...workout.exercises, { exerciseId, perSide, sets: [] }];
+    : [...workout.exercises, { exerciseId, perSide, replacesExerciseId, sets: [] }];
   const changed = editSets({ ...workout, exercises }, exerciseId, (sets) => [...sets, set]);
   const added = editExercise(changed, exerciseId, { perSide });
   // One added later, to a finished workout, says nothing about when it was done.
@@ -82,7 +86,7 @@ export function finishWorkout(
   const exercises = workout.exercises.filter(({ sets }) => sets.length > 0);
   if (exercises.length === 0) return null;
 
-  const { lastSetAt, ...rest } = workout;
+  const { lastSetAt, skipped: _, ...rest } = workout;
   const closed = now.toISOString();
   const end = workout.date === toLocalDay(now) ? closed : (lastSetAt ?? closed);
   return {

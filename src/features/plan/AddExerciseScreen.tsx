@@ -8,7 +8,7 @@ import { ExercisePicker } from '@/shared/exercises/ExercisePicker';
 import { usePickerLinks } from '@/shared/exercises/usePickerLinks';
 
 import { useDraftSession } from './usePlan';
-import { usePlanTexts } from './usePlanTexts';
+import { usePlanTexts } from '@/shared/plans/usePlanTexts';
 
 /** The exercise picker, with a check on what the session already has. */
 export function AddExerciseScreen() {

@@ -24,8 +24,8 @@ Every screen is reviewed in light and dark. Technical choices that are still pen
 | 6 | [Free workout: logging](06-free-workout-logging.md) | 7.1, 7.2 | 5 | Approved |
 | 7 | [Workout summary and history](07-workout-summary-and-history.md) | 7.3, 7.4, 12.1 | 6 | Approved |
 | 8 | [Create a plan](08-create-a-plan.md) | 6.1, 6.2, 6.3, 6.4 | 5 | Approved |
-| 9 | [Plan goals and changes](09-plan-goals-and-changes.md) | 6.1, 6.5, 12.2 | 4, 8 | In review |
-| 10 | [Planned workout](10-planned-workout.md) | 7 | 7, 9 | To do |
+| 9 | [Plan goals and changes](09-plan-goals-and-changes.md) | 6.1, 6.5, 12.2 | 4, 8 | Approved |
+| 10 | [Planned workout](10-planned-workout.md) | 7 | 7, 9 | In review |
 | 11 | [Body measurements](11-measurements.md) | 5.2, 13 | 3 | To do |
 | 12 | [Progress photos](12-progress-photos.md) | 5.2, 9.4 | 11 | To do |
 | 13 | [Progress: body and habits](13-progress-body-and-habits.md) | 8.1, 8.3 | 4, 9, 12 | To do |

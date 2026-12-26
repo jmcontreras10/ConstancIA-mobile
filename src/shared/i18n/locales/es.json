@@ -200,7 +200,9 @@
     "replaceDraft": "Solo puede haber un plan siguiente. Para preparar otro a partir del activo, hay que borrar tu borrador {{name}}.",
     "replaceScheduled": "Solo puede haber un plan siguiente. Para preparar otro a partir del activo, hay que borrar tu plan programado {{name}}.",
     "openDraft": "Abrir el borrador",
-    "openScheduled": "Abrir el programado"
+    "openScheduled": "Abrir el programado",
+    "repsRange": "{{reps}} reps",
+    "dropSet": "drop {{reps}}"
   },
   "exercises": {
     "search": "Buscar",
@@ -261,7 +263,14 @@
     "discardMessage": "Se borrarán sus series. No se puede deshacer.",
     "cancel": "Cancelar",
     "history": "Historial",
-    "free": "Libre"
+    "free": "Libre",
+    "suggested": "Te sugerimos",
+    "startSession": "Empezar {{name}}",
+    "last": "Última vez: {{day}}",
+    "neverDone": "Aún no la has hecho",
+    "otherSessions": "Otras sesiones",
+    "freeWorkout": "Entrenamiento libre",
+    "backToToday": "Volver a hoy"
   },
   "workout": {
     "finish": "Terminar entrenamiento",
@@ -317,7 +326,21 @@
       "reps": "Escribe las reps que hiciste, de 1 a 1000.",
       "time": "Escribe un tiempo de hasta 24 horas, con segundos de 0 a 59."
     },
-    "history": "Historial"
+    "history": "Historial",
+    "planned": "Plan: {{plan}}",
+    "progress": "Ejercicios hechos",
+    "of": "{{done}} de {{total}}",
+    "setsOf_one": "{{count}} de {{total}} series",
+    "setsOf_other": "{{count}} de {{total}} series",
+    "skipped": "Saltado. Tócalo para recuperarlo.",
+    "addedToday": "Añadido",
+    "insteadOf": "En lugar de {{name}}",
+    "notToday": "¿No puedes hacerlo hoy?",
+    "replace": "Reemplazar",
+    "skip": "Saltar",
+    "replaceNamed": "Reemplazar {{name}}",
+    "alreadyIn": "{{name}} ya está en esta sesión",
+    "chooseOther": "Elige un ejercicio distinto."
   },
   "result": {
     "title": "¡Buen trabajo!",
@@ -360,7 +383,12 @@
     "deleteMessage": "Se eliminará con todas sus series. No se puede deshacer.",
     "lastSet": "Un entrenamiento guardado necesita al menos una serie. ¿Quieres eliminar el entrenamiento entero?",
     "exerciseTitle": "Historial: {{name}}",
-    "exerciseEmpty": "Cuando termines un entrenamiento con este ejercicio, aparecerá aquí."
+    "exerciseEmpty": "Cuando termines un entrenamiento con este ejercicio, aparecerá aquí.",
+    "set": "Serie",
+    "planned": "Plan",
+    "done": "Hecho",
+    "added": "Añadido ese día",
+    "notDone": "No se hizo"
   },
   "progress": {
     "empty": "Aquí verás tu progreso."

@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
 
 import { RemovableRow } from '@/shared/components/RemovableRow';
 import { useExercises } from '@/shared/exercises/useExercises';
 import type { WorkoutExercise } from '@/shared/types/workout';
+
+import { useAskToRemove } from './useAskToRemove';
 
 type Props = {
   exercises: WorkoutExercise[];
@@ -21,11 +23,7 @@ export function DoneExercises({ exercises, describe, comments = false, onOpen, o
   const { t } = useTranslation();
   const { exercises: listed } = useExercises();
 
-  const askToRemove = (id: string, name: string) =>
-    Alert.alert(t('workout.removeTitle', { name }), t('workout.removeMessage'), [
-      { text: t('train.cancel'), style: 'cancel' },
-      { text: t('workout.remove'), style: 'destructive', onPress: () => onRemove(id) },
-    ]);
+  const askToRemove = useAskToRemove(onRemove);
 
   return (
     <View>

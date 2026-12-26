@@ -11,7 +11,10 @@ import { useTheme } from '@/shared/theme/useTheme';
 
 import { BackTo } from '@/shared/components/BackTo';
 import { DoneExercises } from './DoneExercises';
+import { PlannedExercises } from './PlannedExercises';
+import { sessionItems } from './session';
 import { useCorrection } from './useCorrection';
+import { useSessions } from './useSessions';
 import { useFinishedWorkout } from './useWorkout';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { removeExercise } from './workout';
@@ -25,6 +28,8 @@ export function PastWorkoutScreen() {
   const texts = useWorkoutTexts();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { status, data: workout, reload } = useFinishedWorkout(id);
+  const sessions = useSessions();
+  const session = sessions.sessionOf(workout);
   const { correct, askToDelete } = useCorrection(workout);
 
   if (status === 'ready' && !workout) return <BackTo href="/history" />;
@@ -32,27 +37,39 @@ export function PastWorkoutScreen() {
   const openExercise = (params: { exercise: string } | { add: string }) =>
     router.navigate({ pathname: '/history/[id]/exercise', params: { id, ...params } });
 
+  const remove = (exercise: string) => void correct((latest) => removeExercise(latest, exercise));
+
   return (
     <Screen
-      title={workout?.name ?? t('history.workout')}
-      subtitle={workout ? texts.about(workout) : undefined}
+      title={workout?.name ?? session?.name ?? t('history.workout')}
+      subtitle={workout ? texts.about(workout, workout.name ? session : null) : undefined}
       backTitle={t('history.title')}
       onBack={() => (router.canGoBack() ? router.back() : router.replace('/history'))}
     >
-      {status === 'error' ? <LoadError onRetry={() => void reload()} /> : null}
-      {workout ? (
+      {status === 'error' || sessions.status === 'error' ? (
+        <LoadError onRetry={() => void Promise.all([reload(), sessions.reload()])} />
+      ) : null}
+      {workout && sessions.status === 'ready' ? (
         <>
           <WorkoutResult workout={workout} />
           {workout.note ? (
             <Text style={[styles.text, { color: colors.text }]}>{workout.note}</Text>
           ) : null}
-          <DoneExercises
-            exercises={workout.exercises}
-            comments
-            describe={texts.allSets}
-            onOpen={(exercise) => openExercise({ exercise })}
-            onRemove={(exercise) => void correct((latest) => removeExercise(latest, exercise))}
-          />
+          {session ? (
+            <PlannedExercises
+              items={sessionItems(session, workout)}
+              onOpen={(exercise) => openExercise({ exercise })}
+              onRemove={remove}
+            />
+          ) : (
+            <DoneExercises
+              exercises={workout.exercises}
+              comments
+              describe={texts.allSets}
+              onOpen={(exercise) => openExercise({ exercise })}
+              onRemove={remove}
+            />
+          )}
           <View style={styles.actions}>
             <Button
               secondary
