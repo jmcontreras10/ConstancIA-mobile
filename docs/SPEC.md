@@ -127,8 +127,8 @@ Each plan is a card with its name, status, start date and end date. While it is 
 - The active plan comes first, then the next one, and closed plans below from newest to oldest.
 - There is only one next plan, either a draft or scheduled. While there is one, another cannot be created.
 - A draft with nothing in it is not shown.
-- Creating a plan while another is active replaces it. The current plan stays active until the new one starts, and the user chooses whether it closes as Finished or Canceled. See section 12.2.
-- When the estimated date passes, the plan does not close by itself. The app asks whether to finish it or continue with a new one.
+- A plan can be created while another is active. The current one does not change until the new one is started and confirmed. See section 12.2.
+- When the estimated date passes and no other plan is scheduled, the plan does not close by itself. The app asks whether to finish it or continue with a new one.
 - A closed plan can be viewed but not edited.
 
 ### 6.2 Creating a plan
@@ -605,7 +605,7 @@ The app is internationalized (i18n) from the first version. It supports English 
 | Measurements and photos | Yes | From its row in Home |
 | Plan being created | Yes, all of it | Sessions, exercises, sets, goals and dates |
 | Scheduled plan | No | It can go back to being a draft until its start date |
-| Active plan | No | Changing it means replacing it. See 12.2 |
+| Active plan | No | Changing it means replacing it, which can also make it end earlier. See 12.2 |
 | Closed plan | No | It can only be viewed |
 | Workout in progress | Yes | While training |
 | Finished workout | Yes, all of it | From History. It can also be deleted |
@@ -617,7 +617,19 @@ The app is internationalized (i18n) from the first version. It supports English 
 
 - A plan is locked once it starts. To change it, the user closes it and opens a new one with new dates.
 - The app makes this one step: **Change plan** opens a new plan already filled in with the current sessions, exercises and goals.
-- The current plan closes only when the new one starts, and the user chooses whether it is marked Finished or Canceled. Leaving halfway changes nothing.
+- Leaving the new plan halfway changes nothing in the current one.
+
+**Starting a plan while another is active.** The app compares the dates of both. If the new plan starts on or before the day the current one is estimated to end, the user chooses what happens to the current one:
+
+- **Finish it the day before the new one starts.** It stays active until then, and closes by itself as Finished. If the new one starts today, it finished yesterday. This is not offered when the current plan would end before its own start date.
+- **Cancel it.** It closes today as Canceled. If the new one starts later, there is no active plan until that day.
+- **Go back.** Nothing changes, and the new plan is still a draft.
+
+If the dates do not overlap, there is nothing to choose: the current plan closes as Finished the day before the new one starts.
+
+In every case, a last message says what will happen to each plan and when, and nothing changes until the user confirms it. The new plan is then Active or Scheduled, as in section 6.2.
+
+- If the new plan goes back to being a draft before it starts, a current plan that was going to finish earlier keeps its original end date. One that was canceled stays canceled.
 - Workouts already logged stay with the plan they were done in.
 
 ### 12.3 Logging an earlier day
