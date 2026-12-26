@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -12,10 +13,12 @@ import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import type { LockedPlan } from '@/shared/types/plan';
 
+import { GoalResults } from './GoalResults';
 import { backToDraft, replacedOn } from './plan';
 import { PlanStatusText } from './PlanStatusText';
 import { usePlans } from './usePlan';
 import { usePlanTexts } from './usePlanTexts';
+import { useReplacePlan } from './useReplacePlan';
 
 type Props = { plan: LockedPlan; onBack: () => void };
 
@@ -26,6 +29,11 @@ export function LockedPlanScreen({ plan, onBack }: Props) {
   const save = useSave();
   const texts = usePlanTexts();
   const { data: plans } = usePlans();
+  const router = useRouter();
+  // In the place of this screen, so going back leads to the list.
+  const replacing = useReplacePlan((id) =>
+    router.replace({ pathname: '/plans/[id]', params: { id } }),
+  );
   const { status, exercises: listed, reload } = useExercises();
 
   const unlock = () =>
@@ -34,7 +42,27 @@ export function LockedPlanScreen({ plan, onBack }: Props) {
     );
 
   return (
-    <Screen title={plan.name} backTitle={t('plan.plans')} onBack={onBack}>
+    <Screen
+      title={plan.name}
+      backTitle={t('plan.plans')}
+      onBack={onBack}
+      footer={
+        plan.status === 'active' ? (
+          <View style={styles.actions}>
+            <View style={styles.action}>
+              <Button
+                secondary
+                title={t('plan.close')}
+                onPress={() => replacing.askToClose(plan)}
+              />
+            </View>
+            <View style={styles.action}>
+              <Button title={t('plan.change')} onPress={() => void replacing.change(plan)} />
+            </View>
+          </View>
+        ) : null
+      }
+    >
       <View style={styles.texts}>
         <PlanStatusText status={plan.status} />
         {texts.dates(plan, replacedOn(plans ?? [])).map((line) => (
@@ -49,6 +77,7 @@ export function LockedPlanScreen({ plan, onBack }: Props) {
           <Button secondary title={t('plan.backToDraft')} onPress={() => void unlock()} />
         </View>
       ) : null}
+      <GoalResults plan={plan} />
       {status === 'error' ? <LoadError onRetry={() => void reload()} /> : null}
       {status === 'ready'
         ? plan.sessions.map((session) => (
@@ -82,6 +111,8 @@ export function LockedPlanScreen({ plan, onBack }: Props) {
 }
 
 const styles = StyleSheet.create({
+  actions: { flexDirection: 'row', gap: spacing.md },
+  action: { flex: 1 },
   texts: { gap: spacing.xs },
   text: { fontSize: fontSizes.body },
   small: { fontSize: fontSizes.small },

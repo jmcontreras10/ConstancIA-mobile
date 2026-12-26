@@ -128,13 +128,14 @@ Each plan is a card with its name, status, start date and end date. While it is 
 - There is only one next plan, either a draft or scheduled. While there is one, another cannot be created.
 - A draft with nothing in it is not shown.
 - A plan can be created while another is active. The current one does not change until the new one is started and confirmed. See section 12.2.
-- When the estimated date passes and no other plan is scheduled, the plan does not close by itself. The app asks whether to finish it or continue with a new one.
+- When the estimated date passes and no other plan is scheduled, the plan does not close by itself. A card at the top of the Plan tab asks whether to finish it or continue with another one, and stays until the user decides. Continuing is the same as **Change plan**. See section 12.2.
+- **Close plan** closes the active one today, as Finished or Canceled. It cannot be opened again.
 - A closed plan can be viewed but not edited.
 
 ### 6.2 Creating a plan
 
 1. **Details:** name, start date and estimated end date.
-2. **Goals:** see 6.5.
+2. **Goals:** one row for each, which opens to set it or remove it. See 6.5.
 3. **Sessions:** one or more. Each has a name, such as "Legs", and a list of exercises.
 
 All of it is on one screen, in any order. Tapping a session opens its exercises, and **Done** goes back to the plan. Sessions and exercises stay in the order they were added.
@@ -194,10 +195,12 @@ All goals are optional and are compared with the daily data from Home.
 | Calories | A daily range | Daily average during the plan |
 | Protein | A daily range | Daily average during the plan |
 
-- The starting weight is prefilled with the latest entry and can be changed.
+- The starting weight is prefilled with the latest entry and can be changed. The target must be different from it.
+- A range needs both numbers, and the second one is higher.
+- The weight goal says how much is left, or that it was reached once the average gets to the target or passes it.
 - Sleep, calories and protein show the average and whether it is **below, within or above** the range.
 - Averages follow the Home rule: an empty day does not count as zero.
-- When the plan closes, its results are calculated up to its closing date.
+- When the plan closes, its results are calculated up to its closing date. A scheduled plan shows its goals without results.
 
 **Plan is done when:**
 
@@ -616,7 +619,9 @@ The app is internationalized (i18n) from the first version. It supports English 
 ### 12.2 Changing an active plan
 
 - A plan is locked once it starts. To change it, the user closes it and opens a new one with new dates.
-- The app makes this one step: **Change plan** opens a new plan already filled in with the current sessions, exercises and goals.
+- The app makes this one step: **Change plan** opens a new plan already filled in with the current name, sessions, exercises and goals.
+  - The starting weight becomes the latest entry. If the weight goal was already reached, it is left out. The user chooses the dates.
+  - If there is already a draft or a scheduled plan, the app asks whether to open it or replace it.
 - Leaving the new plan halfway changes nothing in the current one.
 
 **Starting a plan while another is active.** The app compares the dates of both. If the new plan starts on or before the day the current one is estimated to end, the user chooses what happens to the current one:

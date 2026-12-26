@@ -150,7 +150,54 @@
     "errors": {
       "sets": "Enter the sets, from 1 to {{max}}.",
       "reps": "Enter reps from 1 to 1000. In a range, the second number is the higher one."
-    }
+    },
+    "close": "Close plan",
+    "change": "Change plan",
+    "closeTitle": "Close {{name}}",
+    "closeMessage": "It closes today and cannot be opened again. How do you want to mark it?",
+    "closeFinished": "Finished",
+    "closeCanceled": "Canceled",
+    "finish": "Finish plan",
+    "finishMessage": "{{name}} will be Finished, with {{date}} as its end date. It cannot be opened again.",
+    "hasDraft": "You already have a draft",
+    "hasScheduled": "You already have a scheduled plan",
+    "replaceNext": "Replace it",
+    "endedTitle": "{{name}} came to its end",
+    "endedMessage": "Its estimated end date was {{date}}. It stays active until you decide.",
+    "continue": "Continue with another one",
+    "goals": {
+      "title": "Goals",
+      "optional": "Goals (optional)",
+      "none": "No goal",
+      "fromTo": "{{from}} to {{to}}",
+      "start": "Starting weight",
+      "target": "Target weight",
+      "min": "Minimum",
+      "max": "Maximum",
+      "save": "Save goal",
+      "remove": "Remove goal",
+      "hints": {
+        "weight": "It is compared with your average of the last 7 days.",
+        "sleepMinutes": "It is compared with your nightly average during the plan.",
+        "kcal": "It is compared with your daily average during the plan.",
+        "proteinG": "It is compared with your daily average during the plan."
+      },
+      "together": {
+        "weight": "The target must be different from the starting weight.",
+        "range": "The maximum must be higher than the minimum."
+      },
+      "average": "Average: {{value}}",
+      "weekAverage": "7-day average: {{value}}",
+      "left": "{{amount}} left",
+      "reached": "Goal reached",
+      "below": "Below",
+      "within": "Within",
+      "above": "Above"
+    },
+    "replaceDraft": "There can be only one next plan. To prepare another one from the active plan, your draft {{name}} has to be deleted.",
+    "replaceScheduled": "There can be only one next plan. To prepare another one from the active plan, your scheduled plan {{name}} has to be deleted.",
+    "openDraft": "Open the draft",
+    "openScheduled": "Open the scheduled plan"
   },
   "exercises": {
     "search": "Search",

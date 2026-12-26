@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { LoadError } from '@/shared/components/LoadError';
 import { OptionSelector } from '@/shared/components/OptionSelector';
+import { formatSleep } from '@/shared/dates/hours';
 import type { LocalDay } from '@/shared/dates/localDay';
 import { useLanguage } from '@/shared/i18n';
 import { useProfile } from '@/shared/profile/useProfile';
@@ -12,7 +13,6 @@ import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import type { Weight } from '@/shared/types/quantity';
 
-import { formatSleep } from './dailyLog';
 import { type Period, periods, summarize, type WeightSummary } from './summary';
 import { usePeriodLogs } from './useDayLog';
 

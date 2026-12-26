@@ -1,19 +1,18 @@
+import { formatSleep, readHours } from '@/shared/dates/hours';
 import type { Language } from '@/shared/i18n/languages';
 import {
-  convert,
   formatNumber,
   formatQuantity,
   formatWhole,
   parseNumber,
   parseWhole,
 } from '@/shared/quantity/quantity';
+import type { LogField } from '@/shared/quantity/limits';
 import type { DailyLogChanges } from '@/shared/repositories/dailyLogsRepo';
 import {
-  bodyWeightLimits,
   bodyWeightSchema,
   type DailyLog,
   kcalSchema,
-  logLimits,
   proteinSchema,
   sleepMinutesSchema,
   stepsSchema,
@@ -34,10 +33,6 @@ export function hasEntry(item: LogItem, log: DailyLog | null): boolean {
 export function isLogged(item: LogItem, log: DailyLog | null): boolean {
   if (item !== 'nutrition') return hasEntry(item, log);
   return log?.nutrition?.kcal !== undefined && log.nutrition.proteinG !== undefined;
-}
-
-export function formatSleep(minutes: number): string {
-  return `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
 }
 
 /** What is saved, ready to show. Null when that day has nothing for the row. */
@@ -92,9 +87,6 @@ export function toDraft(log: DailyLog | null, unit: Weight['unit'], language: La
   };
 }
 
-/** The value of each field that has something wrong. */
-export type LogField = 'weight' | 'sleep' | 'kcal' | 'proteinG' | 'steps';
-
 type Checked =
   /** Every field is empty. */
   | { status: 'empty' }
@@ -102,13 +94,6 @@ type Checked =
   | { status: 'valid'; changes: DailyLogChanges };
 
 const isEmpty = (text: string) => text.trim() === '';
-
-function sleepMinutes({ hours, minutes }: LogDraft): number | null {
-  // One of the two can be left empty: 8 hours is 8 h 0 min.
-  const h = isEmpty(hours) ? 0 : parseWhole(hours);
-  const m = isEmpty(minutes) ? 0 : parseWhole(minutes);
-  return h === null || m === null || m > 59 ? null : h * 60 + m;
-}
 
 export function checkDraft(item: LogItem, draft: LogDraft): Checked {
   switch (item) {
@@ -124,7 +109,7 @@ export function checkDraft(item: LogItem, draft: LogDraft): Checked {
     }
     case 'sleep': {
       if (isEmpty(draft.hours) && isEmpty(draft.minutes)) return { status: 'empty' };
-      const sleep = sleepMinutesSchema.safeParse(sleepMinutes(draft));
+      const sleep = sleepMinutesSchema.safeParse(readHours(draft.hours, draft.minutes));
       return sleep.success
         ? { status: 'valid', changes: { sleepMinutes: sleep.data } }
         : { status: 'invalid', fields: ['sleep'] };
@@ -156,14 +141,4 @@ export function checkDraft(item: LogItem, draft: LogDraft): Checked {
 /** The change that removes a row's entry from a day. */
 export function removal(item: LogItem): DailyLogChanges {
   return { [item === 'sleep' ? 'sleepMinutes' : item]: undefined };
-}
-
-/** The numbers for the message that says which values a field accepts. */
-export function limitTexts(field: LogField, unit: Weight['unit'], language: Language) {
-  if (field === 'weight') {
-    const text = (limit: Weight) => formatNumber(convert(limit, unit).value, language, 1);
-    return { min: text(bodyWeightLimits.min), max: text(bodyWeightLimits.max), unit };
-  }
-  const { min, max } = logLimits[field === 'sleep' ? 'sleepMinutes' : field];
-  return { min: formatWhole(min, language), max: formatWhole(max, language) };
 }

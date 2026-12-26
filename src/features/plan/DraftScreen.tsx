@@ -17,6 +17,7 @@ import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import { planDays, type PlanDraft, planLimits, type PlanSession } from '@/shared/types/plan';
 
+import { GoalList } from './GoalList';
 import { addSession, endsBeforeStart, removeSession, usedSessions } from './plan';
 import { useEditDraft } from './usePlan';
 import { usePlanTexts } from './usePlanTexts';
@@ -119,6 +120,13 @@ export function DraftScreen({ plan, onBack }: Props) {
         max={planDays.max}
         startOn={addDays(start, usualDays)}
         error={endsBeforeStart(start, endDate) ? t('plan.missing.dates') : undefined}
+      />
+
+      <GoalList
+        goals={plan.goals}
+        onOpen={(goal) =>
+          router.navigate({ pathname: '/plans/[id]/goal', params: { id: plan._id, goal } })
+        }
       />
 
       <View style={styles.sessions}>

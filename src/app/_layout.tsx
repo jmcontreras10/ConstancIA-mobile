@@ -64,6 +64,7 @@ export default function RootLayout() {
             <Stack.Screen name="workout/exercise-history" options={sheet} />
             <Stack.Screen name="workout/summary" />
             <Stack.Screen name="plans/[id]/index" />
+            <Stack.Screen name="plans/[id]/goal" />
             <Stack.Screen name="plans/[id]/session" />
             <Stack.Screen name="plans/[id]/add" />
             <Stack.Screen name="plans/[id]/exercise" />

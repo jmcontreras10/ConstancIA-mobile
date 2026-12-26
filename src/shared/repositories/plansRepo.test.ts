@@ -108,3 +108,24 @@ test('rejects a plan that is not valid', async () => {
   for (const edit of wrong) await expect(plansRepo.changeNext(id, edit)).rejects.toThrow();
   expect(await plansRepo.get(id)).toMatchObject({ status: 'draft' });
 });
+
+test('closes only the active plan', async () => {
+  const id = await plansRepo.draft();
+  const closing = { status: 'finished', endDate: '2027-03-15' } as const;
+  await expect(plansRepo.close(id, closing)).rejects.toThrow();
+  await plansRepo.changeNext(id, (plan) => lock(plan, 'active'));
+  await plansRepo.close(id, closing);
+  expect(await plansRepo.get(id)).toMatchObject(closing);
+  await expect(plansRepo.close(id, closing)).rejects.toThrow();
+});
+
+test('a new draft takes the place of the next plan, and never of the active one', async () => {
+  const active = await plansRepo.draft();
+  await plansRepo.changeNext(active, (plan) => lock(plan, 'active'));
+  const draft = (_id: string) => ({ _id, status: 'draft' as const, sessions: [] });
+  const first = '5b1c2f0e-6c0b-4c39-9c83-0d8f2b1f7a21';
+  const second = '5b1c2f0e-6c0b-4c39-9c83-0d8f2b1f7a22';
+  await plansRepo.replaceNext(draft(first));
+  await plansRepo.replaceNext(draft(second));
+  expect((await plansRepo.all()).map(({ _id }) => _id)).toEqual([active, second]);
+});

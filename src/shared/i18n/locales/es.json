@@ -150,7 +150,54 @@
     "errors": {
       "sets": "Escribe las series, de 1 a {{max}}.",
       "reps": "Escribe reps de 1 a 1000. En un rango, el segundo número es el mayor."
-    }
+    },
+    "close": "Cerrar plan",
+    "change": "Cambiar plan",
+    "closeTitle": "Cerrar {{name}}",
+    "closeMessage": "Se cierra hoy y no se puede volver a abrir. ¿Cómo quieres marcarlo?",
+    "closeFinished": "Terminado",
+    "closeCanceled": "Cancelado",
+    "finish": "Terminar plan",
+    "finishMessage": "{{name}} quedará como Terminado, con fecha de fin {{date}}. No se puede volver a abrir.",
+    "hasDraft": "Ya tienes un borrador",
+    "hasScheduled": "Ya tienes un plan programado",
+    "replaceNext": "Reemplazarlo",
+    "endedTitle": "{{name}} llegó a su fin",
+    "endedMessage": "Su fecha de fin estimada era el {{date}}. Sigue activo hasta que decidas.",
+    "continue": "Continuar con otro",
+    "goals": {
+      "title": "Metas",
+      "optional": "Metas (opcional)",
+      "none": "Sin meta",
+      "fromTo": "De {{from}} a {{to}}",
+      "start": "Peso inicial",
+      "target": "Peso objetivo",
+      "min": "Mínimo",
+      "max": "Máximo",
+      "save": "Guardar meta",
+      "remove": "Quitar meta",
+      "hints": {
+        "weight": "Se compara con tu promedio de los últimos 7 días.",
+        "sleepMinutes": "Se compara con tu promedio por noche durante el plan.",
+        "kcal": "Se compara con tu promedio diario durante el plan.",
+        "proteinG": "Se compara con tu promedio diario durante el plan."
+      },
+      "together": {
+        "weight": "El peso objetivo debe ser distinto del inicial.",
+        "range": "El máximo debe ser mayor que el mínimo."
+      },
+      "average": "Promedio: {{value}}",
+      "weekAverage": "Promedio de 7 días: {{value}}",
+      "left": "Faltan {{amount}}",
+      "reached": "Meta alcanzada",
+      "below": "Por debajo",
+      "within": "Dentro",
+      "above": "Por encima"
+    },
+    "replaceDraft": "Solo puede haber un plan siguiente. Para preparar otro a partir del activo, hay que borrar tu borrador {{name}}.",
+    "replaceScheduled": "Solo puede haber un plan siguiente. Para preparar otro a partir del activo, hay que borrar tu plan programado {{name}}.",
+    "openDraft": "Abrir el borrador",
+    "openScheduled": "Abrir el programado"
   },
   "exercises": {
     "search": "Buscar",
