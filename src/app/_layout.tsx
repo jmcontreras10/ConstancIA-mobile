@@ -53,6 +53,12 @@ export default function RootLayout() {
             <Stack.Screen name="workout/(log)" />
             <Stack.Screen name="workout/finish" />
             <Stack.Screen name="workout/per-side" options={sheet} />
+            <Stack.Screen name="workout/exercise-history" options={sheet} />
+            <Stack.Screen name="workout/summary" />
+            <Stack.Screen name="history/index" />
+            <Stack.Screen name="history/[id]/index" />
+            <Stack.Screen name="history/[id]/exercise" />
+            <Stack.Screen name="history/[id]/details" />
           </Stack.Protected>
           <Stack.Protected guard={!profile}>
             <Stack.Screen name="onboarding" />

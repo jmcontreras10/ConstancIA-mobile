@@ -6,8 +6,13 @@
 
 The complete demo, ready for everyday use on iOS and Android.
 
+## To settle first
+
+How the app is installed on a phone. See section 7 of [ARCHITECTURE.md](../ARCHITECTURE.md).
+
 ## Build
 
+- Install the app on a phone, so it works without the development server.
 - Go through every "done when" item in the spec, on iOS and Android.
 - Repeat it in airplane mode, in both languages, and after restarting the phone.
 - Fix what fails.

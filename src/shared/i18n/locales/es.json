@@ -126,7 +126,9 @@
     "finishAndStart": "Terminar y empezar otro",
     "discard": "Descartar entrenamiento",
     "discardMessage": "Se borrarán sus series. No se puede deshacer.",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "history": "Historial",
+    "free": "Libre"
   },
   "workout": {
     "finish": "Terminar entrenamiento",
@@ -181,7 +183,51 @@
       "weight": "Escribe un peso de hasta {{max}} {{unit}}, o 0 si no hay.",
       "reps": "Escribe las reps que hiciste, de 1 a 1000.",
       "time": "Escribe un tiempo de hasta 24 horas, con segundos de 0 a 59."
+    },
+    "history": "Historial"
+  },
+  "result": {
+    "title": "¡Buen trabajo!",
+    "load": "Carga total",
+    "lifted": "Levantaste el equivalente a {{thing}}.",
+    "time": "Tiempo total",
+    "duration": "Duración",
+    "minutes": "{{count}} min",
+    "fromTo": "De {{from}} a {{to}}",
+    "sets": "Series",
+    "correctTime": "Corregir la hora de fin",
+    "done": "Listo",
+    "things": {
+      "bicycle_one": "una bicicleta",
+      "bicycle_other": "{{count}} bicicletas",
+      "washingMachine_one": "una lavadora",
+      "washingMachine_other": "{{count}} lavadoras",
+      "motorcycle_one": "una moto",
+      "motorcycle_other": "{{count}} motos",
+      "piano_one": "un piano de cola",
+      "piano_other": "{{count}} pianos de cola",
+      "car_one": "un coche",
+      "car_other": "{{count}} coches",
+      "asianElephant_one": "un elefante asiático",
+      "asianElephant_other": "{{count}} elefantes asiáticos",
+      "africanElephant_one": "un elefante africano",
+      "africanElephant_other": "{{count}} elefantes africanos"
     }
+  },
+  "history": {
+    "title": "Historial",
+    "empty": "Aquí aparecen los entrenamientos que terminas.",
+    "workout": "Entrenamiento",
+    "edit": "Nombre, nota y hora",
+    "editNoTime": "Nombre y nota",
+    "finishedAt": "Hora de fin",
+    "nextDay": "Al día siguiente",
+    "future": "Elige una hora que ya haya pasado.",
+    "delete": "Eliminar entrenamiento",
+    "deleteMessage": "Se eliminará con todas sus series. No se puede deshacer.",
+    "lastSet": "Un entrenamiento guardado necesita al menos una serie. ¿Quieres eliminar el entrenamiento entero?",
+    "exerciseTitle": "Historial: {{name}}",
+    "exerciseEmpty": "Cuando termines un entrenamiento con este ejercicio, aparecerá aquí."
   },
   "progress": {
     "empty": "Aquí verás tu progreso."

@@ -7,6 +7,15 @@ export function countSets(workout: Workout): number {
   return workout.exercises.reduce((total, { sets }) => total + sets.length, 0);
 }
 
+/** Its name, or its exercises when it has none. */
+export function titleOf(workout: Workout, listed: { id: string; name: string }[]): string {
+  if (workout.name) return workout.name;
+  return workout.exercises
+    .map(({ exerciseId }) => listed.find(({ id }) => id === exerciseId)?.name)
+    .filter(Boolean)
+    .join(', ');
+}
+
 export function removeExercise(workout: Workout, exerciseId: string): Workout {
   const exercises = workout.exercises.filter((each) => each.exerciseId !== exerciseId);
   return { ...workout, exercises };
@@ -46,7 +55,9 @@ export function addSet(
     ? workout.exercises
     : [...workout.exercises, { exerciseId, perSide, sets: [] }];
   const changed = editSets({ ...workout, exercises }, exerciseId, (sets) => [...sets, set]);
-  return { ...editExercise(changed, exerciseId, { perSide }), lastSetAt: now.toISOString() };
+  const added = editExercise(changed, exerciseId, { perSide });
+  // One added later, to a finished workout, says nothing about when it was done.
+  return workout.status === 'finished' ? added : { ...added, lastSetAt: now.toISOString() };
 }
 
 export function replaceSet(workout: Workout, exerciseId: string, index: number, set: WorkoutSet) {

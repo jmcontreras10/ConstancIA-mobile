@@ -27,6 +27,11 @@ export function daysBetween(from: LocalDay, to: LocalDay): number {
   return Math.round(milliseconds / (24 * 60 * 60 * 1000));
 }
 
+/** The time of day, such as 6:52 PM or 18:52. */
+export function formatTime(date: Date, language: string): string {
+  return date.toLocaleTimeString(language, { hour: 'numeric', minute: '2-digit' });
+}
+
 export function formatLocalDay(day: LocalDay, language: string): string {
   return fromLocalDay(day).toLocaleDateString(language, {
     year: 'numeric',

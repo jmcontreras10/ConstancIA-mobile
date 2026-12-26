@@ -248,12 +248,15 @@ Finishing never asks for anything: the name and the note are optional, only the 
 
 A workout finished on a later day than its own uses the time of its last set as the finish time, so it does not seem to have lasted all night.
 
-The app shows a summary with the sets and the **total load**: the sum of weight × reps across every set, using each weight as entered. Sets with no weight add nothing.
+The app shows a summary with the sets and the **total load**: the sum of weight × reps across every set, using each weight as entered. Sets with no weight, and timed sets, add nothing. It is shown in the preferred weight unit, and weights in the other unit are converted for the sum.
 
-The total load is compared with something familiar, such as "Today you lifted the equivalent of an elephant". The app picks the heaviest object that does not exceed the load and, if it fits several times, says so: "2 cars".
+The total load is compared with something familiar, such as "You lifted the equivalent of an elephant". The app picks the heaviest object that does not exceed the load and, if it fits several times, says so: "2 cars".
 
 | Reference | Approximate weight |
 |---|---|
+| Bicycle | 10 kg |
+| Washing machine | 70 kg |
+| Motorcycle | 200 kg |
 | Grand piano | 450 kg |
 | Car | 1,400 kg |
 | Asian elephant | 4,000 kg |
@@ -266,11 +269,13 @@ A workout with no weight, such as 30 minutes of swimming, shows the total time o
 
 **Duration.** Every workout saves the date and time it started and the date and time it finished. The app shows how long it took, in minutes, in the summary and in the history. A workout logged for an earlier day has no duration.
 
-If the user forgot to tap Finish, the finish time can be corrected in the summary.
+If the user forgot to tap Finish, the finish time can be corrected in the summary. A time earlier than the start is on the next day, for a workout that goes past midnight, and a time that has not happened yet is not accepted.
 
 ### 7.4 History
 
-A single list of every workout, from newest to oldest. Each one shows its plan session or the label **Free**.
+A single list of every workout, from newest to oldest. Each one shows its plan session or the label **Free**. It opens from a **History** button in Train. A workout with no name shows its exercises instead.
+
+Opening a workout shows its exercises with their sets and comments, its load, its duration and its note. **Everything in it can be corrected:** the sets, comments, Per side, name, note and finish time. Exercises can be added or removed, and the whole workout can be deleted, after asking. A saved workout always has at least one set, so removing the last one offers to delete the workout.
 
 **Train is done when:**
 
@@ -586,7 +591,7 @@ The app is internationalized (i18n) from the first version. It supports English 
 | Active plan | No | Changing it means replacing it. See 12.2 |
 | Closed plan | No | It can only be viewed |
 | Workout in progress | Yes | While training |
-| Finished workout | Yes | From History, to fix a weight or a rep |
+| Finished workout | Yes, all of it | From History. It can also be deleted |
 | Exercises the user created | Yes | From the exercise picker |
 | Starter exercises | No | They come in the catalog |
 | Profile, language and preferred units | Yes | From Profile |

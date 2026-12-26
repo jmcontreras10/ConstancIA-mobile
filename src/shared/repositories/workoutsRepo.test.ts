@@ -78,3 +78,35 @@ test('finds what was done the last time, by the day of the workout', async () =>
   expect(await workoutsRepo.lastOf('dumbbell-row')).toEqual(row(10));
   expect(await workoutsRepo.lastOf('squat')).toBeNull();
 });
+
+test('lists what is finished from the newest to the oldest, and what was done of an exercise', async () => {
+  await saveFinished(addDays(today, -9), [row(6)]);
+  await saveFinished(today, [row(10)]);
+  await saveFinished(addDays(today, -1), [{ ...row(5), exerciseId: 'squat' }]);
+  await workoutsRepo.start(today);
+
+  const days = (await workoutsRepo.finished()).map(({ date }) => date);
+  expect(days).toEqual([today, addDays(today, -1), addDays(today, -9)]);
+  expect(await workoutsRepo.historyOf('dumbbell-row')).toEqual([
+    { workoutId: expect.any(String), date: today, done: row(10) },
+    { workoutId: expect.any(String), date: addDays(today, -9), done: row(6) },
+  ]);
+});
+
+test('corrects and deletes a finished workout, and never the one in progress', async () => {
+  await saveFinished(today, [row(10)]);
+  const [{ _id: id }] = await workoutsRepo.finished();
+  await workoutsRepo.correct(id, (workout) => ({ ...workout, exercises: [row(9)] }));
+  expect((await workoutsRepo.get(id))?.exercises).toEqual([row(9)]);
+  await expect(
+    workoutsRepo.correct(id, (workout) => ({ ...workout, exercises: [] })),
+  ).rejects.toThrow();
+
+  await workoutsRepo.correct(id, () => null);
+  expect(await workoutsRepo.get(id)).toBeNull();
+
+  await workoutsRepo.start(today);
+  const current = await workoutsRepo.inProgress();
+  await expect(workoutsRepo.correct(current!._id, () => null)).rejects.toThrow();
+  expect(await workoutsRepo.inProgress()).toEqual(current);
+});

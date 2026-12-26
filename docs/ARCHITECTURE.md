@@ -90,6 +90,7 @@ src/
 - **Exercises:** they have no section. The picker lives in `shared/exercises/`, and only Train and Plan open it.
 - **Suggested values:** shown in gray inside the empty box, and accepted by saving. The first case is a new set, which suggests the last weight and reps.
 - **Drawers:** the ones that come from the bottom are the phone's own sheet (`formSheet`). The list of the workout is the side `Drawer` of Expo Router. Both open and close like in any other app.
+- **Keyboards:** on iOS, numbers use the phone's keyboard of numbers and signs, because the number pads have no key to close them. A tall box keeps the return key for new lines and has a Done button in a solid bar above the keyboard.
 - **Light and dark:** both exist from the first milestone and follow the phone's setting. Every screen is reviewed in both.
 - **Spanish:** the app speaks to the user as "tú".
 - **App icon:** a placeholder for now.
@@ -101,7 +102,7 @@ src/
 - **Devices:** phones only, in portrait.
 - **Platforms:** each milestone is checked on iOS first. Android is checked later.
 - **Development:** Expo Go, which opens the app without installing it.
-- **Everyday use:** from milestone 7, the app is installed on the phone, so it works without the development server.
+- **Everyday use:** also Expo Go for now, with the development server running. Installing the app on the phone is left for later.
 - **Test data does not move.** What was logged in Expo Go does not pass to the installed app.
 - Until the app is installed, use only libraries that work in Expo Go.
 
@@ -127,6 +128,6 @@ Each choice must be settled before the milestone in the last column starts.
 | 17 | What happens to a half-created plan if the app closes | It is kept as a draft. This adds a status to the spec | 8 |
 | 18 | Where photos are kept | Only inside the app | 12 |
 | 19 | Chart library | react-native-gifted-charts | 13 |
-| – | How the app is installed on a phone | To be proposed | 7 |
+| – | How the app is installed on a phone | From Xcode, with a free Apple account. The signature lasts 7 days. On Android, an APK file | 15 |
 
 The numbers are the ones used when the questions were asked.

@@ -25,6 +25,7 @@ import { countSets, finishWorkout } from './workout';
 export function TrainScreen() {
   const { t } = useTranslation();
   const { status, data: workout, reload } = useWorkout();
+  const router = useRouter();
   // One with no sets has nothing to continue: the next one takes its place.
   const unfinished = workout && countSets(workout) > 0 ? workout : null;
 
@@ -32,6 +33,12 @@ export function TrainScreen() {
     <Screen title={t('tabs.train')}>
       {status === 'error' ? <LoadError onRetry={() => void reload()} /> : null}
       {status === 'ready' ? unfinished ? <Unfinished workout={unfinished} /> : <Start /> : null}
+      <Button
+        secondary
+        icon="time-outline"
+        title={t('train.history')}
+        onPress={() => router.navigate('/history')}
+      />
     </Screen>
   );
 }

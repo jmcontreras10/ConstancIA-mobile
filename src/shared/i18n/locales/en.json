@@ -126,7 +126,9 @@
     "finishAndStart": "Finish and start another",
     "discard": "Discard workout",
     "discardMessage": "Its sets will be deleted. This cannot be undone.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "history": "History",
+    "free": "Free"
   },
   "workout": {
     "finish": "Finish workout",
@@ -181,7 +183,51 @@
       "weight": "Enter a weight up to {{max}} {{unit}}, or 0 for none.",
       "reps": "Enter the reps you did, from 1 to 1000.",
       "time": "Enter a time up to 24 hours, with seconds from 0 to 59."
+    },
+    "history": "History"
+  },
+  "result": {
+    "title": "Well done!",
+    "load": "Total load",
+    "lifted": "You lifted the equivalent of {{thing}}.",
+    "time": "Total time",
+    "duration": "Duration",
+    "minutes": "{{count}} min",
+    "fromTo": "From {{from}} to {{to}}",
+    "sets": "Sets",
+    "correctTime": "Correct the finish time",
+    "done": "Done",
+    "things": {
+      "bicycle_one": "a bicycle",
+      "bicycle_other": "{{count}} bicycles",
+      "washingMachine_one": "a washing machine",
+      "washingMachine_other": "{{count}} washing machines",
+      "motorcycle_one": "a motorcycle",
+      "motorcycle_other": "{{count}} motorcycles",
+      "piano_one": "a grand piano",
+      "piano_other": "{{count}} grand pianos",
+      "car_one": "a car",
+      "car_other": "{{count}} cars",
+      "asianElephant_one": "an Asian elephant",
+      "asianElephant_other": "{{count}} Asian elephants",
+      "africanElephant_one": "an African elephant",
+      "africanElephant_other": "{{count}} African elephants"
     }
+  },
+  "history": {
+    "title": "History",
+    "empty": "The workouts you finish appear here.",
+    "workout": "Workout",
+    "edit": "Name, note and time",
+    "editNoTime": "Name and note",
+    "finishedAt": "Finish time",
+    "nextDay": "The next day",
+    "future": "Choose a time that has already happened.",
+    "delete": "Delete workout",
+    "deleteMessage": "It will be deleted with all its sets. This cannot be undone.",
+    "lastSet": "A saved workout needs at least one set. Do you want to delete the whole workout?",
+    "exerciseTitle": "History: {{name}}",
+    "exerciseEmpty": "Once you finish a workout with this exercise, it appears here."
   },
   "progress": {
     "empty": "Your progress will appear here."
