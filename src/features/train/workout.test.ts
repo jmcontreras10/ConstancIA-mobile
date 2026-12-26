@@ -23,6 +23,13 @@ test('the first set adds the exercise, and the next ones go with it', () => {
   ]);
 });
 
+test('a set added to a finished workout does not change its times', () => {
+  const finished = finishWorkout(logged, at(1, 20))!;
+  const corrected = addSet(finished, squat, { reps: 5 }, at(3, 9));
+  expect(corrected.finishedAt).toBe(finished.finishedAt);
+  expect(corrected).not.toHaveProperty('lastSetAt');
+});
+
 test('the exercise leaves with its last set', () => {
   expect(removeSet(logged, 'squat', 0).exercises).toEqual([]);
 });

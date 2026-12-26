@@ -8,7 +8,7 @@ import { profileRepo } from '@/shared/repositories/profileRepo';
 import { workoutsRepo } from '@/shared/repositories/workoutsRepo';
 import type { Workout, WorkoutExercise } from '@/shared/types/workout';
 
-const { exercises, tabs, train, workout } = resources.en.translation;
+const { exercises, history, result, tabs, train, workout } = resources.en.translation;
 const today = toLocalDay(new Date());
 
 const open = (initialUrl: string) => renderRouter('./src/app', { initialUrl });
@@ -99,6 +99,13 @@ test('does a whole workout, with kg and lb, reps and time', async () => {
   await press(workout.finish);
   await type(workout.name, 'Back');
   await press(workout.save);
+
+  // 2 sets of 10 reps at 20 kg per side. The timed sets add nothing.
+  await header(result.title);
+  expect(await screen.findByText('400 kg')).toBeOnTheScreen();
+  expect(screen.getByText('You lifted the equivalent of 2 motorcycles.')).toBeOnTheScreen();
+  expect(screen.getByText('0 min')).toBeOnTheScreen();
+  await press(result.done);
   await header(tabs.train);
   expect(await screen.findByText(train.start)).toBeOnTheScreen();
 
@@ -324,4 +331,125 @@ test('logs an earlier day, with no times', async () => {
   const current = await workoutsRepo.inProgress();
   expect(current).toMatchObject({ date: addDays(today, -1) });
   expect(current).not.toHaveProperty('startedAt');
+});
+
+const at = (hour: number, minutes: number) => {
+  const [year, month, day] = addDays(today, -1).split('-').map(Number);
+  return new Date(year, month - 1, day, hour, minutes).toISOString();
+};
+
+/** A finished workout of yesterday, from 6:00 p.m. to 6:52 p.m. */
+async function finished(done: WorkoutExercise[], changes: Partial<Workout> = {}) {
+  await begin(addDays(today, -1), done);
+  await workoutsRepo.change((current) => ({
+    ...current,
+    status: 'finished',
+    startedAt: at(18, 0),
+    finishedAt: at(18, 52),
+    ...changes,
+  }));
+}
+
+test('30 minutes of swimming are in the history, with their time instead of a load', async () => {
+  await finished([{ exerciseId: 'swimming', perSide: false, sets: [{ seconds: 1800 }] }]);
+  await open('/train');
+  await press(train.history);
+  const row = await screen.findByRole('button', { name: 'Swimming' });
+  expect(row).toHaveAccessibilityValue({ text: 'Yesterday · Free · 52 min' });
+
+  await fireEvent.press(row);
+  await header(history.workout);
+  expect(await screen.findByText(result.time)).toBeOnTheScreen();
+  expect(screen.getAllByText('30 min').length).toBeGreaterThan(0);
+  expect(screen.queryByText(result.load)).toBeNull();
+});
+
+test('a workout logged for an earlier day shows no duration and has no time to correct', async () => {
+  await finished([squat], { startedAt: undefined, finishedAt: undefined, name: 'Legs' });
+  await open('/history');
+  const row = await screen.findByRole('button', { name: 'Legs' });
+  expect(row).toHaveAccessibilityValue({ text: 'Yesterday · Free' });
+  await fireEvent.press(row);
+  await header('Legs');
+  expect(await screen.findByText('300 kg')).toBeOnTheScreen();
+  expect(screen.queryByText(result.duration)).toBeNull();
+  await press(history.editNoTime);
+  await header(history.editNoTime);
+  expect(screen.queryByText(history.finishedAt)).toBeNull();
+});
+
+test('a finished workout can be corrected, with its sets, comment and per side in view', async () => {
+  const row = { ...squat, exerciseId: 'dumbbell-row', perSide: true, comment: 'Slow' };
+  await finished([row]);
+  const [{ _id: id }] = await all();
+  await open(`/history/${id}`);
+  const inList = await screen.findByRole('button', { name: 'Dumbbell row' });
+  expect(inList).toHaveAccessibilityValue({ text: '60 kg per side × 5. Slow' });
+
+  await fireEvent.press(inList);
+  await press('Set 1');
+  await type(workout.reps, '6');
+  await press(workout.saveChanges);
+  await savedSet(1, '60 kg per side × 6');
+  await press(workout.finishExercise);
+  await header(history.workout);
+  expect(await screen.findByText('360 kg')).toBeOnTheScreen();
+
+  await press(history.edit);
+  await type(workout.name, 'Back');
+  await press(workout.saveChanges);
+  await header('Back');
+  expect(await workoutsRepo.get(id)).toMatchObject({
+    status: 'finished',
+    finishedAt: at(18, 52),
+    name: 'Back',
+  });
+});
+
+test('a forgotten exercise can be added to a finished workout', async () => {
+  await finished([squat]);
+  const [{ _id: id }] = await all();
+  await open(`/history/${id}`);
+  await press(workout.add);
+  await type(exercises.search, 'plank');
+  await press('Plank');
+  await type(workout.seconds, '45');
+  await press(workout.saveSet);
+  await savedSet(1, '45 s');
+  await press(workout.finishExercise);
+  await header(history.workout);
+  expect((await workoutsRepo.get(id))?.exercises).toEqual([
+    squat,
+    { exerciseId: 'plank', perSide: false, sets: [{ seconds: 45 }] },
+  ]);
+});
+
+test('without its last set, a finished workout can only be deleted, after asking', async () => {
+  await finished([squat]);
+  const [{ _id: id }] = await all();
+  await open(`/history/${id}`);
+  await press('Remove Squat');
+  await answer(workout.remove);
+  expect(alert.mock.lastCall?.[1]).toBe(history.lastSet);
+  expect((await workoutsRepo.get(id))?.exercises).toEqual([squat]);
+
+  await answer(history.delete);
+  await header(history.title);
+  expect(await screen.findByText(history.empty)).toBeOnTheScreen();
+  expect(await all()).toEqual([]);
+});
+
+test('the history of an exercise is the same one in both languages', async () => {
+  await finished([{ ...squat, sets: [...squat.sets, { reps: 8 }] }]);
+  await begin(today, [squat]);
+  await open('/workout?exercise=squat');
+  await press(workout.history);
+  await header('History: Squat');
+  expect(await screen.findByText('60 kg × 5, 8 reps')).toBeOnTheScreen();
+
+  await act(async () => {
+    await i18n.changeLanguage('es');
+  });
+  expect(await screen.findByText('Ayer')).toBeOnTheScreen();
+  expect(screen.getByText('60 kg × 5, 8 reps')).toBeOnTheScreen();
 });

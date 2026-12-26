@@ -8,11 +8,21 @@ import { createQueue } from './inOrder';
 
 const inOrder = createQueue();
 
+/** From the newest day to the oldest. */
+const newestFirst = `ORDER BY json_extract(workouts.doc, '$.date') DESC,
+  json_extract(workouts.doc, '$.startedAt') DESC, workouts.rowid DESC`;
+
 async function inProgress(): Promise<Workout | null> {
   const db = await getDatabase();
   const row = await db.getFirstAsync<{ doc: string }>(
     `SELECT doc FROM workouts WHERE json_extract(doc, '$.status') = 'inProgress'`,
   );
+  return row ? (JSON.parse(row.doc) as Workout) : null;
+}
+
+async function get(id: string): Promise<Workout | null> {
+  const db = await getDatabase();
+  const row = await db.getFirstAsync<{ doc: string }>('SELECT doc FROM workouts WHERE id = ?', id);
   return row ? (JSON.parse(row.doc) as Workout) : null;
 }
 
@@ -27,7 +37,7 @@ async function save(workout: Workout) {
 }
 
 /** What a workout becomes, or null to delete it. */
-type Edit = (workout: Workout) => Workout | null;
+export type Edit = (workout: Workout) => Workout | null;
 
 async function apply(workout: Workout, edit: Edit) {
   const next = edit(workout);
@@ -36,10 +46,43 @@ async function apply(workout: Workout, edit: Edit) {
   await db.runAsync('DELETE FROM workouts WHERE id = ?', workout._id);
 }
 
+/** What was done of an exercise in one workout. */
+export type PastExercise = { workoutId: string; date: LocalDay; done: WorkoutExercise };
+
+async function historyOf(exerciseId: string, limit = -1): Promise<PastExercise[]> {
+  const db = await getDatabase();
+  const rows = await db.getAllAsync<{ id: string; date: LocalDay; done: string }>(
+    `SELECT workouts.id, json_extract(workouts.doc, '$.date') AS date, each.value AS done
+     FROM workouts, json_each(workouts.doc, '$.exercises') AS each
+     WHERE json_extract(workouts.doc, '$.status') = 'finished'
+       AND json_extract(each.value, '$.exerciseId') = ?
+     ${newestFirst} LIMIT ?`,
+    exerciseId,
+    limit,
+  );
+  return rows.map(({ id, date, done }) => ({
+    workoutId: id,
+    date,
+    done: JSON.parse(done) as WorkoutExercise,
+  }));
+}
+
 /** The only code that reads and writes the workouts. Only one can be in progress. */
 export const workoutsRepo = {
   table: 'workouts',
   inProgress,
+  get,
+  /** Every finished workout that has an exercise, from the newest to the oldest. */
+  historyOf,
+
+  /** Every finished workout, from the newest to the oldest. */
+  async finished(): Promise<Workout[]> {
+    const db = await getDatabase();
+    const rows = await db.getAllAsync<{ doc: string }>(
+      `SELECT doc FROM workouts WHERE json_extract(doc, '$.status') = 'finished' ${newestFirst}`,
+    );
+    return rows.map(({ doc }) => JSON.parse(doc) as Workout);
+  },
 
   /**
    * Starts a free workout, after closing the one in progress with `close` if there is one. Only a
@@ -69,18 +112,18 @@ export const workoutsRepo = {
       await apply(current, edit);
     }),
 
+  /** Corrects a finished workout, always from its latest version. Null deletes it. */
+  correct: (id: string, edit: Edit) =>
+    inOrder(async () => {
+      const current = await get(id);
+      if (current?.status !== 'finished')
+        throw new Error('There is no finished workout to correct');
+      await apply(current, edit);
+    }),
+
   /** What was done of an exercise in the last finished workout that has it. */
   async lastOf(exerciseId: string): Promise<WorkoutExercise | null> {
-    const db = await getDatabase();
-    const row = await db.getFirstAsync<{ done: string }>(
-      `SELECT each.value AS done FROM workouts, json_each(workouts.doc, '$.exercises') AS each
-       WHERE json_extract(workouts.doc, '$.status') = 'finished'
-         AND json_extract(each.value, '$.exerciseId') = ?
-       ORDER BY json_extract(workouts.doc, '$.date') DESC,
-         json_extract(workouts.doc, '$.startedAt') DESC, workouts.rowid DESC
-       LIMIT 1`,
-      exerciseId,
-    );
-    return row ? (JSON.parse(row.done) as WorkoutExercise) : null;
+    const [last] = await historyOf(exerciseId, 1);
+    return last?.done ?? null;
   },
 };

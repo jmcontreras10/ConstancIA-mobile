@@ -7,11 +7,9 @@ import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinkButton } from '@/shared/components/LinkButton';
 import { LoadError } from '@/shared/components/LoadError';
 import { OptionSelector } from '@/shared/components/OptionSelector';
-import { useSave } from '@/shared/repositories/useSave';
-import { workoutsRepo } from '@/shared/repositories/workoutsRepo';
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
-import type { WorkoutExercise } from '@/shared/types/workout';
+import type { Workout, WorkoutExercise } from '@/shared/types/workout';
 
 import { CommentField } from './CommentField';
 import { SetForm, type SetFormHandle } from './SetForm';
@@ -34,14 +32,15 @@ type Props = {
   timed: boolean;
   /** The set that is being written. */
   formRef: Ref<SetFormHandle>;
+  /** Saves a change to the workout it belongs to. Returns whether it worked. */
+  change: (edit: (workout: Workout) => Workout) => Promise<boolean>;
 };
 
 /** One exercise of the workout: its saved sets, and the boxes of the next one. */
-export function ExerciseLog({ exerciseId, done, timed, formRef }: Props) {
+export function ExerciseLog({ exerciseId, done, timed, formRef, change }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
-  const save = useSave();
   const texts = useWorkoutTexts();
   const { status, data, reload } = useLastTime(exerciseId);
   const [editing, setEditing] = useState<number | null>(null);
@@ -58,9 +57,6 @@ export function ExerciseLog({ exerciseId, done, timed, formRef }: Props) {
   const perSide = done?.perSide ?? chosen.perSide ?? last?.perSide ?? false;
   const unit = startingUnit(sets, last, preferredUnit);
   const edited = editing === null ? undefined : sets[editing];
-
-  const change = (edit: Parameters<typeof workoutsRepo.change>[0]) =>
-    save(() => workoutsRepo.change(edit));
 
   function togglePerSide() {
     setChosen((all) => ({ ...all, perSide: !perSide }));
@@ -115,6 +111,19 @@ export function ExerciseLog({ exerciseId, done, timed, formRef }: Props) {
         >
           <Ionicons name="information-circle-outline" size={24} color={colors.accent} />
         </Pressable>
+        <View style={styles.history}>
+          <LinkButton
+            icon="time-outline"
+            title={t('workout.history')}
+            onPress={() => {
+              Keyboard.dismiss();
+              router.navigate({
+                pathname: '/workout/exercise-history',
+                params: { exercise: exerciseId },
+              });
+            }}
+          />
+        </View>
       </View>
 
       {sets.length > 0 ? (
@@ -200,6 +209,7 @@ export function ExerciseLog({ exerciseId, done, timed, formRef }: Props) {
 const styles = StyleSheet.create({
   text: { fontSize: fontSizes.body },
   perSide: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  history: { flex: 1, alignItems: 'flex-end' },
   checkbox: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44 },
   sets: { borderRadius: radii.md, paddingHorizontal: spacing.md },
   set: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 },

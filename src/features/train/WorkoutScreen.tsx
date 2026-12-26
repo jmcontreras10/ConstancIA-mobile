@@ -1,6 +1,6 @@
 import { DrawerActions } from 'expo-router/react-navigation';
 import { useIsFocused, useNavigation, usePreventRemove, useRouter } from 'expo-router';
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Keyboard } from 'react-native';
 
@@ -8,15 +8,17 @@ import { Button } from '@/shared/components/Button';
 import { LoadError } from '@/shared/components/LoadError';
 import { Screen } from '@/shared/components/Screen';
 import { useToday } from '@/shared/dates/useToday';
-import { ExercisePicker } from '@/shared/exercises/ExercisePicker';
 import { useExercises } from '@/shared/exercises/useExercises';
+import { useSave } from '@/shared/repositories/useSave';
+import { workoutsRepo } from '@/shared/repositories/workoutsRepo';
 
-import { BackToTrain } from './BackToTrain';
+import { BackTo } from './BackTo';
 import { ExerciseLog } from './ExerciseLog';
 import type { SetFormHandle } from './SetForm';
 import { useWorkout } from './useWorkout';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { useWorkoutView } from './useWorkoutView';
+import { WorkoutPicker } from './WorkoutPicker';
 
 /**
  * The workout in progress. The picker is its main screen: each exercise opens from it and goes
@@ -33,6 +35,7 @@ export function WorkoutScreen() {
   const { exercise, filter, open, chooseAgain, chooseNext } = useWorkoutView();
   const { status, data: workout, reload } = useWorkout();
   const list = useExercises();
+  const save = useSave();
   const form = useRef<SetFormHandle>(null);
 
   const done = workout?.exercises.find(({ exerciseId }) => exerciseId === exercise);
@@ -40,18 +43,7 @@ export function WorkoutScreen() {
   // The phone's own way to go back does the same as the arrow.
   usePreventRemove(focused && Boolean(workout && exercise), toPicker);
 
-  const marks = useMemo(
-    () =>
-      Object.fromEntries(
-        (workout?.exercises ?? []).map(({ exerciseId, sets }) => [
-          exerciseId,
-          t('train.sets', { count: sets.length }),
-        ]),
-      ),
-    [workout, t],
-  );
-
-  if (status === 'ready' && !workout) return <BackToTrain />;
+  if (status === 'ready' && !workout) return <BackTo href="/train" />;
 
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/train'));
   const listed = list.exercises.find(({ id }) => id === exercise);
@@ -91,18 +83,7 @@ export function WorkoutScreen() {
         subtitle={day ?? undefined}
         backTitle={t('tabs.train')}
       >
-        <ExercisePicker
-          start={filter}
-          marks={marks}
-          onPick={({ id }, used) => open(id, used)}
-          onDetails={({ id }) => router.navigate({ pathname: '/exercises/[id]', params: { id } })}
-          onCreate={(name, group) =>
-            router.navigate({
-              pathname: '/exercises/form',
-              params: { name, ...(group && { group }) },
-            })
-          }
-        />
+        <WorkoutPicker workout={workout} start={filter} onPick={open} />
       </Screen>
     );
   }
@@ -131,6 +112,7 @@ export function WorkoutScreen() {
           done={done}
           timed={listed?.timed ?? false}
           formRef={form}
+          change={(edit) => save(() => workoutsRepo.change(edit))}
         />
       ) : null}
     </Screen>

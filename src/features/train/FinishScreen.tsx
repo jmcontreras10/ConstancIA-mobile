@@ -4,16 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/shared/components/Button';
-import { Field } from '@/shared/components/Field';
 import { LinkButton } from '@/shared/components/LinkButton';
 import { LoadError } from '@/shared/components/LoadError';
 import { Screen } from '@/shared/components/Screen';
-import { TextBox } from '@/shared/components/TextBox';
 import { useSave } from '@/shared/repositories/useSave';
 import { workoutsRepo } from '@/shared/repositories/workoutsRepo';
-import { workoutTextLimits } from '@/shared/types/workout';
 
-import { BackToTrain } from './BackToTrain';
+import { BackTo } from './BackTo';
+import { NameAndNote } from './NameAndNote';
 import { useDiscard } from './useDiscard';
 import { useWorkout } from './useWorkout';
 import { useWorkoutTexts } from './useWorkoutTexts';
@@ -27,16 +25,23 @@ export function FinishScreen() {
   const discard = useDiscard();
   const texts = useWorkoutTexts();
   const { status, data: workout, reload } = useWorkout();
-  const [name, setName] = useState('');
-  const [note, setNote] = useState('');
+  const [labels, setLabels] = useState({ name: '', note: '' });
+  // Once saved it is no longer in progress, and its summary comes next.
+  const [saving, setSaving] = useState(false);
 
   async function onFinish() {
+    if (!workout) return;
     const now = new Date();
-    await save(() => workoutsRepo.change((latest) => finishWorkout(latest, now, { name, note })));
+    setSaving(true);
+    const saved = await save(() =>
+      workoutsRepo.change((latest) => finishWorkout(latest, now, labels)),
+    );
+    if (saved) router.replace({ pathname: '/workout/summary', params: { id: workout._id } });
+    else setSaving(false);
   }
 
   const sets = workout ? countSets(workout) : 0;
-  if (status === 'ready' && sets === 0) return <BackToTrain />;
+  if (status === 'ready' && sets === 0) return saving ? null : <BackTo href="/train" />;
 
   return (
     <Screen
@@ -56,23 +61,7 @@ export function FinishScreen() {
       {status === 'error' ? <LoadError onRetry={() => void reload()} /> : null}
       {workout ? (
         <>
-          <Field label={t('workout.name')}>
-            <TextBox
-              accessibilityLabel={t('workout.name')}
-              value={name}
-              onChangeText={setName}
-              maxLength={workoutTextLimits.name}
-            />
-          </Field>
-          <Field label={t('workout.note')}>
-            <TextBox
-              multiline
-              accessibilityLabel={t('workout.note')}
-              value={note}
-              onChangeText={setNote}
-              maxLength={workoutTextLimits.note}
-            />
-          </Field>
+          <NameAndNote value={labels} onChange={setLabels} />
           <Button title={t('workout.save')} onPress={() => void onFinish()} />
           <View style={styles.discard}>
             <LinkButton destructive title={t('train.discard')} onPress={discard} />
