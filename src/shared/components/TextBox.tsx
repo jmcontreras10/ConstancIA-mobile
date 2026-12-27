@@ -91,17 +91,19 @@ function KeyboardBar({ id, onDone }: { id: string; onDone?: () => void }) {
   const { colors } = useTheme();
 
   return (
-    <InputAccessoryView nativeID={id} backgroundColor={colors.surface}>
-      <View style={[styles.bar, { borderColor: colors.border }]}>
-        <LinkButton
-          title={t('date.done')}
-          onPress={() => {
-            Keyboard.dismiss();
-            onDone?.();
-          }}
-        />
-      </View>
-    </InputAccessoryView>
+    <View style={styles.leftover}>
+      <InputAccessoryView nativeID={id} backgroundColor={colors.surface}>
+        <View style={[styles.bar, { borderColor: colors.border }]}>
+          <LinkButton
+            title={t('date.done')}
+            onPress={() => {
+              Keyboard.dismiss();
+              onDone?.();
+            }}
+          />
+        </View>
+      </InputAccessoryView>
+    </View>
   );
 }
 
@@ -120,6 +122,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     borderTopWidth: StyleSheet.hairlineWidth,
   },
+  // iOS moves the bar to the keyboard, but leaves an empty box with its color where it was. It is
+  // hidden at first, and React Native shows it when the screen is opened again. No size, no box.
+  leftover: { position: 'absolute', width: 0, height: 0, overflow: 'hidden' },
   grow: { flex: 1 },
   multiline: { minHeight: 96, textAlignVertical: 'top' },
 });
