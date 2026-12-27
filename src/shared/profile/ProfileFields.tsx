@@ -30,6 +30,7 @@ export function ProfileFields({ form }: { form: ProfileForm }) {
         />
       </Field>
       <DateInput
+        yearFirst
         label={t('profile.dateOfBirth')}
         value={draft.dateOfBirth}
         onChange={(dateOfBirth) => edit({ dateOfBirth })}

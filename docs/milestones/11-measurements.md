@@ -25,13 +25,13 @@ Home has a This month group with a Measurements row. The user chooses what to me
 
 From the spec:
 
-- [ ] If I save a waist of 33 in, the database holds 33 and `in`, and opening the entry shows 33 in.
-- [ ] I can choose only waist and calf, and the form asks for just those two.
-- [ ] After logging both, the row is green, even though the list has more measurements.
-- [ ] Turning off calf and turning it on again brings back its history.
+- [x] If I save a waist of 33 in, the database holds 33 and `in`, and opening the entry shows 33 in.
+- [x] I can choose only waist and calf, and the form asks for just those two.
+- [x] After logging both, the row is green, even though the list has more measurements.
+- [x] Turning off calf and turning it on again brings back its history.
 
 Also:
 
-- [ ] With no measurement chosen, the row is hidden.
+- [x] With no measurement chosen, the row is hidden.
 
 Then stop and wait for the review. Do not start the next milestone.

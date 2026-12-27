@@ -24,7 +24,53 @@
       "expo-sqlite",
       "expo-font",
       "expo-asset",
-      "@react-native-community/datetimepicker",
+      [
+        "@react-native-community/datetimepicker",
+        {
+          "android": {
+            "datePicker": {
+              "colorAccent": {
+                "light": "#172554",
+                "dark": "#A9C1F5"
+              },
+              "windowBackground": {
+                "light": "#FFFFFF",
+                "dark": "#1C1C1F"
+              },
+              "textColorPrimary": {
+                "light": "#18181B",
+                "dark": "#FAFAFA"
+              },
+              "textColorSecondary": {
+                "light": "#55555E",
+                "dark": "#A9A9B2"
+              },
+              "textColorPrimaryInverse": {
+                "light": "#FFFFFF",
+                "dark": "#111C3D"
+              }
+            },
+            "timePicker": {
+              "background": {
+                "light": "#FFFFFF",
+                "dark": "#1C1C1F"
+              },
+              "headerBackground": {
+                "light": "#172554",
+                "dark": "#A9C1F5"
+              },
+              "numbersBackgroundColor": {
+                "light": "#F5F5F6",
+                "dark": "#101012"
+              },
+              "numbersSelectorColor": {
+                "light": "#172554",
+                "dark": "#A9C1F5"
+              }
+            }
+          }
+        }
+      ],
       "expo-file-system",
       [
         "expo-image-picker",
@@ -32,6 +78,13 @@
           "cameraPermission": "ConstancIA uses the camera to take your progress photos. They stay inside the app.",
           "photosPermission": "ConstancIA uses the photos you choose as progress photos. They stay inside the app.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "./plugins/withAndroidAccent",
+        {
+          "light": "#172554",
+          "dark": "#A9C1F5"
         }
       ]
     ],

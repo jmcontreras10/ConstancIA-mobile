@@ -25,10 +25,10 @@ The Photos row in Home saves a front, side and back photo each month.
 
 From the spec:
 
-- [ ] If one of the three photos or one of the chosen measurements is missing, its row stays gray and shows how many are done.
+- [x] If one of the three photos or one of the chosen measurements is missing, its row stays gray and shows how many are done.
 
 Also:
 
-- [ ] The photos are still there after reopening the app.
+- [x] The photos are still there after reopening the app.
 
 Then stop and wait for the review. Do not start the next milestone.

@@ -5,6 +5,13 @@
   "build": {
     "production": {
       "autoIncrement": true
+    },
+    "apk": {
+      "autoIncrement": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
     }
   },
   "submit": {

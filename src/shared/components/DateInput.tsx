@@ -16,12 +16,14 @@ type Props = {
   startOn: LocalDay;
   /** A day that takes one tap, shown next to the field until it is the chosen one. */
   shortcut?: { title: string; day: LocalDay };
+  /** For a day many years away, such as a date of birth. */
+  yearFirst?: boolean;
   error?: string;
 };
 
 /** A day in local time. */
 export function DateInput(props: Props) {
-  const { label, value, onChange, min, max, startOn, shortcut, error } = props;
+  const { label, value, onChange, min, max, startOn, shortcut, yearFirst, error } = props;
   const { t } = useTranslation();
   const language = useLanguage();
 
@@ -35,6 +37,7 @@ export function DateInput(props: Props) {
       onChange={(date) => onChange(toLocalDay(date))}
       min={fromLocalDay(min)}
       max={fromLocalDay(max)}
+      yearFirst={yearFirst}
       error={error}
       beside={(close) =>
         shortcut && shortcut.day !== value ? (

@@ -33,6 +33,7 @@ type DrawingProps = {
 
 const axisWidth = 52;
 const goalLine = 2;
+const dotRadius = 4;
 
 /** The only code that uses the chart library. */
 function Drawing({ series, axis, goal, width, height, tickText }: DrawingProps) {
@@ -95,12 +96,16 @@ function Drawing({ series, axis, goal, width, height, tickText }: DrawingProps) 
       />
     );
   }
+  // In a card the days are so narrow that a dot on the last one would be cut.
+  const side = plain ? dotRadius : 0;
+  const step = slot - (2 * side) / series[0].values.length;
   return (
     <LineChart
       {...common}
       animateTogether
-      spacing={slot}
-      initialSpacing={slot / 2}
+      spacing={step}
+      initialSpacing={side + step / 2}
+      endSpacing={side}
       extrapolateMissingValues={false}
       dataSet={series.map(({ values, look, curved, marked }) => {
         // A single value has no line, so it needs its dot to be seen.
@@ -113,7 +118,7 @@ function Drawing({ series, axis, goal, width, height, tickText }: DrawingProps) 
           strokeDashArray: look === 'dashedLine' ? [6, 4] : undefined,
           hideDataPoints: !(look === 'dots' || marked || alone),
           // Smaller when there are many, so they do not hide the curve.
-          dataPointsRadius: look !== 'dots' ? 4 : values.length > 31 ? 1.5 : 2.5,
+          dataPointsRadius: look !== 'dots' ? dotRadius : values.length > 31 ? 1.5 : 2.5,
           dataPointsColor:
             colors[look === 'dots' ? 'faint' : look === 'line' ? 'accent' : 'textMuted'],
         };

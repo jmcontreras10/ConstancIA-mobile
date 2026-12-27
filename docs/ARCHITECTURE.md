@@ -97,6 +97,8 @@ src/
 - **Suggested values:** shown in gray inside the empty box, and accepted by saving. The first case is a new set, which suggests the last weight and reps.
 - **Drawers:** the ones that come from the bottom are the phone's own sheet (`formSheet`). The list of the workout is the side `Drawer` of Expo Router. Both open and close like in any other app.
 - **Keyboards:** on iOS, numbers use the phone's keyboard of numbers and signs, because the number pads have no key to close them. A tall box keeps the return key for new lines and has a Done button in a solid bar above the keyboard. That bar is React Native's `InputAccessoryView`, which is deprecated: check it before each Expo SDK upgrade.
+- **Android keyboard:** it covers the screen instead of resizing it, so `Screen` leaves room for it.
+- **Android dialogs:** the phone draws them, with our colors from `app.json`: the date and time pickers through their plugin, and the buttons of every dialog through `plugins/withAndroidAccent.js`. They repeat the ones of the theme file, so change both. Expo Go does not show them. The date and time pickers use the phone's language, not the app's.
 - **Charts:** only `features/progress/Chart.tsx` uses the chart library. The dates below a chart and what happens when it is tapped are ours, so a tap finds the nearest entry even when the bars are very thin.
 - **Light and dark:** both exist from the first milestone and follow the phone's setting. Every screen is reviewed in both.
 - **Spanish:** the app speaks to the user as "tú".
@@ -107,10 +109,10 @@ src/
 - **App ID:** `fit.constancia.app`, on both iOS and Android. It cannot change once the app is published in a store.
 - **Links:** they start with `constancia://`.
 - **Devices:** phones only, in portrait.
-- **Platforms:** each milestone is checked on iOS first. Android is checked later.
+- **Platforms:** each milestone is checked on iOS first. Android was checked in milestone 15.
 - **Development:** Expo Go, which opens the app without installing it.
 - **Everyday use on iOS:** the app installed from TestFlight, which works without the development server. Only internal testers, so there is no Apple review. Each build can be used for 90 days.
-- **Everyday use on Android:** Expo Go for now. How to install it is still pending.
+- **Everyday use on Android:** an APK file, sent directly to the person, who opens it and allows the install. It works without the development server and needs no Google account. Each update is a new file, installed over the old one, which keeps the data.
 - **Test data does not move.** What was logged in Expo Go does not pass to the installed app.
 - Each milestone is still reviewed in Expo Go, so use only libraries that work in it.
 
@@ -120,8 +122,17 @@ src/
 npx eas-cli@latest build --platform ios --profile production --auto-submit
 ```
 
+**A new APK for Android.** Expo builds it too, and gives a link to download it. It needs only the Expo account:
+
+```bash
+npx eas-cli@latest build --platform android --profile apk
+```
+
+For both:
+
 - `eas.json` has the configuration. Expo raises the build number by itself. The visible version is `version` in `app.json`.
 - The app declares that it uses no encryption of its own, which Apple asks for in every build. Review it if that changes, for example when there is a server.
+- Every APK must be signed with the same key, which Expo keeps. With another one, Android refuses the update, and removing the app first deletes its data.
 - Never commit signing files, Apple keys or an account name.
 
 ## 5. Tests
@@ -139,8 +150,4 @@ npx eas-cli@latest build --platform ios --profile production --auto-submit
 
 ## 7. Pending
 
-Each choice must be settled before the milestone in the last column starts.
-
-| # | Choice | Proposal | Blocks |
-|---|---|---|---|
-| – | How the app is installed on an Android phone. On iOS it is TestFlight | An APK file | 15 |
+Nothing is pending. A new choice goes here, with the milestone it blocks, until it is settled.
