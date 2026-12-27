@@ -303,6 +303,8 @@
     "saveSet": "Guardar serie",
     "saveChanges": "Guardar cambios",
     "deleteSet": "Borrar serie",
+    "deleteNumber": "Borrar la serie {{number}}",
+    "deleteTitle": "¿Borrar la serie {{number}}?",
     "weight": "Peso (opcional)",
     "noWeight": "Sin peso",
     "reps": "Reps",
@@ -343,6 +345,7 @@
     "chooseOther": "Elige un ejercicio distinto."
   },
   "superset": {
+    "deleteMessage": "Se borrará de todos los ejercicios del grupo. Para borrarla de uno solo, toca la serie y deja fuera ese ejercicio.",
     "two": "Biserie",
     "three": "Triserie",
     "more": "Superserie",

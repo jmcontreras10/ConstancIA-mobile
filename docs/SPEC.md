@@ -253,7 +253,7 @@ The date defaults to today, but an earlier day can be chosen to log something th
 - **The list of the workout** opens only from the picker, with a button at the top right that says how many exercises there are, such as "Workout · 2", or by swiping from the right edge. It is a side panel with every exercise and its number of sets. From it the user goes back to any exercise, removes one with its trash button, or finishes the workout.
 - **Reps or time in a free workout:** cardio and planks start with time, and the rest with reps. If the exercise was done before, it starts as it was the last time. It can be changed while it has no sets.
 - **Suggestions in gray:** the boxes show the values of the previous set. For the first one, they show those of the first set of the last time. Saving with a box empty accepts its suggestion. Typing 0 as the weight saves the set with no weight.
-- A saved set can be corrected or removed by tapping it. An exercise leaves the workout with its last set, and choosing one that is already there goes to it.
+- A saved set can be corrected by tapping it, and deleted with its trash button, after asking. An exercise leaves the workout with its last set, and choosing one that is already there goes to it.
 - The plan is the guide and the row is the record. The planned reps or time appear next to the boxes, and the user enters what was really done. If a set planned for 10 reps reaches failure at 7, 7 is saved.
 - Each exercise in a workout has a **Per side** checkbox. Checked means the weight is for one side, such as one dumbbell. Unchecked means it is the combined weight. The user decides, and the app shows the label next to the weight.
 - The checkbox is only a label: the app never doubles or changes the number.
@@ -270,7 +270,7 @@ The date defaults to today, but an earlier day can be chosen to log something th
   - Each exercise keeps its own history, suggestions, Per side, comment and load. The group only says that they were done together.
   - The options of each exercise are behind its "⋯" button: Per side, History, the comment, Replace, Skip and leaving it out.
   - An exercise can be left out of one set. If one has fewer planned sets than another, it is left out by itself once they are done, and it can be put back.
-  - Tapping a saved set corrects it for every exercise at once, or deletes it.
+  - Tapping a saved set corrects it for every exercise at once, and its trash button deletes it from all of them, after asking. To delete it from only one, that exercise is left out while correcting it.
   - **Finish superset** also saves what is written but not saved, only for the exercises where something was written.
 - Each exercise in a workout, planned or free, has an optional **comment**, written while logging its weights, such as "last set was hard".
 - While following the plan, the user can **add**, **skip** or **replace** an exercise, for example when the gym does not have the machine. This affects only today's workout. The plan does not change.

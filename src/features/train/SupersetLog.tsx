@@ -94,20 +94,21 @@ export function SupersetLog(props: Props) {
     return saved;
   }
 
-  async function save(entries: RoundEntry[]) {
+  async function save(entries: RoundEntry[], saveIn = round) {
     const id = members.find(({ done }) => done?.supersetId)?.done?.supersetId ?? randomUUID();
     const saved = await change((latest) =>
-      saveRound(latest, round, entries, new Date(), fromPlan ? undefined : id),
+      saveRound(latest, saveIn, entries, new Date(), fromPlan ? undefined : id),
     );
     if (saved) stopEditing();
     return saved;
   }
 
-  const removeRound = () =>
+  const removeRound = (removed: number) =>
     save(
       members.flatMap(({ done }) =>
         done ? { exerciseId: done.exerciseId, perSide: done.perSide, set: null } : [],
       ),
+      removed,
     );
 
   function stopEditing() {
@@ -190,7 +191,7 @@ export function SupersetLog(props: Props) {
             <LinkButton
               destructive
               title={t('workout.deleteSet')}
-              onPress={() => void removeRound()}
+              onPress={() => void removeRound(round)}
             />
           </View>
         ) : null}
@@ -207,6 +208,8 @@ export function SupersetLog(props: Props) {
         )}
         editing={editing}
         onOpen={openRound}
+        onDelete={(index) => void removeRound(rounds[index] ?? 0)}
+        deleteMessage={t('superset.deleteMessage')}
         render={(index) =>
           doneIn(index).map(({ name, text }) => (
             <View key={name}>

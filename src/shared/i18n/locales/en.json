@@ -303,6 +303,8 @@
     "saveSet": "Save set",
     "saveChanges": "Save changes",
     "deleteSet": "Delete set",
+    "deleteNumber": "Delete set {{number}}",
+    "deleteTitle": "Delete set {{number}}?",
     "weight": "Weight (optional)",
     "noWeight": "No weight",
     "reps": "Reps",
@@ -343,6 +345,7 @@
     "chooseOther": "Choose a different exercise."
   },
   "superset": {
+    "deleteMessage": "It will be deleted from every exercise of the group. To delete it from only one, tap the set and leave that exercise out.",
     "two": "Superset",
     "three": "Superset",
     "more": "Superset",

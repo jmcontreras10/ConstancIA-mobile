@@ -104,6 +104,7 @@ export function ExerciseLog(props: Props) {
         texts={sets.map((set) => texts.set(set, perSide))}
         editing={editing}
         onOpen={openSet}
+        onDelete={(index) => void onDelete(index)}
       />
 
       {edited && editing !== null ? (

@@ -1,4 +1,5 @@
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
+import { Alert } from 'react-native';
 
 import { finishWorkout } from '@/features/train/workout';
 import { addDays, toLocalDay } from '@/shared/dates/localDay';
@@ -252,6 +253,17 @@ test('groups exercises already logged in the workout in progress', async () => {
   await savedSet(2, 'Bench press 8 reps. Squat 8 reps');
   await press('Save set 3');
   await savedSet(3, 'Bench press 8 reps. Squat 8 reps');
+
+  // One saved by mistake is deleted from both, after asking.
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  await press('Save set 4');
+  await savedSet(4, 'Bench press 8 reps. Squat 8 reps');
+  await press('Delete set 1');
+  expect(alert).toHaveBeenCalledWith('Delete set 1?', superset.deleteMessage, expect.anything());
+  await act(async () => alert.mock.lastCall?.[2]?.[1]?.onPress?.());
+  alert.mockRestore();
+  await waitFor(() => expect(screen.queryByRole('button', { name: 'Set 4' })).toBeNull());
+  await savedSet(1, 'Bench press 8 reps. Squat 8 reps');
   const saved = (await workoutsRepo.inProgress())?.exercises ?? [];
   expect(saved.map(({ exerciseId, sets }) => [exerciseId, sets.length])).toEqual([
     ['bench-press', 3],
