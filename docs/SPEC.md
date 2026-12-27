@@ -265,10 +265,10 @@ The date defaults to today, but an earlier day can be chosen to log something th
   - The bar shows the exercises done out of the ones for today: the added ones count, and the skipped ones do not.
   - The reps or the time suggested in gray are the planned ones, and the weight comes from the previous set or the last time. For a range, the reps of the previous set are suggested if they are inside it, and otherwise its lowest number.
 - **Supersets are logged together.** Grouped exercises share one screen, with one row of boxes for each, and **Save set** saves one set of all of them at once.
-  - In a free workout, **Group with another exercise** is inside an exercise while it has no sets. It opens the picker, and more can be added until the first set is saved. When following a plan, the groups are the ones of the plan.
-  - Exercises of a free workout that already have sets can be grouped too, with **Group exercises** in the list of the workout, also from History once it is finished. Their sets are paired in order: the first with the first, and so on. **Ungroup** separates them, and no set is ever lost.
+  - In a free workout, **Group with another exercise** is inside an exercise while it has no sets. It opens the picker, and more can be added, or taken out, until the first set is saved. When following a plan, the groups are the ones of the plan.
+  - Exercises of a free workout that already have sets can be grouped too, with **Group exercises** in the list of the workout or **Group with another exercise** inside one of them, and also from History once it is finished. Their sets are paired in order: the first with the first, and so on. **Ungroup** separates them, and no set is ever lost.
   - Each exercise keeps its own history, suggestions, Per side, comment and load. The group only says that they were done together.
-  - The options of each exercise are behind its "⋯" button: Per side, History, the comment, Replace, Skip and leaving it out.
+  - The options of each exercise are behind its "⋯" button: reps or time, Per side, History, the comment, Replace, Skip and leaving it out.
   - An exercise can be left out of one set. If one has fewer planned sets than another, it is left out by itself once they are done, and it can be put back.
   - Tapping a saved set corrects it for every exercise at once, and its trash button deletes it from all of them, after asking. To delete it from only one, that exercise is left out while correcting it.
   - **Finish superset** also saves what is written but not saved, only for the exercises where something was written.
@@ -319,7 +319,7 @@ A single list of every workout, from newest to oldest. Each one shows its plan s
 
 A workout that followed a plan shows, for each exercise, a table with every set: what the plan asked for and what was done. It also says which exercises replaced another one, which were added that day and which were not done.
 
-The exercises of a superset are shown together, under its name.
+The exercises of a superset are shown together, under its name. Here, each one is opened and corrected on its own.
 
 Opening a workout shows its exercises with their sets and comments, its load, its duration and its note. **Everything in it can be corrected:** the sets, comments, Per side, name, note and finish time. Exercises can be added or removed, and the whole workout can be deleted, after asking. A saved workout always has at least one set, so removing the last one offers to delete the workout.
 
@@ -516,7 +516,7 @@ A workout that follows the plan above. It points to the plan and its session, an
 - **An unfinished draft** leaves out what is missing, such as its name or its end date.
 - **An exercise appears once in each session,** so `exerciseId` is enough to match what was planned with what was done.
 - **A replacement remembers what it replaced:** the exercise done also stores `replacesExerciseId`. A skipped exercise is simply missing from the workout. Only while it is in progress, `skipped` keeps the ones marked as skipped, so they are still marked if the app is closed.
-- **A superset is a shared `supersetId`:** the exercises of a session that have the same one are done together. A workout that follows a plan reads it from there, and a free one stores it in its exercises. Each set logged in a superset also stores its `round`, because an exercise can be left out of one.
+- **A superset is a shared `supersetId`:** the exercises of a session that have the same one are done together. A workout that follows a plan reads it from there, and a free one stores it in its exercises. Each set logged in a superset also stores its `round`, because an exercise can be left out of one. A set without it, such as one logged before grouping, goes after the previous one.
 - **Start and finish times:** a workout stores `startedAt` and `finishedAt`, the exact date and time of each, in UTC. The duration in minutes is calculated from them. A workout logged for an earlier day leaves both out, because the real times are not known. While a workout is in progress, it also stores `lastSetAt`, the time its last set was saved.
 - **Identifiers** are generated on the phone and are unique (UUID). They are shortened in the examples. Starter exercises have a fixed one instead, such as `dumbbell-row`, which never changes.
 - **Dates** are `YYYY-MM-DD` text using the local day, so a late-night entry does not move to another day.

@@ -14,6 +14,7 @@ Two or more exercises can be grouped, in a plan or in a free workout, and each s
 - Group exercises in a free workout before their first set, or after logging them, also from History.
 - Log a set of every exercise of the group with one button, and correct or delete it.
 - Leave an exercise out of a set.
+- Add a trash button to every saved set, in a superset or not.
 - Show the groups in the plan, in the list of the workout and in the history.
 
 ## Review on the phone

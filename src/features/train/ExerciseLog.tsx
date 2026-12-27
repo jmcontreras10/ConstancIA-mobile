@@ -126,11 +126,6 @@ export function ExerciseLog(props: Props) {
         >
           <View style={styles.actions}>
             <LinkButton title={t('train.cancel')} onPress={() => setEditing(null)} />
-            <LinkButton
-              destructive
-              title={t('workout.deleteSet')}
-              onPress={() => void onDelete(editing)}
-            />
           </View>
         </SetForm>
       ) : (
@@ -169,5 +164,5 @@ export function ExerciseLog(props: Props) {
 }
 
 const styles = StyleSheet.create({
-  actions: { flexDirection: 'row', justifyContent: 'space-between' },
+  actions: { flexDirection: 'row', justifyContent: 'flex-start' },
 });

@@ -120,6 +120,14 @@ test('groups exercises already logged, and separates them again', () => {
     row: [{ reps: 12 }, { reps: 11 }],
     plank: [{ reps: 1 }],
   });
+  // The row was left out of the second one. With another exercise, its sets start again in order.
+  const again = groupDone(more, ['row', 'plank'], 'y');
+  expect(roundsOf(again.exercises.filter(({ exerciseId }) => exerciseId === 'row'))).toEqual([
+    1, 2,
+  ]);
+  // Adding one to the same group keeps the place of its sets.
+  const three = groupDone(more, ['bench', 'row', 'plank'], 'y');
+  expect(setsOf(three).row?.map(({ round }) => round)).toEqual([1, 3]);
   // One saved outside of it never shares a round with another.
   const alone = { ...more.exercises[1]!, sets: [...more.exercises[1]!.sets, { reps: 7 }] };
   expect(roundsOf([alone])).toEqual([1, 3, 4]);

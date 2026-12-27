@@ -131,8 +131,10 @@ test('logs a superset of the plan, with one left out of a set', async () => {
   await type(weight('Squat'), '70');
   await press(workout.saveChanges);
   await savedSet(2, 'Bench press 60 kg × 10. Squat 70 kg × 6');
-  await press('Set 3');
-  await press(workout.deleteSet);
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  await press('Delete set 3');
+  await act(async () => alert.mock.lastCall?.[2]?.[1]?.onPress?.());
+  alert.mockRestore();
   await waitFor(() => expect(screen.queryByRole('button', { name: 'Set 3' })).toBeNull());
 
   // The squat has its two sets, so only the other one is asked for.
