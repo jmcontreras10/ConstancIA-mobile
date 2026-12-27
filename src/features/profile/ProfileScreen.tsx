@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/shared/components/Button';
@@ -27,6 +28,7 @@ export function ProfileScreen() {
 function ProfileSettings({ profile }: { profile: Profile }) {
   const { t } = useTranslation();
   const form = useProfileForm(profile);
+  const router = useRouter();
   const save = useSave();
   const { preferredUnits } = profile;
 
@@ -53,6 +55,13 @@ function ProfileSettings({ profile }: { profile: Profile }) {
           options={units.length}
           selected={preferredUnits.length}
           onSelect={(length) => void update({ preferredUnits: { ...preferredUnits, length } })}
+        />
+      </Field>
+      <Field label={t('measurements.title')}>
+        <Button
+          secondary
+          title={t('measurements.choose')}
+          onPress={() => router.navigate('/measurements/choose')}
         />
       </Field>
     </>

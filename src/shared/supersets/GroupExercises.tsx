@@ -1,13 +1,13 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { type ComponentProps, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import { Button } from '@/shared/components/Button';
+import { CheckboxList } from '@/shared/components/CheckboxList';
 import { LoadError } from '@/shared/components/LoadError';
 import { Screen } from '@/shared/components/Screen';
 import { useExercises } from '@/shared/exercises/useExercises';
-import { fontSizes, radii, spacing } from '@/shared/theme/theme';
+import { fontSizes } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
 import { useSupersetName } from './useSupersetName';
@@ -34,11 +34,6 @@ export function GroupExercises<T extends { exerciseId: string; supersetId?: stri
   const { exercises: listed } = useExercises();
   const [chosen, setChosen] = useState(start);
 
-  const toggle = (exerciseId: string) =>
-    setChosen((all) =>
-      all.includes(exerciseId) ? all.filter((each) => each !== exerciseId) : [...all, exerciseId],
-    );
-
   return (
     <Screen
       title={t('superset.group')}
@@ -55,59 +50,23 @@ export function GroupExercises<T extends { exerciseId: string; supersetId?: stri
     >
       {onRetry ? <LoadError onRetry={onRetry} /> : null}
       <Text style={[styles.text, { color: colors.textMuted }]}>{t('superset.choose')}</Text>
-      <View style={[styles.list, { backgroundColor: colors.surface }]}>
-        {exercises.map((exercise, index) => {
+      <CheckboxList
+        items={exercises.map((exercise) => {
           const { exerciseId, supersetId } = exercise;
-          const checked = chosen.includes(exerciseId);
-          const name = listed.find((each) => each.id === exerciseId)?.name ?? '';
           const size = exercises.filter((each) => each.supersetId === supersetId).length;
-          const details = [describe(exercise), supersetId && supersetName(size)]
-            .filter(Boolean)
-            .join(' · ');
-          return (
-            <Pressable
-              key={exerciseId}
-              accessibilityRole="checkbox"
-              accessibilityLabel={name}
-              accessibilityValue={{ text: details }}
-              accessibilityState={{ checked }}
-              onPress={() => toggle(exerciseId)}
-              style={({ pressed }) => [
-                styles.row,
-                index > 0 && [styles.divider, { borderColor: colors.border }],
-                pressed && styles.pressed,
-              ]}
-            >
-              <Ionicons
-                name={checked ? 'checkbox' : 'square-outline'}
-                size={24}
-                color={checked ? colors.accent : colors.textMuted}
-              />
-              <View style={styles.texts}>
-                <Text style={[styles.name, { color: colors.text }]}>{name}</Text>
-                <Text style={[styles.small, { color: colors.textMuted }]}>{details}</Text>
-              </View>
-            </Pressable>
-          );
+          return {
+            id: exerciseId,
+            name: listed.find((each) => each.id === exerciseId)?.name ?? '',
+            details: [describe(exercise), supersetId && supersetName(size)]
+              .filter(Boolean)
+              .join(' · '),
+          };
         })}
-      </View>
+        chosen={chosen}
+        onChange={setChosen}
+      />
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({
-  text: { fontSize: fontSizes.body },
-  small: { fontSize: fontSizes.small },
-  list: { borderRadius: radii.md, paddingHorizontal: spacing.md },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    minHeight: 64,
-    paddingVertical: spacing.sm,
-  },
-  divider: { borderTopWidth: StyleSheet.hairlineWidth },
-  pressed: { opacity: 0.6 },
-  texts: { flex: 1, gap: spacing.xs },
-  name: { fontSize: fontSizes.body, fontWeight: '600' },
-});
+const styles = StyleSheet.create({ text: { fontSize: fontSizes.body } });

@@ -716,11 +716,13 @@ The user decides which measurements to track. The app offers a list and never re
 - The list appears the first time the Measurements row is opened, not in onboarding.
 - The choice can be changed at any time, from the form or from Profile.
 - Turning a measurement off hides it from the form and from Progress. Its saved values are kept and return if it is turned on again.
-- The row turns green when every chosen measurement has been logged that month. With none chosen, the row is hidden.
+- The row turns green when every chosen measurement has been logged that month, on one day or on several. Until then it says how many are done, such as "2 of 5". With none chosen, the row is hidden, and Profile brings it back.
 
 ### 13.3 Measuring
 
-- **Side:** biceps, forearm, thigh and calf are measured on the right side by default. The user can switch sides or log both.
+- **Side:** biceps, forearm, thigh and calf always show two boxes, right and left. Either one is enough for the measurement to count as logged.
+- **Only some:** the form can be saved with some boxes empty, and the rest added later. Emptying a box that had a value removes it from that day.
+- **Limits,** to catch typing mistakes: from 10 to 250 cm or the same in inches.
 - **Help:** each measurement shows where to place the tape.
 - **Reminder in the form:** measure in the morning, before eating or training, always at the same point.
 

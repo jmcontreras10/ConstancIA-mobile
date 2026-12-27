@@ -52,6 +52,61 @@
       "steps": "Escribe un número entero de {{min}} a {{max}}."
     }
   },
+  "measurements": {
+    "name": "Medidas",
+    "title": "Medidas corporales",
+    "month": "Este mes",
+    "pending": "Elige cuáles",
+    "progress": "{{count}} de {{total}}",
+    "choose": "Elegir medidas",
+    "chooseHint": "Las que quieres seguir. Puedes cambiarlas cuando quieras y no se pierde nada de lo guardado.",
+    "noneHint": "Si no eliges ninguna, Medidas no aparece en Inicio. Puedes volver a activarla desde Perfil.",
+    "continue": "Continuar",
+    "change": "Cambiar qué mido",
+    "none": "No has elegido ninguna medida.",
+    "reminder": "Mídete en la mañana, antes de comer o entrenar, y siempre en el mismo punto.",
+    "removeHint": "Se borrarán de este día las casillas que vaciaste.",
+    "empty": "Escribe al menos una medida.",
+    "check": "Revisa las medidas marcadas en rojo.",
+    "error": "Escribe un número de {{min}} a {{max}} {{unit}}.",
+    "sides": {
+      "right": "Derecho",
+      "left": "Izquierdo"
+    },
+    "types": {
+      "neck": "Cuello",
+      "shoulders": "Hombros",
+      "chest": "Pecho",
+      "biceps": "Bíceps",
+      "forearm": "Antebrazo",
+      "waist": "Cintura",
+      "hips": "Cadera",
+      "thigh": "Muslo",
+      "calf": "Pantorrilla"
+    },
+    "where": {
+      "neck": "En el punto más ancho, debajo de la nuez",
+      "shoulders": "En el punto más ancho, alrededor de ambos hombros",
+      "chest": "A la altura de los pezones",
+      "biceps": "En el punto más ancho, con el brazo flexionado",
+      "forearm": "En el punto más ancho, con el brazo relajado",
+      "waist": "A la altura del ombligo",
+      "hips": "En el punto más ancho de los glúteos",
+      "thigh": "A medio camino entre el pliegue de la cadera y la rótula",
+      "calf": "En el punto más ancho"
+    },
+    "shows": {
+      "neck": "Tamaño del torso",
+      "shoulders": "Tamaño del torso",
+      "chest": "Pecho y espalda",
+      "biceps": "Músculo del brazo",
+      "forearm": "Músculo del brazo",
+      "waist": "Grasa en el abdomen",
+      "hips": "Glúteos y grasa",
+      "thigh": "Músculo de la pierna",
+      "calf": "Músculo de la pierna"
+    }
+  },
   "summary": {
     "title": "Resumen",
     "period": "Periodo",

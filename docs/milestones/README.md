@@ -27,7 +27,7 @@ Every screen is reviewed in light and dark. Technical choices that are still pen
 | 9 | [Plan goals and changes](09-plan-goals-and-changes.md) | 6.1, 6.5, 12.2 | 4, 8 | Approved |
 | 10 | [Planned workout](10-planned-workout.md) | 7 | 7, 9 | Approved |
 | 10b | [Supersets](10b-supersets.md) | 6.4, 7.2, 7.4, 9.4 | 10 | Approved |
-| 11 | [Body measurements](11-measurements.md) | 5.2, 13 | 3 | To do |
+| 11 | [Body measurements](11-measurements.md) | 5.2, 13 | 3 | In review |
 | 12 | [Progress photos](12-progress-photos.md) | 5.2, 9.4 | 11 | To do |
 | 13 | [Progress: body and habits](13-progress-body-and-habits.md) | 8.1, 8.3 | 4, 9, 12 | To do |
 | 14 | [Progress: training](14-progress-training.md) | 7.3, 8.2 | 10, 13 | To do |

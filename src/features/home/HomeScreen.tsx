@@ -11,6 +11,7 @@ import { useTheme } from '@/shared/theme/useTheme';
 
 import { ChecklistRow } from './ChecklistRow';
 import { logItems } from './dailyLog';
+import { MonthSection } from './MonthSection';
 import { SummarySection } from './SummarySection';
 import { useDayLog } from './useDayLog';
 
@@ -22,6 +23,7 @@ export function HomeScreen() {
     <Screen title={t('tabs.home')}>
       {/* A new day starts from scratch, so it never shows values of the day before. */}
       <Checklist key={today} day={today} />
+      <MonthSection today={today} />
       <SummarySection today={today} />
     </Screen>
   );

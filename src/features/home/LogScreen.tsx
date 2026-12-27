@@ -1,59 +1,24 @@
-import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Alert } from 'react-native';
 
-import { DateInput } from '@/shared/components/DateInput';
 import { LoadError } from '@/shared/components/LoadError';
-import { Screen } from '@/shared/components/Screen';
-import { addDays, formatLocalDay, type LocalDay, toLocalDay } from '@/shared/dates/localDay';
-import { useToday } from '@/shared/dates/useToday';
-import { useLanguage } from '@/shared/i18n';
-import { oldestLogDay } from '@/shared/types/dailyLog';
+import type { LocalDay } from '@/shared/dates/localDay';
 
 import { type LogItem, logItems } from './dailyLog';
+import { DayScreen } from './DayScreen';
 import { LogForm } from './LogForm';
 import { useLogFormData } from './useDayLog';
 
 export function LogScreen() {
+  const { t } = useTranslation();
   const { item } = useLocalSearchParams<{ item: string }>();
   const known = logItems.find((name) => name === item);
 
-  return known ? <LogDay item={known} /> : <Redirect href="/" />;
-}
-
-function LogDay({ item }: { item: LogItem }) {
-  const { t } = useTranslation();
-  const language = useLanguage();
-  const router = useRouter();
-  const today = useToday();
-  // It stays on the day it was opened, even after midnight.
-  const [day, setDay] = useState(() => toLocalDay(new Date()));
-
-  const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
-
-  function onSaved(removed: boolean) {
-    if (day !== toLocalDay(new Date())) {
-      const date = formatLocalDay(day, language);
-      Alert.alert(t(`log.${item}.name`), t(removed ? 'log.removedDay' : 'log.savedDay', { date }));
-    }
-    close();
-  }
-
+  if (!known) return <Redirect href="/" />;
   return (
-    <Screen title={t(`log.${item}.name`)} onBack={close}>
-      <DateInput
-        label={t('log.date')}
-        value={day}
-        onChange={setDay}
-        min={oldestLogDay}
-        max={today}
-        startOn={today}
-        shortcut={{ title: t('log.yesterday'), day: addDays(today, -1) }}
-      />
-      {/* Each day has its own form, so nothing typed for one ends up in another. */}
-      <DayEntry key={day} item={item} day={day} onSaved={onSaved} />
-    </Screen>
+    <DayScreen title={t(`log.${known}.name`)}>
+      {(day, onSaved) => <DayEntry item={known} day={day} onSaved={onSaved} />}
+    </DayScreen>
   );
 }
 
