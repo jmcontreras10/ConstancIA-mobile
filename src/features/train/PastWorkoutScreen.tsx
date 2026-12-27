@@ -13,6 +13,7 @@ import { BackTo } from '@/shared/components/BackTo';
 import { DoneExercises } from './DoneExercises';
 import { PlannedExercises } from './PlannedExercises';
 import { sessionItems } from './session';
+import { ungroupDone } from './superset';
 import { useCorrection } from './useCorrection';
 import { useSessions } from './useSessions';
 import { useFinishedWorkout } from './useWorkout';
@@ -68,6 +69,8 @@ export function PastWorkoutScreen() {
               describe={texts.allSets}
               onOpen={(exercise) => openExercise({ exercise })}
               onRemove={remove}
+              onGroup={() => router.navigate({ pathname: '/history/[id]/group', params: { id } })}
+              onUngroup={(group) => void correct((latest) => ungroupDone(latest, group))}
             />
           )}
           <View style={styles.actions}>

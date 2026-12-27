@@ -291,11 +291,16 @@ export function WorkoutScreen() {
         ) : null
       }
     >
-      {!session && !done ? (
+      {!session && (!done || count > 1) ? (
         <LinkButton
           icon="link"
           title={t('superset.groupWith')}
-          onPress={() => view.pickMember([{ exerciseId: exercise }])}
+          // With sets, it can join the others that have them.
+          onPress={() =>
+            done
+              ? router.navigate({ pathname: '/workout/group', params: { exercise } })
+              : view.pickMember([{ exerciseId: exercise }])
+          }
         />
       ) : null}
       <ExerciseLog

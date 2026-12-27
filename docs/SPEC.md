@@ -266,6 +266,7 @@ The date defaults to today, but an earlier day can be chosen to log something th
   - The reps or the time suggested in gray are the planned ones, and the weight comes from the previous set or the last time. For a range, the reps of the previous set are suggested if they are inside it, and otherwise its lowest number.
 - **Supersets are logged together.** Grouped exercises share one screen, with one row of boxes for each, and **Save set** saves one set of all of them at once.
   - In a free workout, **Group with another exercise** is inside an exercise while it has no sets. It opens the picker, and more can be added until the first set is saved. When following a plan, the groups are the ones of the plan.
+  - Exercises of a free workout that already have sets can be grouped too, with **Group exercises** in the list of the workout, also from History once it is finished. Their sets are paired in order: the first with the first, and so on. **Ungroup** separates them, and no set is ever lost.
   - Each exercise keeps its own history, suggestions, Per side, comment and load. The group only says that they were done together.
   - The options of each exercise are behind its "⋯" button: Per side, History, the comment, Replace, Skip and leaving it out.
   - An exercise can be left out of one set. If one has fewer planned sets than another, it is left out by itself once they are done, and it can be put back.
@@ -342,6 +343,7 @@ Opening a workout shows its exercises with their sets and comments, its load, it
 - [ ] If the app is closed mid-workout, the logged sets are kept.
 - [ ] In a planned and in a free workout, one tap saves a set of every exercise of a superset, each with its own weight and reps.
 - [ ] Each exercise of a superset appears in its own history, and the workout shows them together.
+- [ ] Exercises already logged in a free workout, in progress or finished, can be grouped and separated without losing a set.
 
 ## 8. Progress
 

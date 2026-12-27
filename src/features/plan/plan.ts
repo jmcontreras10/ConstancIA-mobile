@@ -1,6 +1,6 @@
 import { addDays, type LocalDay } from '@/shared/dates/localDay';
 import type { Closing } from '@/shared/repositories/plansRepo';
-import { ungroupSingles } from '@/shared/supersets/supersets';
+import { groupTogether, separate, ungroupSingles } from '@/shared/supersets/supersets';
 import type {
   LockedPlan,
   Plan,
@@ -98,23 +98,15 @@ export const groupExercises = (
   exerciseIds: string[],
   supersetId: string,
 ) =>
-  editSession(plan, sessionId, (session) => {
-    const isChosen = ({ exerciseId }: PlanExercise) => exerciseIds.includes(exerciseId);
-    const chosen = session.exercises
-      .filter(isChosen)
-      .map((exercise) => ({ ...exercise, supersetId }));
-    const exercises = session.exercises.flatMap((exercise) =>
-      exercise.exerciseId === chosen[0]?.exerciseId ? chosen : isChosen(exercise) ? [] : [exercise],
-    );
-    return { ...session, exercises: ungroupSingles(exercises) };
-  });
+  editSession(plan, sessionId, (session) => ({
+    ...session,
+    exercises: groupTogether(session.exercises, exerciseIds, supersetId),
+  }));
 
 export const ungroup = (plan: PlanDraft, sessionId: string, supersetId: string) =>
   editSession(plan, sessionId, (session) => ({
     ...session,
-    exercises: session.exercises.map((exercise) =>
-      exercise.supersetId === supersetId ? { ...exercise, supersetId: undefined } : exercise,
-    ),
+    exercises: separate(session.exercises, supersetId),
   }));
 
 export const endsBeforeStart = (start: LocalDay, end: LocalDay | undefined) =>

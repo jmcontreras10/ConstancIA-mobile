@@ -1,5 +1,6 @@
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 
+import { finishWorkout } from '@/features/train/workout';
 import { addDays, toLocalDay } from '@/shared/dates/localDay';
 import { i18n, resources } from '@/shared/i18n';
 import { getDatabase } from '@/shared/repositories/database';
@@ -224,4 +225,55 @@ test('groups exercises in a free workout', async () => {
   const saved = (await workoutsRepo.inProgress())?.exercises ?? [];
   expect(saved[0]?.supersetId).toBeTruthy();
   expect(saved[1]?.supersetId).toBe(saved[0]?.supersetId);
+});
+
+async function logged(exerciseIds: string[]) {
+  await workoutsRepo.start(today);
+  await workoutsRepo.change((latest) => ({
+    ...latest,
+    exercises: exerciseIds.map((exerciseId) => ({
+      exerciseId,
+      perSide: false,
+      sets: [{ reps: 10 }, { reps: 8 }],
+    })),
+  }));
+}
+const check = async (name: string) =>
+  fireEvent.press(await screen.findByRole('checkbox', { name }));
+
+test('groups exercises already logged in the workout in progress', async () => {
+  await logged(['bench-press', 'squat', 'plank']);
+  await open('/workout?exercise=squat');
+  // The one it was opened from is already chosen.
+  await press(superset.groupWith);
+  await check('Bench press');
+  await press('Group 2 exercises');
+  await header(superset.two);
+  await savedSet(2, 'Bench press 8 reps. Squat 8 reps');
+  await press('Save set 3');
+  await savedSet(3, 'Bench press 8 reps. Squat 8 reps');
+  const saved = (await workoutsRepo.inProgress())?.exercises ?? [];
+  expect(saved.map(({ exerciseId, sets }) => [exerciseId, sets.length])).toEqual([
+    ['bench-press', 3],
+    ['squat', 3],
+    ['plank', 2],
+  ]);
+});
+
+test('groups and separates the exercises of a finished workout', async () => {
+  await logged(['bench-press', 'squat']);
+  const { _id } = (await workoutsRepo.inProgress())!;
+  await workoutsRepo.change((latest) => finishWorkout(latest, new Date()));
+  await open(`/history/${_id}`);
+  await press(superset.group);
+  await check('Bench press');
+  await check('Squat');
+  await press('Group 2 exercises');
+  await press(superset.ungroup);
+  await waitFor(() => expect(screen.queryByText(superset.two)).toBeNull());
+  const [saved] = await workoutsRepo.finished();
+  expect(saved?.exercises.map(({ sets }) => sets)).toEqual([
+    [{ reps: 10 }, { reps: 8 }],
+    [{ reps: 10 }, { reps: 8 }],
+  ]);
 });

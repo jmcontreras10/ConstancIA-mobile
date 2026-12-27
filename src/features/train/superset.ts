@@ -1,3 +1,4 @@
+import { groupTogether, separate } from '@/shared/supersets/supersets';
 import type { Workout, WorkoutExercise, WorkoutSet } from '@/shared/types/workout';
 
 import type { SessionItem } from './session';
@@ -43,8 +44,11 @@ export function plannedSupersetOf(items: SessionItem[], item: SessionItem): Memb
 }
 
 /** Its sets, each one with its place in the superset. */
-const withRounds = (sets: WorkoutSet[]) =>
-  sets.map((set, index) => ({ ...set, round: set.round ?? index + 1 }));
+function withRounds(sets: WorkoutSet[]) {
+  let last = 0;
+  // One saved outside of the superset goes after the one before it.
+  return sets.map((set) => ({ ...set, round: (last = set.round ?? last + 1) }));
+}
 
 /** The rounds that have a set of any of these exercises, in order. */
 export function roundsOf(exercises: WorkoutExercise[]): number[] {
@@ -55,6 +59,27 @@ export function roundsOf(exercises: WorkoutExercise[]): number[] {
 /** Where the set of a round is in an exercise. -1 if it was left out of it. */
 export const indexIn = (exercise: WorkoutExercise | undefined, round: number) =>
   withRounds(exercise?.sets ?? []).findIndex((set) => set.round === round);
+
+/** An exercise that is done alone has no rounds. */
+const clearRounds = (exercises: WorkoutExercise[]) =>
+  exercises.map((each) =>
+    each.supersetId ? each : { ...each, sets: each.sets.map(({ round: _, ...set }) => set) },
+  );
+
+/** Groups exercises that already have sets. The first set of each one goes with the first ones. */
+export const groupDone = (
+  workout: Workout,
+  exerciseIds: string[],
+  supersetId: string,
+): Workout => ({
+  ...workout,
+  exercises: clearRounds(groupTogether(workout.exercises, exerciseIds, supersetId)),
+});
+
+export const ungroupDone = (workout: Workout, supersetId: string): Workout => ({
+  ...workout,
+  exercises: clearRounds(separate(workout.exercises, supersetId)),
+});
 
 /** What was done of an exercise in a round. Null takes it out of it. */
 export type RoundEntry = Pick<WorkoutExercise, 'exerciseId' | 'perSide' | 'replacesExerciseId'> & {

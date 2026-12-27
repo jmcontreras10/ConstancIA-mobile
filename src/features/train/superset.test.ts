@@ -3,12 +3,14 @@ import type { Workout, WorkoutExercise } from '@/shared/types/workout';
 
 import type { SessionItem } from './session';
 import {
+  groupDone,
   indexIn,
   plannedSupersetOf,
   readMembers,
   roundsOf,
   saveRound,
   supersetOf,
+  ungroupDone,
   writeMembers,
 } from './superset';
 import { removeSet, replaceSet } from './workout';
@@ -91,6 +93,36 @@ test('sets saved outside of the superset have a place in it too', () => {
     round: 2,
   });
   expect(roundsOf(removeSet(joined, 'bench', 0).exercises)).toEqual([2, 3]);
+});
+
+test('groups exercises already logged, and separates them again', () => {
+  const logged = (exerciseId: string, ...reps: number[]): WorkoutExercise => ({
+    exerciseId,
+    perSide: false,
+    sets: reps.map((each) => ({ reps: each })),
+  });
+  const before = {
+    ...empty,
+    exercises: [logged('bench', 10, 9), logged('plank', 1), logged('row', 12)],
+  };
+  const grouped = groupDone(before, ['row', 'bench'], 'x');
+  expect(grouped.exercises.map(({ exerciseId }) => exerciseId)).toEqual(['bench', 'row', 'plank']);
+  expect(supersetOf(grouped, 'row')).toHaveLength(2);
+  expect(roundsOf(grouped.exercises.slice(0, 2))).toEqual([1, 2]);
+
+  // The next set goes after the longest one, and nothing is lost when separating them.
+  const more = saveRound(grouped, 3, [entry('row', 11)], now, 'x');
+  expect(setsOf(more).row?.map(({ round }) => round)).toEqual([1, 3]);
+  const apart = ungroupDone(more, 'x');
+  expect(supersetOf(apart, 'row')).toEqual([]);
+  expect(setsOf(apart)).toEqual({
+    bench: [{ reps: 10 }, { reps: 9 }],
+    row: [{ reps: 12 }, { reps: 11 }],
+    plank: [{ reps: 1 }],
+  });
+  // One saved outside of it never shares a round with another.
+  const alone = { ...more.exercises[1]!, sets: [...more.exercises[1]!.sets, { reps: 7 }] };
+  expect(roundsOf([alone])).toEqual([1, 3, 4]);
 });
 
 test('keeps the members in the address, with what they replace', () => {

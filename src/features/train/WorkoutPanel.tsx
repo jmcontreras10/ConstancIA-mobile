@@ -12,7 +12,7 @@ import { useTheme } from '@/shared/theme/useTheme';
 import type { Workout } from '@/shared/types/workout';
 
 import { DoneExercises } from './DoneExercises';
-import { supersetOf } from './superset';
+import { supersetOf, ungroupDone } from './superset';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { useWorkoutViewFromPanel } from './useWorkoutView';
 import { countSets, removeExercise } from './workout';
@@ -68,6 +68,13 @@ export function WorkoutPanel({ workout, onClose }: Props) {
             onClose();
           }}
           onRemove={(id) => void remove(id)}
+          onGroup={() => {
+            onClose();
+            router.navigate('/workout/group');
+          }}
+          onUngroup={(id) =>
+            void save(() => workoutsRepo.change((latest) => ungroupDone(latest, id)))
+          }
         />
       </ScrollView>
       <View style={[styles.footer, { borderColor: colors.border }]}>

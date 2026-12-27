@@ -8,6 +8,27 @@ export function ungroupSingles<T extends { supersetId?: string }>(exercises: T[]
   );
 }
 
+type Grouped = { exerciseId: string; supersetId?: string };
+
+/** Groups exercises to do them together. They move to the place of the first one. */
+export function groupTogether<T extends Grouped>(
+  exercises: T[],
+  exerciseIds: string[],
+  supersetId: string,
+): T[] {
+  const isChosen = ({ exerciseId }: T) => exerciseIds.includes(exerciseId);
+  const chosen = exercises.filter(isChosen).map((exercise) => ({ ...exercise, supersetId }));
+  const grouped = exercises.flatMap((exercise) =>
+    exercise.exerciseId === chosen[0]?.exerciseId ? chosen : isChosen(exercise) ? [] : [exercise],
+  );
+  return ungroupSingles(grouped);
+}
+
+export const separate = <T extends Grouped>(exercises: T[], supersetId: string): T[] =>
+  exercises.map((each) =>
+    each.supersetId === supersetId ? { ...each, supersetId: undefined } : each,
+  );
+
 /** Exercises next to each other in a superset, or a single one without an id. */
 export type Block<T> = { supersetId?: string; items: T[] };
 
