@@ -241,8 +241,8 @@ test('a saved set can be corrected and deleted', async () => {
   await press(workout.saveChanges);
   await savedSet(1, '60 kg × 6');
 
-  await press('Set 1');
-  await press(workout.deleteSet);
+  await press('Delete set 1');
+  await answer(workout.deleteSet);
   await waitFor(() => expect(screen.queryByRole('button', { name: 'Set 1' })).toBeNull());
   expect((await workoutsRepo.inProgress())?.exercises).toEqual([]);
 });

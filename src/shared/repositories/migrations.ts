@@ -32,6 +32,11 @@ export const migrations: Migration[] = [
       CREATE UNIQUE INDEX nextPlan ON plans (json_extract(doc, '$.status') IN ('draft', 'scheduled'))
         WHERE json_extract(doc, '$.status') IN ('draft', 'scheduled');
     `),
+  (db) =>
+    db.execAsync(`
+      CREATE TABLE measurements (id TEXT PRIMARY KEY NOT NULL, doc TEXT NOT NULL);
+      CREATE UNIQUE INDEX measurementsByDate ON measurements (json_extract(doc, '$.date'));
+    `),
 ];
 
 /** The version is saved with each step, so a failed step is undone and tried again next time. */

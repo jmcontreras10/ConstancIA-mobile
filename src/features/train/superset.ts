@@ -60,21 +60,31 @@ export function roundsOf(exercises: WorkoutExercise[]): number[] {
 export const indexIn = (exercise: WorkoutExercise | undefined, round: number) =>
   withRounds(exercise?.sets ?? []).findIndex((set) => set.round === round);
 
+const withoutRounds = (exercise: WorkoutExercise): WorkoutExercise => ({
+  ...exercise,
+  sets: exercise.sets.map(({ round: _, ...set }) => set),
+});
+
 /** An exercise that is done alone has no rounds. */
 const clearRounds = (exercises: WorkoutExercise[]) =>
-  exercises.map((each) =>
-    each.supersetId ? each : { ...each, sets: each.sets.map(({ round: _, ...set }) => set) },
-  );
+  exercises.map((each) => (each.supersetId ? each : withoutRounds(each)));
 
-/** Groups exercises that already have sets. The first set of each one goes with the first ones. */
-export const groupDone = (
-  workout: Workout,
-  exerciseIds: string[],
-  supersetId: string,
-): Workout => ({
-  ...workout,
-  exercises: clearRounds(groupTogether(workout.exercises, exerciseIds, supersetId)),
-});
+/**
+ * Groups exercises that already have sets. The first set of each one goes with the first ones. Only
+ * those that were already done together keep their rounds.
+ */
+export function groupDone(workout: Workout, exerciseIds: string[], supersetId: string): Workout {
+  const chosen = workout.exercises.filter(({ exerciseId }) => exerciseIds.includes(exerciseId));
+  const together = (id: string | undefined) =>
+    id !== undefined && chosen.filter((each) => each.supersetId === id).length > 1;
+  const exercises = workout.exercises.map((each) =>
+    chosen.includes(each) && !together(each.supersetId) ? withoutRounds(each) : each,
+  );
+  return {
+    ...workout,
+    exercises: clearRounds(groupTogether(exercises, exerciseIds, supersetId)),
+  };
+}
 
 export const ungroupDone = (workout: Workout, supersetId: string): Workout => ({
   ...workout,

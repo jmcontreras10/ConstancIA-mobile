@@ -4,6 +4,7 @@ import { toLocalDay } from '@/shared/dates/localDay';
 import { languageCodes } from '@/shared/i18n/languages';
 import { convert } from '@/shared/quantity/quantity';
 
+import { measurementTypes } from './measurement';
 import { lengthSchema, units } from './quantity';
 
 export const oldestDateOfBirth = '1900-01-01';
@@ -34,6 +35,8 @@ export const profileSchema = z.object({
     weight: z.enum(units.weight),
     length: z.enum(units.length),
   }),
+  /** The body measurements to track. Left out until the user chooses them. */
+  measurements: z.array(z.enum(measurementTypes)).optional(),
   /** Left out when it is empty. */
   description: z.string().trim().min(1).optional(),
 });

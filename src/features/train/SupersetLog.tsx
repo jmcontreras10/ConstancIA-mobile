@@ -188,11 +188,6 @@ export function SupersetLog(props: Props) {
         {edited !== undefined ? (
           <View style={styles.actions}>
             <LinkButton title={t('train.cancel')} onPress={stopEditing} />
-            <LinkButton
-              destructive
-              title={t('workout.deleteSet')}
-              onPress={() => void removeRound(round)}
-            />
           </View>
         ) : null}
         {!fromPlan && rounds.length === 0 ? (
@@ -229,5 +224,5 @@ const styles = StyleSheet.create({
   text: { fontSize: fontSizes.body },
   small: { fontSize: fontSizes.small },
   value: { fontSize: fontSizes.body, fontWeight: '600' },
-  actions: { flexDirection: 'row', justifyContent: 'space-between' },
+  actions: { flexDirection: 'row', justifyContent: 'flex-start' },
 });

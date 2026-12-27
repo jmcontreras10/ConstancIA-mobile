@@ -56,6 +56,8 @@ export default function RootLayout() {
           <Stack.Protected guard={Boolean(profile)}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="log/[item]" />
+            <Stack.Screen name="measurements/index" />
+            <Stack.Screen name="measurements/choose" />
             <Stack.Screen name="exercises/[id]" />
             <Stack.Screen name="exercises/form" />
             <Stack.Screen name="workout/(log)" />

@@ -52,6 +52,61 @@
       "steps": "Enter a whole number from {{min}} to {{max}}."
     }
   },
+  "measurements": {
+    "name": "Measurements",
+    "title": "Body measurements",
+    "month": "This month",
+    "pending": "Choose which ones",
+    "progress": "{{count}} of {{total}}",
+    "choose": "Choose measurements",
+    "chooseHint": "The ones you want to track. You can change them at any time, and nothing you saved is lost.",
+    "noneHint": "With none chosen, Measurements is not shown in Home. You can turn it on again from Profile.",
+    "continue": "Continue",
+    "change": "Change what I measure",
+    "none": "You have not chosen any measurement.",
+    "reminder": "Measure in the morning, before eating or training, and always at the same point.",
+    "removeHint": "The boxes you emptied will be removed from this day.",
+    "empty": "Enter at least one measurement.",
+    "check": "Check the measurements marked in red.",
+    "error": "Enter a number from {{min}} to {{max}} {{unit}}.",
+    "sides": {
+      "right": "Right",
+      "left": "Left"
+    },
+    "types": {
+      "neck": "Neck",
+      "shoulders": "Shoulders",
+      "chest": "Chest",
+      "biceps": "Biceps",
+      "forearm": "Forearm",
+      "waist": "Waist",
+      "hips": "Hips",
+      "thigh": "Thigh",
+      "calf": "Calf"
+    },
+    "where": {
+      "neck": "Widest point, below the Adam's apple",
+      "shoulders": "Widest point, around both shoulders",
+      "chest": "At nipple level",
+      "biceps": "Widest point, arm flexed",
+      "forearm": "Widest point, arm relaxed",
+      "waist": "At navel level",
+      "hips": "Widest point of the glutes",
+      "thigh": "Midway between hip crease and kneecap",
+      "calf": "Widest point"
+    },
+    "shows": {
+      "neck": "Upper body size",
+      "shoulders": "Upper body size",
+      "chest": "Chest and back",
+      "biceps": "Arm muscle",
+      "forearm": "Arm muscle",
+      "waist": "Fat around the middle",
+      "hips": "Glutes and fat",
+      "thigh": "Leg muscle",
+      "calf": "Leg muscle"
+    }
+  },
   "summary": {
     "title": "Summary",
     "period": "Period",
