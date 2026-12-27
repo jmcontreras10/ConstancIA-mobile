@@ -2,9 +2,9 @@ import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { LoadError } from '@/shared/components/LoadError';
+import { type LogItem, logItems } from '@/shared/dailyLogs/logItems';
 import type { LocalDay } from '@/shared/dates/localDay';
 
-import { type LogItem, logItems } from './dailyLog';
 import { DayScreen } from './DayScreen';
 import { LogForm } from './LogForm';
 import { useLogFormData } from './useDayLog';

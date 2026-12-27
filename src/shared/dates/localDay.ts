@@ -21,6 +21,8 @@ export function addDays(day: LocalDay, days: number): LocalDay {
   return toLocalDay(date);
 }
 
+export const firstOfMonth = (day: LocalDay): LocalDay => `${day.slice(0, 7)}-01`;
+
 /** Rounded, because a day has 23 or 25 hours when the clock changes. */
 export function daysBetween(from: LocalDay, to: LocalDay): number {
   const milliseconds = fromLocalDay(to).getTime() - fromLocalDay(from).getTime();
@@ -30,6 +32,15 @@ export function daysBetween(from: LocalDay, to: LocalDay): number {
 /** The time of day, such as 6:52 PM or 18:52. */
 export function formatTime(date: Date, language: string): string {
   return date.toLocaleTimeString(language, { hour: 'numeric', minute: '2-digit' });
+}
+
+/** Such as Dec 3 or Dec 3, 2026, for places where the whole month does not fit. */
+export function formatShortDay(day: LocalDay, language: string, withYear = false): string {
+  return fromLocalDay(day).toLocaleDateString(language, {
+    year: withYear ? 'numeric' : undefined,
+    month: 'short',
+    day: 'numeric',
+  });
 }
 
 export function formatLocalDay(day: LocalDay, language: string): string {

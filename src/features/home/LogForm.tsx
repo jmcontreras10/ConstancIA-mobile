@@ -6,6 +6,7 @@ import { Button } from '@/shared/components/Button';
 import { Field } from '@/shared/components/Field';
 import { NumberField } from '@/shared/components/NumberField';
 import { QuantityInput } from '@/shared/components/QuantityInput';
+import { hasEntry, type LogItem } from '@/shared/dailyLogs/logItems';
 import type { LocalDay } from '@/shared/dates/localDay';
 import { useLanguage } from '@/shared/i18n';
 import { limitTexts, type LogField } from '@/shared/quantity/limits';
@@ -16,7 +17,7 @@ import { useTheme } from '@/shared/theme/useTheme';
 import type { DailyLog } from '@/shared/types/dailyLog';
 import type { Weight } from '@/shared/types/quantity';
 
-import { checkDraft, hasEntry, type LogDraft, type LogItem, removal, toDraft } from './dailyLog';
+import { checkDraft, type LogDraft, removal, toDraft } from './dailyLog';
 
 type Props = {
   item: LogItem;

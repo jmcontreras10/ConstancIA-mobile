@@ -352,7 +352,9 @@ Opening a workout shows its exercises with their sets and comments, its load, it
 
 This is a visual view of what is logged in Home and Train. Nothing is logged on this screen.
 
-At the top is the same selector as in Home: week, month, quarter or year.
+At the top is the same selector as in Home: week, month, quarter or year. It opens on month, because measurements and photos are logged once a month.
+
+Below it there is one card per report, with its name, its value and a small chart. Tapping a card opens the report in full, where the period can be changed too. A report without data says what to log to start seeing it.
 
 **Unit switch.** Every report that shows weights has a kg/lb switch, and every report that shows lengths has a cm/in switch. It changes only what is displayed, never the saved entries or the preferred units in Profile. Each report opens in the preferred unit.
 
@@ -365,13 +367,17 @@ At the top is the same selector as in Home: week, month, quarter or year.
 | Sleep | Bars | The hours slept each night |
 | Steps | Bars | The steps for each day |
 | Measurements | Line | Each chosen measurement on its own |
-| Photos | Two photos side by side | The same pose in two different months |
+| Photos | Gallery, and two photos side by side | Every photo by date, and the same pose on two different days |
 
-- **Weight curve:** each point is the average of the weights logged in the last 7 days, so one high or low day does not make the chart jump.
-- **Long periods:** for quarter and year, each bar is the average of one week.
-- **Goals:** if the active plan has a goal, the chart shows it as a band or a line.
+- **Weight curve:** each point is the average of the weights logged in the last 7 days, so one high or low day does not make the chart jump. There is a point on each day with an entry.
+- **Long periods:** for quarter and year, each bar is the average of one week. The weeks are counted back from today, and only the days with an entry count.
+- **Values on the cards:** the last point of the curve for the weight, the latest size for the measurements, and the average of the period for the rest.
+- **Goals:** if the active plan has a goal, the chart shows it. A range with both ends is a band. The target weight, or a range with only one end, is a line.
+- **Measurements:** one is shown at a time. If it has two sides, each one is its own line.
 - **Exact value:** tapping a point or a bar shows the value and its date.
 - **Empty days:** are left blank, not shown as zero.
+- **Gallery:** shows every photo, newest first, whatever the period. Tapping one opens it large.
+- **Comparing photos:** choose a pose to see two of its photos side by side. It starts with the oldest and the most recent, and each one can be changed for another date.
 
 ### 8.2 Training
 
@@ -384,6 +390,9 @@ At the top is the same selector as in Home: week, month, quarter or year.
 ### 8.3 Consistency
 
 Shows how regularly data is logged: a calendar of the month marking the days when all four daily rows in Home were filled in, and the percentage of complete days.
+
+- **Percentage:** counts from the first day with any entry until today, both included, so the days before using the app do not lower it. The period selector does not change it.
+- **Calendar:** opens on the current month, with arrows to see the earlier ones.
 
 **Progress is done when:**
 

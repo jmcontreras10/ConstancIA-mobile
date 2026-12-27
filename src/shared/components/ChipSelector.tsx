@@ -9,8 +9,8 @@ type Props<T extends string> = {
   selected: T | null;
   onSelect: (option: T | null) => void;
   names: Record<T, string>;
-  /** The first chip, which selects no option. */
-  noneName: string;
+  /** The first chip, which selects no option. Without it, one is always selected. */
+  noneName?: string;
   /** Shows every chip in several lines, instead of one line that scrolls sideways. */
   wrap?: boolean;
 };
@@ -20,7 +20,7 @@ export function ChipSelector<T extends string>(props: Props<T>) {
   const { label, options, selected, onSelect, names, noneName, wrap = false } = props;
   const { colors } = useTheme();
 
-  const chips = [null, ...options].map((option) => {
+  const chips = [...(noneName ? [null] : []), ...options].map((option) => {
     const checked = option === selected;
     return (
       <Pressable

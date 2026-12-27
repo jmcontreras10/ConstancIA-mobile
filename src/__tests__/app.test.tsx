@@ -125,7 +125,7 @@ describe('with a saved profile', () => {
   test.each([
     ['Plan', en.plan.empty],
     ['Train', en.train.start],
-    ['Progress', en.progress.empty],
+    ['Progress', en.progress.toLog.weight],
     ['Profile', en.profile.language],
     ['Home', en.log.steps.time],
   ])('opens %s from the bottom bar', async (name, text) => {
@@ -155,10 +155,13 @@ describe('with a saved profile', () => {
     expect(await profileRepo.get()).toEqual({ ...before, language: 'es' });
     await fireEvent.press(tab(es.tabs.home));
     expect(await screen.findByRole('button', { name: es.log.steps.name })).toBeOnTheScreen();
-    for (const key of ['plan', 'progress'] as const) {
+    for (const [key, text] of [
+      ['plan', es.plan.empty],
+      ['progress', es.progress.toLog.weight],
+    ] as const) {
       await fireEvent.press(tab(es.tabs[key]));
       expect(heading(es.tabs[key])).toBeOnTheScreen();
-      expect(screen.getByText(es[key].empty)).toBeOnTheScreen();
+      expect(await screen.findByText(text)).toBeOnTheScreen();
     }
     await fireEvent.press(tab(es.tabs.train));
     expect(await screen.findByText(es.train.start)).toBeOnTheScreen();

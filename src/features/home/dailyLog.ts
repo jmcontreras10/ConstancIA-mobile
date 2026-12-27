@@ -1,3 +1,4 @@
+import type { LogItem } from '@/shared/dailyLogs/logItems';
 import { formatSleep, readHours } from '@/shared/dates/hours';
 import type { Language } from '@/shared/i18n/languages';
 import {
@@ -18,22 +19,6 @@ import {
   stepsSchema,
 } from '@/shared/types/dailyLog';
 import type { Weight } from '@/shared/types/quantity';
-
-/** The rows of Home, in order. */
-export const logItems = ['weight', 'sleep', 'nutrition', 'steps'] as const;
-
-export type LogItem = (typeof logItems)[number];
-
-/** Whether that day has something saved for the row, even if it is not complete. */
-export function hasEntry(item: LogItem, log: DailyLog | null): boolean {
-  return log?.[item === 'sleep' ? 'sleepMinutes' : item] !== undefined;
-}
-
-/** Whether the row is green. Nutrition needs both of its values. */
-export function isLogged(item: LogItem, log: DailyLog | null): boolean {
-  if (item !== 'nutrition') return hasEntry(item, log);
-  return log?.nutrition?.kcal !== undefined && log.nutrition.proteinG !== undefined;
-}
 
 /** What is saved, ready to show. Null when that day has nothing for the row. */
 export function savedText(item: LogItem, log: DailyLog | null, language: Language) {

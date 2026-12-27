@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { LoadError } from '@/shared/components/LoadError';
 import { Screen } from '@/shared/components/Screen';
+import { logItems } from '@/shared/dailyLogs/logItems';
 import { formatLocalDay, type LocalDay } from '@/shared/dates/localDay';
 import { useToday } from '@/shared/dates/useToday';
 import { useLanguage } from '@/shared/i18n';
@@ -10,7 +11,6 @@ import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
 import { ChecklistRow } from './ChecklistRow';
-import { logItems } from './dailyLog';
 import { MonthSection } from './MonthSection';
 import { SummarySection } from './SummarySection';
 import { useDayLog } from './useDayLog';

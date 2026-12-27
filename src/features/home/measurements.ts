@@ -1,4 +1,3 @@
-import type { LocalDay } from '@/shared/dates/localDay';
 import type { Language } from '@/shared/i18n/languages';
 import { convert, formatNumber, parseNumber } from '@/shared/quantity/quantity';
 import type { MeasurementChange } from '@/shared/repositories/measurementsRepo';
@@ -22,8 +21,6 @@ export const suggestedMeasurements: MeasurementType[] = [
   'thigh',
   'calf',
 ];
-
-export const firstOfMonth = (day: LocalDay): LocalDay => `${day.slice(0, 7)}-01`;
 
 /** How many of the chosen ones have a value in these days. One side is enough. */
 export function countLogged(chosen: MeasurementType[], days: MeasurementDay[]): number {

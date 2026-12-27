@@ -1,19 +1,8 @@
-import { addDays, daysBetween, type LocalDay } from '@/shared/dates/localDay';
+import { daysBetween, type LocalDay } from '@/shared/dates/localDay';
 import { average } from '@/shared/quantity/average';
 import { convert } from '@/shared/quantity/quantity';
 import type { DailyLog } from '@/shared/types/dailyLog';
 import type { Weight } from '@/shared/types/quantity';
-
-export const periods = ['week', 'month', 'quarter', 'year'] as const;
-
-export type Period = (typeof periods)[number];
-
-const periodDays: Record<Period, number> = { week: 7, month: 30, quarter: 90, year: 365 };
-
-/** The first day of the period that ends on the given one, which counts too. */
-export function firstDay(period: Period, lastDay: LocalDay): LocalDay {
-  return addDays(lastDay, 1 - periodDays[period]);
-}
 
 /**
  * How much the value changes per week, following the line that best fits every day.
