@@ -1,13 +1,7 @@
+import { firstOfMonth } from '@/shared/dates/localDay';
 import type { MeasurementDay } from '@/shared/types/measurement';
 
-import {
-  boxesOf,
-  checkDraft,
-  countLogged,
-  firstOfMonth,
-  measurementLimitTexts,
-  toDraft,
-} from './measurements';
+import { boxesOf, checkDraft, countLogged, measurementLimitTexts, toDraft } from './measurements';
 
 const day = (values: MeasurementDay['values']): MeasurementDay => ({
   _id: '1',

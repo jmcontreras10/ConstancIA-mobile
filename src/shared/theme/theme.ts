@@ -10,6 +10,10 @@ const light = {
   /** Something already logged. Never used as decoration. */
   success: '#15803D',
   error: '#B42318',
+  /** The single entries behind a curve. */
+  faint: '#A1A1AA',
+  /** The band of a goal, behind a chart. */
+  goal: '#DCE3F3',
 };
 
 export type ThemeColors = typeof light;
@@ -24,6 +28,8 @@ const dark: ThemeColors = {
   onAccent: '#111C3D',
   success: '#4ADE80',
   error: '#FF9A8F',
+  faint: '#8A8A94',
+  goal: '#26304A',
 };
 
 export const colors = { light, dark };

@@ -20,6 +20,7 @@ Decided on December 24, 2026, except where marked **pending**. A pending choice 
 | expo-file-system | Keeping the photos as files inside the app |
 | @react-native-community/datetimepicker | The phone's own date picker |
 | Ionicons, from @expo/vector-icons | Icons |
+| react-native-gifted-charts | The charts in Progress. It needs react-native-svg and expo-linear-gradient. Stay on version 1.4.81: 1.4.82 and 1.4.83 need `tslib` and do not install it |
 | Jest and Testing Library, with jest-expo | Tests |
 | ESLint and Prettier, with eslint-config-expo | Code quality and format |
 | npm | Installing packages |
@@ -96,6 +97,7 @@ src/
 - **Suggested values:** shown in gray inside the empty box, and accepted by saving. The first case is a new set, which suggests the last weight and reps.
 - **Drawers:** the ones that come from the bottom are the phone's own sheet (`formSheet`). The list of the workout is the side `Drawer` of Expo Router. Both open and close like in any other app.
 - **Keyboards:** on iOS, numbers use the phone's keyboard of numbers and signs, because the number pads have no key to close them. A tall box keeps the return key for new lines and has a Done button in a solid bar above the keyboard. That bar is React Native's `InputAccessoryView`, which is deprecated: check it before each Expo SDK upgrade.
+- **Charts:** only `features/progress/Chart.tsx` uses the chart library. The dates below a chart and what happens when it is tapped are ours, so a tap finds the nearest entry even when the bars are very thin.
 - **Light and dark:** both exist from the first milestone and follow the phone's setting. Every screen is reviewed in both.
 - **Spanish:** the app speaks to the user as "tú".
 - **App icon:** a placeholder for now.
@@ -141,7 +143,4 @@ Each choice must be settled before the milestone in the last column starts.
 
 | # | Choice | Proposal | Blocks |
 |---|---|---|---|
-| 19 | Chart library | react-native-gifted-charts | 13 |
 | – | How the app is installed on an Android phone. On iOS it is TestFlight | An APK file | 15 |
-
-The numbers are the ones used when the questions were asked.

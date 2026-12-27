@@ -28,8 +28,8 @@ Every screen is reviewed in light and dark. Technical choices that are still pen
 | 10 | [Planned workout](10-planned-workout.md) | 7 | 7, 9 | Approved |
 | 10b | [Supersets](10b-supersets.md) | 6.4, 7.2, 7.4, 9.4 | 10 | Approved |
 | 11 | [Body measurements](11-measurements.md) | 5.2, 13 | 3 | Approved |
-| 12 | [Progress photos](12-progress-photos.md) | 5.2, 9.4 | 11 | In review |
-| 13 | [Progress: body and habits](13-progress-body-and-habits.md) | 8.1, 8.3 | 4, 9, 12 | To do |
+| 12 | [Progress photos](12-progress-photos.md) | 5.2, 9.4 | 11 | Approved |
+| 13 | [Progress: body and habits](13-progress-body-and-habits.md) | 8.1, 8.3 | 4, 9, 12 | In review |
 | 14 | [Progress: training](14-progress-training.md) | 7.3, 8.2 | 10, 13 | To do |
 | 15 | [Final check](15-final-check.md) | All | 1 to 14 | To do |
 

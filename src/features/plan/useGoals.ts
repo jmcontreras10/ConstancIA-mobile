@@ -1,10 +1,10 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { formatSleep } from '@/shared/dates/hours';
+import { formatAmount } from '@/shared/dailyLogs/amounts';
 import type { LocalDay } from '@/shared/dates/localDay';
 import { useLanguage } from '@/shared/i18n';
-import { formatQuantity, formatWhole } from '@/shared/quantity/quantity';
+import { formatQuantity } from '@/shared/quantity/quantity';
 import { dailyLogsRepo } from '@/shared/repositories/dailyLogsRepo';
 import { useLiveData } from '@/shared/repositories/useLiveData';
 import type { LockedPlan, PlanGoals } from '@/shared/types/plan';
@@ -30,11 +30,8 @@ export function useGoalTexts() {
     proteinG: t('summary.proteinG'),
   };
 
-  const value = (kind: Exclude<GoalKind, 'weight'>, amount: number) => {
-    if (kind === 'sleepMinutes')
-      return amount % 60 === 0 ? `${amount / 60} h` : formatSleep(amount);
-    return `${formatWhole(amount, language)} ${kind === 'kcal' ? 'kcal' : 'g'}`;
-  };
+  const value = (kind: Exclude<GoalKind, 'weight'>, amount: number) =>
+    formatAmount(kind, amount, language);
 
   return {
     names,

@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { LoadError } from '@/shared/components/LoadError';
-import { OptionSelector } from '@/shared/components/OptionSelector';
+import { PeriodSelector } from '@/shared/components/PeriodSelector';
 import { formatSleep } from '@/shared/dates/hours';
 import type { LocalDay } from '@/shared/dates/localDay';
+import type { Period } from '@/shared/dates/period';
 import { useLanguage } from '@/shared/i18n';
 import { useProfile } from '@/shared/profile/useProfile';
 import { formatChange, formatNumber, formatWhole } from '@/shared/quantity/quantity';
@@ -13,7 +14,7 @@ import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import type { Weight } from '@/shared/types/quantity';
 
-import { type Period, periods, summarize, type WeightSummary } from './summary';
+import { summarize, type WeightSummary } from './summary';
 import { usePeriodLogs } from './useDayLog';
 
 /** The averages of the period that ends today. */
@@ -57,18 +58,7 @@ export function SummarySection({ today }: { today: LocalDay }) {
       <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
         {t('summary.title')}
       </Text>
-      <OptionSelector
-        label={t('summary.period')}
-        options={periods}
-        selected={period}
-        onSelect={setPeriod}
-        names={{
-          week: t('summary.week'),
-          month: t('summary.month'),
-          quarter: t('summary.quarter'),
-          year: t('summary.year'),
-        }}
-      />
+      <PeriodSelector selected={period} onSelect={setPeriod} />
       {status === 'error' ? <LoadError onRetry={() => void reload()} /> : tiles()}
     </View>
   );

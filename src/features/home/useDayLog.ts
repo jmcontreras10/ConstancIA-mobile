@@ -1,12 +1,11 @@
 import { useCallback } from 'react';
 
 import type { LocalDay } from '@/shared/dates/localDay';
+import { firstDay, type Period } from '@/shared/dates/period';
 import { dailyLogsRepo } from '@/shared/repositories/dailyLogsRepo';
 import { profileRepo } from '@/shared/repositories/profileRepo';
 import { useLiveData } from '@/shared/repositories/useLiveData';
 import { units } from '@/shared/types/quantity';
-
-import { firstDay, type Period } from './summary';
 
 /** What is saved for a day, always up to date. */
 export function useDayLog(day: LocalDay) {

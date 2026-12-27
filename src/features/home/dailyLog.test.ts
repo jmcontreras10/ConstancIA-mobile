@@ -1,15 +1,8 @@
+import { hasEntry, isLogged, type LogItem } from '@/shared/dailyLogs/logItems';
 import { limitTexts } from '@/shared/quantity/limits';
 import type { DailyLog } from '@/shared/types/dailyLog';
 
-import {
-  checkDraft,
-  hasEntry,
-  isLogged,
-  type LogDraft,
-  type LogItem,
-  savedText,
-  toDraft,
-} from './dailyLog';
+import { checkDraft, type LogDraft, savedText, toDraft } from './dailyLog';
 
 const empty = toDraft(null, 'kg', 'en');
 const check = (item: LogItem, changes: Partial<LogDraft>) =>

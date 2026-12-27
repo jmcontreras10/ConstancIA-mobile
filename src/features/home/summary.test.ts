@@ -1,17 +1,10 @@
 import { average } from '@/shared/quantity/average';
 import type { DailyLog } from '@/shared/types/dailyLog';
 
-import { firstDay, summarize, weeklyTrend } from './summary';
+import { summarize, weeklyTrend } from './summary';
 
 const day = (date: string, values: Partial<DailyLog>): DailyLog => ({ _id: date, date, ...values });
 const kg = (value: number) => ({ weight: { value, unit: 'kg' as const } });
-
-test('each period includes its last day', () => {
-  expect(firstDay('week', '2026-12-24')).toBe('2026-12-18');
-  expect(firstDay('month', '2026-12-24')).toBe('2026-11-25');
-  expect(firstDay('quarter', '2026-12-24')).toBe('2026-09-26');
-  expect(firstDay('year', '2026-12-24')).toBe('2025-12-25');
-});
 
 test('averages use only the days with an entry', () => {
   const { proteinG, kcal, steps } = summarize(

@@ -60,6 +60,10 @@ export default function RootLayout() {
             <Stack.Screen name="measurements/choose" />
             <Stack.Screen name="photos/index" />
             <Stack.Screen name="photos/[pose]" />
+            <Stack.Screen name="progress/[metric]" />
+            <Stack.Screen name="progress/photos" />
+            <Stack.Screen name="progress/compare" />
+            <Stack.Screen name="progress/consistency" />
             <Stack.Screen name="exercises/[id]" />
             <Stack.Screen name="exercises/form" />
             <Stack.Screen name="workout/(log)" />

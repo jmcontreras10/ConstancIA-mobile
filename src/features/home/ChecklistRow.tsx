@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { isLogged, type LogItem } from '@/shared/dailyLogs/logItems';
 import { useLanguage } from '@/shared/i18n';
 import type { DailyLog } from '@/shared/types/dailyLog';
 
-import { isLogged, type LogItem, savedText } from './dailyLog';
+import { savedText } from './dailyLog';
 import { HomeRow } from './HomeRow';
 
 const icons = {
