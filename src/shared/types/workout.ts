@@ -22,9 +22,14 @@ export const repsSchema = z.int().min(1).max(setLimits.reps);
 export const secondsSchema = z.int().min(1).max(setLimits.seconds);
 
 /** What was done in one set: reps or a time, with a weight or without it. */
+const setExtras = {
+  weight: setWeightSchema.optional(),
+  /** Its place in a superset, where an exercise can be left out of a set. */
+  round: z.int().min(1).optional(),
+};
 const setSchema = z.union([
-  z.object({ reps: repsSchema, weight: setWeightSchema.optional() }),
-  z.object({ seconds: secondsSchema, weight: setWeightSchema.optional() }),
+  z.object({ reps: repsSchema, ...setExtras }),
+  z.object({ seconds: secondsSchema, ...setExtras }),
 ]);
 
 const text = (limit: number) => z.string().trim().min(1).max(limit).optional();
@@ -36,6 +41,8 @@ const workoutExerciseSchema = z.object({
   comment: text(workoutTextLimits.comment),
   /** The exercise of the plan it was done instead of. */
   replacesExerciseId: z.string().min(1).optional(),
+  /** Shared by the exercises done together. Only in a free workout: a plan has its own. */
+  supersetId: z.string().min(1).optional(),
   sets: z.array(setSchema),
 });
 

@@ -12,6 +12,7 @@ import { useTheme } from '@/shared/theme/useTheme';
 import type { Workout } from '@/shared/types/workout';
 
 import { DoneExercises } from './DoneExercises';
+import { supersetOf, ungroupDone } from './superset';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { useWorkoutViewFromPanel } from './useWorkoutView';
 import { countSets, removeExercise } from './workout';
@@ -25,7 +26,7 @@ export function WorkoutPanel({ workout, onClose }: Props) {
   const router = useRouter();
   const save = useSave();
   const texts = useWorkoutTexts();
-  const { open } = useWorkoutViewFromPanel();
+  const { open, openSuperset } = useWorkoutViewFromPanel();
 
   if (!workout) return null;
   const done = workout.exercises;
@@ -61,10 +62,19 @@ export function WorkoutPanel({ workout, onClose }: Props) {
           exercises={done}
           describe={({ sets }) => texts.sets(sets.length)}
           onOpen={(id) => {
-            open(id);
+            const together = supersetOf(workout, id);
+            if (together.length > 0) openSuperset(together);
+            else open(id);
             onClose();
           }}
           onRemove={(id) => void remove(id)}
+          onGroup={() => {
+            onClose();
+            router.navigate('/workout/group');
+          }}
+          onUngroup={(id) =>
+            void save(() => workoutsRepo.change((latest) => ungroupDone(latest, id)))
+          }
         />
       </ScrollView>
       <View style={[styles.footer, { borderColor: colors.border }]}>

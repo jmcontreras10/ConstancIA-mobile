@@ -12,7 +12,7 @@ export function WorkoutLayout() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { data: workout } = useWorkout();
-  const { exercise } = useWorkoutViewFromPanel();
+  const { onMainScreen } = useWorkoutViewFromPanel();
 
   return (
     <Drawer
@@ -30,7 +30,7 @@ export function WorkoutLayout() {
         overlayAccessibilityLabel: t('workout.close'),
         drawerStyle: { backgroundColor: colors.background, width: '82%' },
         // Only from the picker of a free workout, and once there is something to list.
-        swipeEnabled: !exercise && !workout?.planId && Boolean(workout?.exercises.length),
+        swipeEnabled: onMainScreen && !workout?.planId && Boolean(workout?.exercises.length),
       }}
     >
       <Drawer.Screen name="index" />

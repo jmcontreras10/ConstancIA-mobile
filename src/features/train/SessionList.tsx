@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useExercises } from '@/shared/exercises/useExercises';
 import { plannedSets } from '@/shared/plans/plannedSets';
 import { usePlanTexts } from '@/shared/plans/usePlanTexts';
+import { ExerciseBlocks } from '@/shared/supersets/ExerciseBlocks';
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 
@@ -67,66 +68,70 @@ export function SessionList({ items, onOpen, onRemove }: Props) {
       </View>
 
       <View style={[styles.list, { backgroundColor: colors.surface }]}>
-        {items.map((item, index) => {
-          const { exerciseId, skipped } = item;
-          const name = nameOf(exerciseId);
-          const lines = describe(item);
-          return (
-            <View
-              key={exerciseId}
-              style={[styles.row, index > 0 && [styles.divider, { borderColor: colors.border }]]}
-            >
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={name}
-                accessibilityValue={{ text: lines.join('. ') }}
-                onPress={() => onOpen(item)}
-                style={({ pressed }) => [styles.content, pressed && styles.pressed]}
+        <ExerciseBlocks
+          items={items}
+          idOf={({ planned }) => planned?.supersetId}
+          render={(item, divider) => {
+            const { exerciseId, skipped } = item;
+            const name = nameOf(exerciseId);
+            const lines = describe(item);
+            return (
+              <View
+                key={exerciseId}
+                style={[styles.row, divider && [styles.divider, { borderColor: colors.border }]]}
               >
-                <Ionicons
-                  name={
-                    item.done
-                      ? 'checkmark-circle'
-                      : skipped
-                        ? 'remove-circle-outline'
-                        : 'ellipse-outline'
-                  }
-                  size={24}
-                  color={item.done ? colors.success : colors.textMuted}
-                />
-                <View style={styles.texts}>
-                  <Text
-                    style={[
-                      styles.name,
-                      { color: skipped ? colors.textMuted : colors.text },
-                      skipped && styles.skipped,
-                    ]}
-                  >
-                    {name}
-                  </Text>
-                  {lines.map((line) => (
-                    <Text key={line} style={[styles.small, { color: colors.textMuted }]}>
-                      {line}
-                    </Text>
-                  ))}
-                </View>
-                {item.done ? null : (
-                  <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
-                )}
-              </Pressable>
-              {item.done ? (
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={t('workout.removeNamed', { name })}
-                  onPress={() => askToRemove(exerciseId, name)}
-                  style={({ pressed }) => [styles.remove, pressed && styles.pressed]}
+                  accessibilityLabel={name}
+                  accessibilityValue={{ text: lines.join('. ') }}
+                  onPress={() => onOpen(item)}
+                  style={({ pressed }) => [styles.content, pressed && styles.pressed]}
                 >
-                  <Ionicons name="trash-outline" size={22} color={colors.error} />
+                  <Ionicons
+                    name={
+                      item.done
+                        ? 'checkmark-circle'
+                        : skipped
+                          ? 'remove-circle-outline'
+                          : 'ellipse-outline'
+                    }
+                    size={24}
+                    color={item.done ? colors.success : colors.textMuted}
+                  />
+                  <View style={styles.texts}>
+                    <Text
+                      style={[
+                        styles.name,
+                        { color: skipped ? colors.textMuted : colors.text },
+                        skipped && styles.skipped,
+                      ]}
+                    >
+                      {name}
+                    </Text>
+                    {lines.map((line) => (
+                      <Text key={line} style={[styles.small, { color: colors.textMuted }]}>
+                        {line}
+                      </Text>
+                    ))}
+                  </View>
+                  {item.done ? null : (
+                    <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+                  )}
                 </Pressable>
-              ) : null}
-            </View>
-          );
-        })}
+                {item.done ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={t('workout.removeNamed', { name })}
+                    onPress={() => askToRemove(exerciseId, name)}
+                    style={({ pressed }) => [styles.remove, pressed && styles.pressed]}
+                  >
+                    <Ionicons name="trash-outline" size={22} color={colors.error} />
+                  </Pressable>
+                ) : null}
+              </View>
+            );
+          }}
+        />
       </View>
     </>
   );

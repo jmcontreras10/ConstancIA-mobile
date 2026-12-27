@@ -247,6 +247,16 @@ test('a saved set can be corrected and deleted', async () => {
   expect((await workoutsRepo.inProgress())?.exercises).toEqual([]);
 });
 
+test('a set saved by mistake is deleted with its trash button, after asking', async () => {
+  await begin(today, [{ ...squat, sets: [{ reps: 5 }, { reps: 55 }, { reps: 6 }] }]);
+  await open('/workout?exercise=squat');
+  await press('Delete set 2');
+  await savedSet(3, '6 reps');
+  await answer(workout.deleteSet);
+  await waitFor(() => expect(screen.queryByRole('button', { name: 'Set 3' })).toBeNull());
+  expect((await workoutsRepo.inProgress())?.exercises[0]?.sets).toEqual([{ reps: 5 }, { reps: 6 }]);
+});
+
 test('says what is missing in a set and saves nothing', async () => {
   await begin(today);
   await open('/workout?exercise=squat');

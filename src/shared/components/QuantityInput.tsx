@@ -11,6 +11,8 @@ import { TextBox } from './TextBox';
 type Props<K extends keyof typeof units> = {
   kind: K;
   label: string;
+  /** The label is only read aloud. */
+  hideLabel?: boolean;
   text: string;
   unit: (typeof units)[K][number];
   onChangeText: (text: string) => void;
@@ -22,11 +24,12 @@ type Props<K extends keyof typeof units> = {
 
 /** The only input for weights and lengths: a number with its unit next to it. */
 export function QuantityInput<K extends keyof typeof units>(props: Props<K>) {
-  const { kind, label, text, unit, onChangeText, onChangeUnit, error, placeholder } = props;
+  const { kind, label, hideLabel, text, unit, onChangeText, onChangeUnit, error, placeholder } =
+    props;
   const { t } = useTranslation();
 
   return (
-    <Field label={label} error={error}>
+    <Field label={label} hideLabel={hideLabel} error={error}>
       <View style={styles.row}>
         <TextBox
           grow

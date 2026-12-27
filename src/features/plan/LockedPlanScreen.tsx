@@ -9,6 +9,7 @@ import { toLocalDay } from '@/shared/dates/localDay';
 import { useExercises } from '@/shared/exercises/useExercises';
 import { plansRepo } from '@/shared/repositories/plansRepo';
 import { useSave } from '@/shared/repositories/useSave';
+import { ExerciseBlocks } from '@/shared/supersets/ExerciseBlocks';
 import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import type { LockedPlan } from '@/shared/types/plan';
@@ -86,22 +87,26 @@ export function LockedPlanScreen({ plan, onBack }: Props) {
                 {session.name}
               </Text>
               <View style={[styles.group, { backgroundColor: colors.surface }]}>
-                {session.exercises.map((exercise, index) => (
-                  <View
-                    key={exercise.exerciseId}
-                    style={[
-                      styles.row,
-                      index > 0 && [styles.divider, { borderColor: colors.border }],
-                    ]}
-                  >
-                    <Text style={[styles.name, { color: colors.text }]}>
-                      {listed.find(({ id }) => id === exercise.exerciseId)?.name}
-                    </Text>
-                    <Text style={[styles.small, { color: colors.textMuted }]}>
-                      {texts.exercise(exercise)}
-                    </Text>
-                  </View>
-                ))}
+                <ExerciseBlocks
+                  items={session.exercises}
+                  idOf={({ supersetId }) => supersetId}
+                  render={(exercise, divider) => (
+                    <View
+                      key={exercise.exerciseId}
+                      style={[
+                        styles.row,
+                        divider && [styles.divider, { borderColor: colors.border }],
+                      ]}
+                    >
+                      <Text style={[styles.name, { color: colors.text }]}>
+                        {listed.find(({ id }) => id === exercise.exerciseId)?.name}
+                      </Text>
+                      <Text style={[styles.small, { color: colors.textMuted }]}>
+                        {texts.exercise(exercise)}
+                      </Text>
+                    </View>
+                  )}
+                />
               </View>
             </View>
           ))

@@ -19,7 +19,11 @@ export const planDays = { min: oldestLogDay, max: '2100-12-31' } as const;
 const name = z.string().trim().min(1).max(planLimits.name);
 const day = z.iso.date().refine((date) => date >= planDays.min && date <= planDays.max);
 const sets = z.int().min(1).max(planLimits.sets);
-const exerciseId = z.string().min(1);
+const exercise = {
+  exerciseId: z.string().min(1),
+  /** Shared by the exercises that are done together, as a superset. */
+  supersetId: z.string().min(1).optional(),
+};
 
 /** A number of reps, or a range such as 8 to 12. */
 const planRepsSchema = z.union([
@@ -28,9 +32,9 @@ const planRepsSchema = z.union([
 ]);
 
 export const planExerciseSchema = z.discriminatedUnion('method', [
-  z.object({ exerciseId, method: z.literal('classic'), sets, reps: planRepsSchema }),
+  z.object({ ...exercise, method: z.literal('classic'), sets, reps: planRepsSchema }),
   z.object({
-    exerciseId,
+    ...exercise,
     method: z.literal('custom'),
     sets: z
       .array(
@@ -44,7 +48,7 @@ export const planExerciseSchema = z.discriminatedUnion('method', [
       .max(planLimits.sets)
       .refine(([first]) => !first?.drop),
   }),
-  z.object({ exerciseId, method: z.literal('time'), sets, seconds: secondsSchema }),
+  z.object({ ...exercise, method: z.literal('time'), sets, seconds: secondsSchema }),
 ]);
 
 const noneRepeated = (all: { exerciseId: string }[]) =>

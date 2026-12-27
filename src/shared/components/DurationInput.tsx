@@ -10,6 +10,8 @@ import { TextBox } from './TextBox';
 
 type Props = {
   label: string;
+  /** The label is only read aloud, with each box. */
+  hideLabel?: boolean;
   value: DurationDraft;
   /** Shown in gray while nothing is written. */
   suggestion?: DurationDraft;
@@ -18,19 +20,23 @@ type Props = {
 };
 
 /** A time in minutes and seconds. */
-export function DurationInput({ label, value, suggestion, onChange, error }: Props) {
+export function DurationInput({ label, hideLabel, value, suggestion, onChange, error }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   // Once a part of the time is written, the other one is no longer suggested.
   const empty = !value.minutes && !value.seconds;
 
   return (
-    <Field label={label} error={error}>
+    <Field label={label} hideLabel={hideLabel} error={error}>
       <View style={styles.pair}>
         {(['minutes', 'seconds'] as const).map((part) => (
           <View key={part} style={styles.half}>
             <TextBox
-              accessibilityLabel={t(`workout.${part}`)}
+              accessibilityLabel={
+                hideLabel
+                  ? t('superset.box', { name: label, label: t(`workout.${part}`) })
+                  : t(`workout.${part}`)
+              }
               inputMode="numeric"
               value={value[part]}
               placeholder={empty ? suggestion?.[part] : undefined}
