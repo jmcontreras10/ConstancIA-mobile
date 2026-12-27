@@ -9,7 +9,7 @@ import { profileRepo } from '@/shared/repositories/profileRepo';
 import { colors } from '@/shared/theme/theme';
 import type { MeasurementType } from '@/shared/types/measurement';
 
-const { log, measurements, tabs } = resources.en.translation;
+const { log, measurements, photos, tabs } = resources.en.translation;
 const { types, sides } = measurements;
 const today = toLocalDay(new Date());
 
@@ -120,7 +120,8 @@ test('the row is hidden with nothing chosen, and Profile brings it back', async 
   await open('/');
   await header(tabs.home);
   await screen.findByRole('button', { name: log.weight.name });
-  expect(screen.queryByText(measurements.month)).toBeNull();
+  await screen.findByRole('button', { name: photos.name });
+  expect(screen.queryByRole('button', { name: measurements.name })).toBeNull();
 
   await screen.unmount();
   await open('/profile');

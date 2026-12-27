@@ -24,10 +24,22 @@
       "expo-sqlite",
       "expo-font",
       "expo-asset",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "expo-file-system",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "ConstancIA uses the camera to take your progress photos. They stay inside the app.",
+          "photosPermission": "ConstancIA uses the photos you choose as progress photos. They stay inside the app.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "locales": {
+      "es": "./src/shared/i18n/permissions/es.json"
     }
   }
 }

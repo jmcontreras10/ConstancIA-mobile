@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "ConstancIA usa la cámara para tomar tus fotos de progreso. Se quedan dentro de la app.",
+    "NSPhotoLibraryUsageDescription": "ConstancIA usa las fotos que elijas como fotos de progreso. Se quedan dentro de la app."
+  }
+}

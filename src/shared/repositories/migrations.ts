@@ -37,6 +37,12 @@ export const migrations: Migration[] = [
       CREATE TABLE measurements (id TEXT PRIMARY KEY NOT NULL, doc TEXT NOT NULL);
       CREATE UNIQUE INDEX measurementsByDate ON measurements (json_extract(doc, '$.date'));
     `),
+  (db) =>
+    db.execAsync(`
+      CREATE TABLE photos (id TEXT PRIMARY KEY NOT NULL, doc TEXT NOT NULL);
+      CREATE UNIQUE INDEX photosByDateAndPose
+        ON photos (json_extract(doc, '$.date'), json_extract(doc, '$.pose'));
+    `),
 ];
 
 /** The version is saved with each step, so a failed step is undone and tried again next time. */

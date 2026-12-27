@@ -16,6 +16,8 @@ Decided on December 24, 2026, except where marked **pending**. A pending choice 
 | Zod | Validating documents, with their types taken from the same definition |
 | i18next, with react-i18next | English and Spanish, and updating the screens when the language changes |
 | expo-crypto | UUIDs |
+| expo-image-picker | Taking a photo or choosing one from the gallery |
+| expo-file-system | Keeping the photos as files inside the app |
 | @react-native-community/datetimepicker | The phone's own date picker |
 | Ionicons, from @expo/vector-icons | Icons |
 | Jest and Testing Library, with jest-expo | Tests |
@@ -59,6 +61,7 @@ flowchart TD
 - The database has a version. Each change to the shape of the data is a new step in `migrations.ts`, and every phone runs the ones it is missing. A published step is never edited.
 - Only one workout can be in progress, only one plan can be active, and only one can be next. Indexes in the database make sure of it, not only the screens.
 - A scheduled plan becomes active when the app opens on its day, or at midnight if it was open. The one that was active closes in the same step, as finished the day before.
+- Progress photos are kept only inside the app, in its documents folder. Only `photosRepo` moves or deletes those files. The full path is built each time, because it can change when the app is updated.
 - The starter exercises are data, not app text, so they live in `catalog.json` and not in the translation files. `catalogRepo.update()` receives a newer catalog. Nothing calls it yet: it is where a future server connects.
 - The layers stay light: no extra classes or interfaces unless something needs them.
 
@@ -138,7 +141,6 @@ Each choice must be settled before the milestone in the last column starts.
 
 | # | Choice | Proposal | Blocks |
 |---|---|---|---|
-| 18 | Where photos are kept | Only inside the app | 12 |
 | 19 | Chart library | react-native-gifted-charts | 13 |
 | – | How the app is installed on an Android phone. On iOS it is TestFlight | An APK file | 15 |
 

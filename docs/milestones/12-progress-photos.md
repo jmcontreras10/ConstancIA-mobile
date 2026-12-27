@@ -12,10 +12,6 @@ The Photos row in Home saves a front, side and back photo each month.
 - Store them as files on the phone, with only the file name in the document.
 - Add the Photos row to This month, showing how many are done.
 
-## To settle first
-
-Where photos are kept (18). See section 7 of [ARCHITECTURE.md](../ARCHITECTURE.md).
-
 ## Not in this milestone
 
 - Comparing two months comes in milestone 13.
