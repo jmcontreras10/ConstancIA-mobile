@@ -52,12 +52,14 @@
       "steps": "Enter a whole number from {{min}} to {{max}}."
     }
   },
+  "month": {
+    "title": "This month",
+    "progress": "{{count}} of {{total}}"
+  },
   "measurements": {
     "name": "Measurements",
     "title": "Body measurements",
-    "month": "This month",
     "pending": "Choose which ones",
-    "progress": "{{count}} of {{total}}",
     "choose": "Choose measurements",
     "chooseHint": "The ones you want to track. You can change them at any time, and nothing you saved is lost.",
     "noneHint": "With none chosen, Measurements is not shown in Home. You can turn it on again from Profile.",
@@ -106,6 +108,27 @@
       "thigh": "Leg muscle",
       "calf": "Leg muscle"
     }
+  },
+  "photos": {
+    "name": "Photos",
+    "poses": {
+      "front": "Front",
+      "side": "Side",
+      "back": "Back"
+    },
+    "hint": "Tap one to take it or choose it from your gallery. They stay inside the app, and your gallery is not changed.",
+    "label": "Photo: {{pose}}",
+    "saved": "Saved",
+    "missing": "No photo",
+    "camera": "Camera",
+    "gallery": "Gallery",
+    "cancel": "Cancel",
+    "change": "Change photo",
+    "delete": "Delete photo",
+    "deleteMessage": "It will be deleted from the app. This cannot be undone.",
+    "noCamera": "No access to the camera",
+    "noCameraHint": "Turn it on in your phone's settings, or choose a photo from your gallery.",
+    "settings": "Open settings"
   },
   "summary": {
     "title": "Summary",

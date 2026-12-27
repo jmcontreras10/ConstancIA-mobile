@@ -52,12 +52,14 @@
       "steps": "Escribe un número entero de {{min}} a {{max}}."
     }
   },
+  "month": {
+    "title": "Este mes",
+    "progress": "{{count}} de {{total}}"
+  },
   "measurements": {
     "name": "Medidas",
     "title": "Medidas corporales",
-    "month": "Este mes",
     "pending": "Elige cuáles",
-    "progress": "{{count}} de {{total}}",
     "choose": "Elegir medidas",
     "chooseHint": "Las que quieres seguir. Puedes cambiarlas cuando quieras y no se pierde nada de lo guardado.",
     "noneHint": "Si no eliges ninguna, Medidas no aparece en Inicio. Puedes volver a activarla desde Perfil.",
@@ -106,6 +108,27 @@
       "thigh": "Músculo de la pierna",
       "calf": "Músculo de la pierna"
     }
+  },
+  "photos": {
+    "name": "Fotos",
+    "poses": {
+      "front": "Frente",
+      "side": "Lado",
+      "back": "Espalda"
+    },
+    "hint": "Toca una para tomarla o elegirla de tu galería. Se quedan dentro de la app y tu galería no cambia.",
+    "label": "Foto: {{pose}}",
+    "saved": "Guardada",
+    "missing": "Sin foto",
+    "camera": "Cámara",
+    "gallery": "Galería",
+    "cancel": "Cancelar",
+    "change": "Cambiar foto",
+    "delete": "Borrar foto",
+    "deleteMessage": "Se borrará de la app. No se puede deshacer.",
+    "noCamera": "Sin acceso a la cámara",
+    "noCameraHint": "Actívalo en los ajustes de tu teléfono o elige una foto de tu galería.",
+    "settings": "Abrir ajustes"
   },
   "summary": {
     "title": "Resumen",

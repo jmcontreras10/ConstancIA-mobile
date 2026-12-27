@@ -80,6 +80,9 @@ Two more rows, logged monthly, in their own group below the daily ones. They loo
 
 - **Measurements:** the ones the user chose, in cm or inches, with a tape measure. See section 13.
 - **Photos:** front, side and back.
+  - The three are shown together. Tapping an empty one offers the camera or the gallery, and the photo is saved as soon as it is accepted. Tapping a saved one opens it large, to change it or delete it. Deleting asks first.
+  - There is one photo of each pose per day. The row counts the poses of the month, even if they are from different days.
+  - A photo is saved on the day chosen in the form, also when it comes from the gallery and was taken earlier.
 
 They turn green when complete and go back to gray at the start of the next month. They can be logged more than once a month.
 
@@ -521,7 +524,7 @@ A workout that follows the plan above. It points to the plan and its session, an
 - **Identifiers** are generated on the phone and are unique (UUID). They are shortened in the examples. Starter exercises have a fixed one instead, such as `dumbbell-row`, which never changes.
 - **Dates** are `YYYY-MM-DD` text using the local day, so a late-night entry does not move to another day.
 - **Calculated values are not stored.** Averages, trend, records, total load, workout duration and goal progress come from the entries.
-- **Photos** are stored as files on the phone. The document holds only the file name.
+- **Photos** are stored as files on the phone, only inside the app. The phone's gallery is never changed, and the photos are lost if the app is deleted. The document holds only the file name. Changing or deleting a photo also deletes its file.
 - **Flexibility has limits.** The app validates each document before saving it, so there are no negative reps, for example.
 
 ### 9.5 Persistence
