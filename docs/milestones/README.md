@@ -30,8 +30,8 @@ Every screen is reviewed in light and dark. Technical choices that are still pen
 | 11 | [Body measurements](11-measurements.md) | 5.2, 13 | 3 | Approved |
 | 12 | [Progress photos](12-progress-photos.md) | 5.2, 9.4 | 11 | Approved |
 | 13 | [Progress: body and habits](13-progress-body-and-habits.md) | 8.1, 8.3 | 4, 9, 12 | Approved |
-| 14 | [Progress: training](14-progress-training.md) | 7.3, 8.2 | 10, 13 | In review |
-| 15 | [Final check](15-final-check.md) | All | 1 to 14 | To do |
+| 14 | [Progress: training](14-progress-training.md) | 7.3, 8.2 | 10, 13 | Approved |
+| 15 | [Final check](15-final-check.md) | All | 1 to 14 | In review |
 
 Status is one of: To do, In progress, In review, Approved.
 

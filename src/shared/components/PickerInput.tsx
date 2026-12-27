@@ -21,6 +21,8 @@ type Props = {
   onChange: (date: Date) => void;
   min?: Date;
   max?: Date;
+  /** For a day many years away, such as a date of birth: on Android it first asks for the year. */
+  yearFirst?: boolean;
   error?: string;
   /** Next to the box. It receives how to close the wheels. */
   beside?: (close: () => void) => ReactNode;
@@ -28,7 +30,19 @@ type Props = {
 
 /** A day or a time, with the phone's own picker: wheels below the field on iOS, a dialog on Android. */
 export function PickerInput(props: Props) {
-  const { label, mode, text, empty = false, value, onChange, min, max, error, beside } = props;
+  const {
+    label,
+    mode,
+    text,
+    empty = false,
+    value,
+    onChange,
+    min,
+    max,
+    yearFirst,
+    error,
+    beside,
+  } = props;
   const { t } = useTranslation();
   const language = useLanguage();
   const { colors, isDark } = useTheme();
@@ -44,7 +58,7 @@ export function PickerInput(props: Props) {
   function onPress() {
     Keyboard.dismiss();
     if (Platform.OS === 'android') {
-      DateTimePickerAndroid.open({ ...picker, mode, startOnYearSelection: empty });
+      DateTimePickerAndroid.open({ ...picker, mode, startOnYearSelection: empty && yearFirst });
     } else {
       setOpen(!open);
     }

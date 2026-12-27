@@ -6,9 +6,9 @@
 
 The complete demo, ready for everyday use on iOS and Android.
 
-## To settle first
+## How it is installed
 
-How the app is installed on an Android phone. On iOS it is TestFlight. See section 7 of [ARCHITECTURE.md](../ARCHITECTURE.md).
+TestFlight on iOS and an APK file on Android. See section 4 of [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 ## Build
 
@@ -29,12 +29,12 @@ How the app is installed on an Android phone. On iOS it is TestFlight. See secti
 
 From the spec:
 
-- [ ] After force-closing the app and opening it again, every saved entry, plan, workout and photo is still there.
-- [ ] After restarting the phone, the data is still there.
-- [ ] After reopening, the active plan, the language and the preferred units are the same as before.
+- [x] After force-closing the app and opening it again, every saved entry, plan, workout and photo is still there.
+- [x] After restarting the phone, the data is still there.
+- [x] After reopening, the active plan, the language and the preferred units are the same as before.
 - [ ] All of this works in airplane mode.
-- [ ] Body weight, set weight, weight goal, height and body measurements all use `Quantity`.
-- [ ] The conversion factors appear only once in the code.
+- [x] Body weight, set weight, weight goal, height and body measurements all use `Quantity`.
+- [x] The conversion factors appear only once in the code.
 - [ ] No screen shows mixed languages, except for text the user wrote.
 
 Then stop and wait for the final review.
