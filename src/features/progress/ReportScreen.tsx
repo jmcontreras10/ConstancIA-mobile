@@ -1,25 +1,25 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { ChipSelector } from '@/shared/components/ChipSelector';
 import { LoadError } from '@/shared/components/LoadError';
-import { OptionSelector } from '@/shared/components/OptionSelector';
 import { PeriodSelector } from '@/shared/components/PeriodSelector';
 import { Screen } from '@/shared/components/Screen';
-import type { LocalDay } from '@/shared/dates/localDay';
-import { daysOf, type Period, periods } from '@/shared/dates/period';
+import { daysOf, periods } from '@/shared/dates/period';
 import { useToday } from '@/shared/dates/useToday';
 import { useProfile } from '@/shared/profile/useProfile';
 import { fontSizes, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import { type MeasurementType, measurementTypes } from '@/shared/types/measurement';
 import type { Profile } from '@/shared/types/profile';
-import { type Unit, units } from '@/shared/types/quantity';
+import { units } from '@/shared/types/quantity';
 
 import { Chart } from './Chart';
+import { Empty, Key, Legend, UnitSwitch } from './ReportParts';
 import {
+  type About,
   type BarMetric,
   barMetrics,
   barReport,
@@ -29,15 +29,15 @@ import {
   weightReport,
   zeroAxis,
 } from './reports';
+import { TotalsReport } from './TotalsReport';
 import { useActiveGoals, useLogs, useMeasured } from './useProgress';
 import { inUnit, useReportTexts } from './useReportTexts';
 
-const metrics = ['weight', ...barMetrics, 'measurements'] as const;
+const metrics = ['weight', ...barMetrics, 'measurements', 'load', 'workouts'] as const;
 const isNumber = (value: number | null | undefined) => typeof value === 'number';
 
 /** One report in full. */
 export function ReportScreen() {
-  const { t } = useTranslation();
   const params = useLocalSearchParams<{ metric: string; period?: string }>();
   const router = useRouter();
   const today = useToday();
@@ -52,7 +52,7 @@ export function ReportScreen() {
   const about = { period, today };
   return (
     <Screen
-      title={metric === 'measurements' ? t('measurements.name') : texts.names[metric]}
+      title={texts.names[metric]}
       onBack={() => (router.canGoBack() ? router.back() : router.replace('/progress'))}
     >
       <PeriodSelector selected={period} onSelect={setPeriod} />
@@ -60,14 +60,14 @@ export function ReportScreen() {
         <WeightReport profile={profile} {...about} />
       ) : metric === 'measurements' ? (
         <SizeReport profile={profile} {...about} />
+      ) : metric === 'load' || metric === 'workouts' ? (
+        <TotalsReport metric={metric} profile={profile} {...about} />
       ) : (
         <BarsReport metric={metric} {...about} />
       )}
     </Screen>
   );
 }
-
-type About = { period: Period; today: LocalDay };
 
 function WeightReport({ profile, period, today }: About & { profile: Profile }) {
   const { t } = useTranslation();
@@ -260,76 +260,7 @@ function SizeReport({ profile, period, today }: About & { profile: Profile }) {
   );
 }
 
-/** Changes only what is shown here: not what is saved, nor the preferred unit. */
-function UnitSwitch<T extends Unit>(props: {
-  options: readonly T[];
-  selected: T;
-  onSelect: (unit: T) => void;
-}) {
-  const { t } = useTranslation();
-
-  return (
-    <View style={styles.unit}>
-      <OptionSelector label={t('progress.unit')} {...props} />
-    </View>
-  );
-}
-
-function Empty({ toLog }: { toLog: string }) {
-  const { t } = useTranslation();
-  const { colors } = useTheme();
-
-  return (
-    <Text style={[styles.empty, { color: colors.textMuted }]}>
-      {`${t('progress.empty')} ${toLog}`}
-    </Text>
-  );
-}
-
-const Legend = ({ children }: { children: ReactNode }) => (
-  <View style={styles.legend}>{children}</View>
-);
-
-/** What a mark of the chart means. */
-function Key({
-  look,
-  text,
-}: {
-  look: 'line' | 'dashedLine' | 'goal' | 'dot' | 'band';
-  text: string;
-}) {
-  const { colors } = useTheme();
-  const color = look === 'goal' ? colors.faint : colors.textMuted;
-
-  return (
-    <View style={styles.key}>
-      {look === 'line' ? (
-        <View style={[styles.line, { backgroundColor: colors.accent }]} />
-      ) : look === 'dot' ? (
-        <View style={[styles.dot, { backgroundColor: colors.faint }]} />
-      ) : look === 'band' ? (
-        <View style={[styles.band, { backgroundColor: colors.goal }]} />
-      ) : (
-        <View style={styles.dashes}>
-          <View style={[styles.dash, { backgroundColor: color }]} />
-          <View style={[styles.dash, { backgroundColor: color }]} />
-        </View>
-      )}
-      <Text style={[styles.small, { color: colors.textMuted }]}>{text}</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   report: { gap: spacing.md },
-  unit: { alignSelf: 'flex-end' },
-  empty: { fontSize: fontSizes.body },
   small: { fontSize: fontSizes.small },
-  legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.md, rowGap: spacing.sm },
-  key: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  line: { width: 18, height: 3 },
-  dot: { width: 6, height: 6, borderRadius: 3 },
-  band: { width: 18, height: 12 },
-  dashes: { flexDirection: 'row', gap: 4 },
-  dash: { width: 7, height: 2 },
 });

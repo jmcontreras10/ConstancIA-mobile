@@ -92,7 +92,7 @@ src/
 - **Character:** sober. Plain surfaces, plenty of space, and color only for what matters.
 - **Color:** the Midnight palette, plain grays with a very dark blue as the main color: `#172554` in light and `#A9C1F5` in dark. Green only means "logged", or already added in the exercise picker, and red only means an error.
 - **Saving in Profile:** the written fields share one Save button, which appears when something changed. The language and the preferred units are saved when tapped.
-- **Exercises:** they have no section. The picker lives in `shared/exercises/`, and only Train and Plan open it.
+- **Exercises:** they have no section. The picker lives in `shared/exercises/`, and Train and Plan open it. Progress does too, only to choose between the ones already done.
 - **Supersets:** what Train and Plan share, such as choosing, grouping and showing the exercises, lives in `shared/supersets/`. Logging them belongs to Train.
 - **Suggested values:** shown in gray inside the empty box, and accepted by saving. The first case is a new set, which suggests the last weight and reps.
 - **Drawers:** the ones that come from the bottom are the phone's own sheet (`formSheet`). The list of the workout is the side `Drawer` of Expo Router. Both open and close like in any other app.

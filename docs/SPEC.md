@@ -164,13 +164,13 @@ The app comes with a starter list of exercises. Each one has:
 
 Users can also create their own, with a required name and everything else optional. Two exercises cannot share a name, so that an exercise's history is not split. Capitals, accents and extra spaces do not make a name different, and a starter exercise's name is taken in both languages.
 
-The exercises have no section of their own. They are reached only through the picker, while logging a free workout or creating a plan. An exercise with no muscle group appears only when the list is not filtered.
+The exercises have no section of their own. They are reached only through the picker, while logging a free workout, creating a plan or choosing which one to see in Progress. An exercise with no muscle group appears only when the list is not filtered.
 
 **Catalog.** The starter exercises form a catalog with a version. The app includes one, so it works with no connection, and a future server can send a newer one that adds exercises or corrects them. An update never removes an exercise, because workouts and plans may point to it, and never touches the ones the user created. If it brings a name the user already had, both stay, each with its history.
 
 The starter list also has **cardio**, such as running, swimming and cycling. These use the Time method and have their own Cardio group in the filter. Distance is not logged in the demo.
 
-**Exercise picker.** One reusable component finds or creates an exercise. It searches by name as the user types, without caring about capitals or accents, can filter by muscle group, and offers to create the exercise if it does not exist. The same component is used when creating a plan, in a free workout and when adding an exercise during a planned one.
+**Exercise picker.** One reusable component finds or creates an exercise. It searches by name as the user types, without caring about capitals or accents, can filter by muscle group, and offers to create the exercise if it does not exist. The same component is used when creating a plan, in a free workout and when adding an exercise during a planned one. Progress uses it too, to choose which exercise to see: there it lists only the ones already done, and creates none.
 
 ### 6.4 How each exercise is counted
 
@@ -308,7 +308,7 @@ The total load is compared with something familiar, such as "You lifted the equi
 | African elephant | 6,000 kg |
 | Humpback whale | 30,000 kg |
 
-A whale is too much for a single day, so it appears as a monthly achievement that adds up every workout.
+A whale is too much for a single day, so it appears in Progress as a monthly achievement that adds up every workout (section 8.2).
 
 A workout with no weight, such as 30 minutes of swimming, shows the total time of its sets instead of a load and a comparison.
 
@@ -352,9 +352,11 @@ Opening a workout shows its exercises with their sets and comments, its load, it
 
 This is a visual view of what is logged in Home and Train. Nothing is logged on this screen.
 
-At the top is the same selector as in Home: week, month, quarter or year. It opens on month, because measurements and photos are logged once a month.
+At the top, **Body** and **Training** choose which reports are shown. It opens on Body.
 
-Below it there is one card per report, with its name, its value and a small chart. Tapping a card opens the report in full, where the period can be changed too. A report without data says what to log to start seeing it.
+Below is the same selector as in Home: week, month, quarter or year. It opens on month, because measurements and photos are logged once a month.
+
+Under both there is one card per report, with its name, its value and a small chart. Tapping a card opens the report in full, where the period can be changed too. A report without data says what to log to start seeing it.
 
 **Unit switch.** Every report that shows weights has a kg/lb switch, and every report that shows lengths has a cm/in switch. It changes only what is displayed, never the saved entries or the preferred units in Profile. Each report opens in the preferred unit.
 
@@ -381,11 +383,23 @@ Below it there is one card per report, with its name, its value and a small char
 
 ### 8.2 Training
 
-- **Weight lifted per exercise:** pick an exercise to see the heaviest weight of each workout, with its reps. Timed exercises show the longest duration.
-- **Records:** the heaviest weight for each exercise and the date it was reached.
+- **Weight lifted per exercise:** pick an exercise to see the heaviest weight of each workout, with its reps. Timed exercises show the longest duration. It opens on the last exercise done.
+- **Records:** the heaviest weight for each exercise and the date it was reached, or the longest duration for timed ones. The newest records go first, and tapping one opens the chart of its exercise.
 - **Total load per week:** how much was lifted across every workout.
 - **Workouts per week:** how many were done, planned or free.
 - **History:** the full list from section 7.4.
+- **Whale of the month:** a bar with the total load of the calendar month, out of the 30,000 kg of a humpback whale. Reaching it says that a whale was lifted, and the bar starts again for the next one. It starts from zero each month.
+
+The rules behind them:
+
+- **What counts:** every finished workout, planned or free. The one in progress counts once it is finished.
+- **Weight or time:** an exercise is timed if most of its sets are. The sets with reps and no weight, such as pull-ups, are not in the chart or the records.
+- **Ties:** repeating the best weight keeps the first date, because that is when it was reached. Weights in different units are compared after converting them.
+- **Two workouts on the same day** share a point in the chart, with the better of the two.
+- **Records and history** look at everything ever done, whatever the period.
+- **Weeks:** are counted back from today, and always have 7 days, so the first one can start a little before the period. For the week period there is one bar per day.
+- **A week with no workouts is a zero,** not a blank, because it is a real result. The weeks before the first workout are left out.
+- **Values on the cards:** the last point of the exercise chart, and the average per week for the load and the workouts.
 
 ### 8.3 Consistency
 

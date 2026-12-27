@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { memo, useDeferredValue, useState } from 'react';
+import { memo, useDeferredValue, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -22,18 +22,24 @@ type Props = {
   start?: PickerFilter;
   /** A text for the exercises that are already done, by id. They get a check too. */
   marks?: Record<string, string>;
+  /** The ids of the only ones to list. Without it, all of them. */
+  only?: string[];
   onPick: (exercise: ListedExercise, filter: PickerFilter) => void;
-  /** What was searched and the chosen group, to start the new exercise with them. */
-  onCreate: (name: string, group: MuscleGroup | null) => void;
+  /** What was searched and the chosen group, to start the new exercise with them. Without it, none can be created. */
+  onCreate?: (name: string, group: MuscleGroup | null) => void;
   /** Opens what the exercise is, without choosing it. */
   onDetails: (exercise: ListedExercise) => void;
 };
 
 /** The only way to find an exercise: by name, by muscle group, or creating it. */
-export function ExercisePicker({ start, marks, onPick, onCreate, onDetails }: Props) {
+export function ExercisePicker({ start, marks, only, onPick, onCreate, onDetails }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { status, exercises, reload } = useExercises();
+  const { status, exercises: all, reload } = useExercises();
+  const exercises = useMemo(
+    () => (only ? all.filter(({ id }) => only.includes(id)) : all),
+    [all, only],
+  );
   const [search, setSearch] = useState(start?.search ?? '');
   const [group, setGroup] = useState(start?.group ?? null);
   // The list waits for the text, so drawing it never makes the box lose letters typed fast.
@@ -84,7 +90,7 @@ export function ExercisePicker({ start, marks, onPick, onCreate, onDetails }: Pr
         onPick={onPick}
         onDetails={onDetails}
       />
-      {name && !exists ? (
+      {onCreate && name && !exists ? (
         <LinkButton
           icon="add"
           title={t('exercises.create', { name })}
