@@ -22,11 +22,11 @@ The Progress tab also shows the weight lifted per exercise, records, weekly load
 
 From the spec:
 
-- [ ] A record set in a free workout counts the same as one from the plan.
-- [ ] 120 lb counts as less than 55 kg when finding the record.
+- [x] A record set in a free workout counts the same as one from the plan.
+- [x] 120 lb counts as less than 55 kg when finding the record.
 
 Also:
 
-- [ ] Each training report with weights has the kg/lb switch.
+- [x] Each training report with weights has the kg/lb switch.
 
 Then stop and wait for the review. Do not start the next milestone.

@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -20,6 +20,8 @@ export function HistoryScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
+  // Progress opens this same list.
+  const tab = useLocalSearchParams<{ from?: string }>().from === 'progress' ? 'progress' : 'train';
   const texts = useWorkoutTexts();
   const list = useExercises();
   const sessions = useSessions();
@@ -28,8 +30,8 @@ export function HistoryScreen() {
   return (
     <Screen
       title={t('history.title')}
-      backTitle={t('tabs.train')}
-      onBack={() => (router.canGoBack() ? router.back() : router.replace('/train'))}
+      backTitle={t(`tabs.${tab}`)}
+      onBack={() => (router.canGoBack() ? router.back() : router.replace(`/${tab}`))}
     >
       {[status, list.status, sessions.status].includes('error') ? (
         <LoadError onRetry={() => void Promise.all([reload(), list.reload(), sessions.reload()])} />

@@ -4,17 +4,6 @@ import type { Workout } from '@/shared/types/workout';
 
 /** What a workout adds up to. It is calculated each time and never stored. */
 
-/** Weight × reps of every set, each weight as it was entered. Per side never changes it. */
-export function totalLoad(workout: Workout, unit: Weight['unit']): Weight {
-  let value = 0;
-  for (const { sets } of workout.exercises) {
-    for (const set of sets) {
-      if ('reps' in set && set.weight) value += convert(set.weight, unit).value * set.reps;
-    }
-  }
-  return { value, unit };
-}
-
 /** The time of every timed set, in seconds. */
 export function totalTime(workout: Workout): number {
   return workout.exercises
@@ -43,7 +32,7 @@ export function finishTimeAt(startedAt: string, clock: Date): Date {
   return finish;
 }
 
-/** From the lightest to the heaviest, in kg. The whale is left for the monthly achievement. */
+/** From the lightest to the heaviest, in kg. The whale is the monthly achievement of Progress. */
 const references = [
   ['bicycle', 10],
   ['washingMachine', 70],

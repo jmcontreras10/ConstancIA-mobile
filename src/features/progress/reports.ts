@@ -22,6 +22,9 @@ export type BarMetric = DailyAmount;
 export const read = (log: DailyLog, metric: BarMetric): number | undefined =>
   metric === 'kcal' || metric === 'proteinG' ? log.nutrition?.[metric] : log[metric];
 
+/** What every report needs to know: the period that ends today. */
+export type About = { period: Period; today: LocalDay };
+
 /** A place in a chart, from left to right: one day, or several when they share a bar. */
 export type Slot = { from: LocalDay; to: LocalDay };
 
@@ -142,13 +145,19 @@ export function zeroAxis(values: number[], unitSize = 1): Axis {
   return { bottom: 0, top: Math.ceil((highest * unitSize) / step) * step, step };
 }
 
+/** The same for seconds: a step that is easy to read on a clock. */
+export function timeStep(size: number): number {
+  const steps = [5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600];
+  return steps.find((step) => step >= size) ?? Math.ceil(size / 3600) * 3600;
+}
+
 /** For lines: it adjusts to the data, so small changes can be seen. */
-export function fittedAxis(values: number[]): Axis {
+export function fittedAxis(values: number[], stepFor = roundStep): Axis {
   const lowest = Math.min(...values);
   const highest = Math.max(...values);
   // With a single value there is nothing to compare, so it goes in the middle.
   const space = highest - lowest < 1 ? 1 : 0;
-  const step = roundStep((highest - lowest + 2 * space) / 4);
+  const step = stepFor((highest - lowest + 2 * space) / 4);
   // A little room at both ends, so no point is cut by the edge.
   const room = 0.1;
   return {

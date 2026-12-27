@@ -1,24 +1,29 @@
 import { useTranslation } from 'react-i18next';
 
 import { formatAmount } from '@/shared/dailyLogs/amounts';
+import { formatDuration } from '@/shared/dates/duration';
 import { formatLocalDay, formatShortDay } from '@/shared/dates/localDay';
 import { useLanguage } from '@/shared/i18n';
 import { convert, formatNumber, formatQuantity, formatWhole } from '@/shared/quantity/quantity';
 import type { Length, Quantity, Unit, Weight } from '@/shared/types/quantity';
 
 import type { BarMetric, ChartGoal, Slot } from './reports';
+import type { Best, Total } from './training';
 
 /** How the reports are written, in the active language. */
 export function useReportTexts() {
   const { t } = useTranslation();
   const language = useLanguage();
 
-  const names: Record<BarMetric | 'weight', string> = {
+  const names: Record<BarMetric | 'weight' | 'measurements' | Total, string> = {
     weight: t('log.weight.name'),
     kcal: t('summary.kcal'),
     proteinG: t('summary.proteinG'),
     sleepMinutes: t('log.sleep.name'),
     steps: t('log.steps.name'),
+    measurements: t('measurements.name'),
+    load: t('progress.load'),
+    workouts: t('progress.workouts'),
   };
 
   /** What was typed is shown as it is. What is converted or averaged has one decimal. */
@@ -29,8 +34,29 @@ export function useReportTexts() {
 
   const amount = (metric: BarMetric, value: number) => formatAmount(metric, value, language);
 
+  /** A total load, with no decimals. */
+  const load = (value: number, unit: Unit) => `${formatWhole(value, language)} ${unit}`;
+
+  /** The best set of an exercise. A time has no unit, so it ignores it. */
+  function best(set: Best, unit: Weight['unit']) {
+    if ('seconds' in set) return formatDuration(set.seconds);
+    const weight = saved(set.weight, unit);
+    return set.perSide ? t('workout.done.perSide', { weight }) : weight;
+  }
+
   return {
     names,
+    best,
+    /** The best set with its reps, such as 60 kg × 8. */
+    bestSet: (set: Best, unit: Weight['unit']) =>
+      'seconds' in set
+        ? best(set, unit)
+        : t('workout.done.weightReps', { weight: best(set, unit), reps: set.reps }),
+    load,
+    /** What the workouts of a week add up to. */
+    total: (metric: Total, value: number, unit: Unit) =>
+      metric === 'load' ? load(value, unit) : formatNumber(value, language, 1),
+    whole: (value: number) => formatWhole(value, language),
     amount,
     saved,
     calculated: (value: number, unit: Unit) => `${formatNumber(value, language, 1)} ${unit}`,
@@ -42,6 +68,14 @@ export function useReportTexts() {
       from === to
         ? formatLocalDay(from, language)
         : t('progress.week', {
+            from: formatShortDay(from, language),
+            to: formatLocalDay(to, language),
+          }),
+    /** The days of a bar that adds up instead of averaging. */
+    days: ({ from, to }: Slot) =>
+      from === to
+        ? formatLocalDay(from, language)
+        : t('progress.days', {
             from: formatShortDay(from, language),
             to: formatLocalDay(to, language),
           }),

@@ -9,9 +9,10 @@ import { fontSizes, radii, spacing } from '@/shared/theme/theme';
 import { useTheme } from '@/shared/theme/useTheme';
 import { units } from '@/shared/types/quantity';
 import type { Workout } from '@/shared/types/workout';
+import { totalLoad } from '@/shared/workouts/totalLoad';
 
 import { formatDuration } from '@/shared/dates/duration';
-import { compareLoad, durationOf, totalLoad, totalTime } from './summary';
+import { compareLoad, durationOf, totalTime } from './summary';
 import { countSets } from './workout';
 
 /** What a workout adds up to: its load or its time, how long it took and its sets. */
