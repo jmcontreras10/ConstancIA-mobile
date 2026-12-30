@@ -25,7 +25,7 @@ The server work follows `docs/platform/PLAN.md` instead of the milestones, and d
 
 React Native with Expo SDK 58, strict TypeScript, Expo Router, SQLite, Zod, i18next, Jest, ESLint and Prettier. The full list is in `docs/ARCHITECTURE.md`. Ask before adding a library that is not there.
 
-The server uses FastAPI, MongoDB and Docker. See section 8 of `docs/ARCHITECTURE.md`.
+The server uses FastAPI, MongoDB and Docker. See `docs/platform/ARCHITECTURE.md`, which also lists the pending choices of the server.
 
 `./dev` starts the server and runs every check of both parts, the same ones as CI. Run it before opening a pull request.
 
