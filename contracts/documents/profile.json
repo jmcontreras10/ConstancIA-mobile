@@ -1,0 +1,151 @@
+{
+  "valid": [
+    {
+      "why": "everything",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000004",
+        "name": "Alex",
+        "dateOfBirth": "1995-05-20",
+        "height": {
+          "value": 175,
+          "unit": "cm"
+        },
+        "language": "en",
+        "preferredUnits": {
+          "weight": "kg",
+          "length": "in"
+        },
+        "measurements": [
+          "waist",
+          "biceps"
+        ],
+        "description": "Training for strength."
+      }
+    },
+    {
+      "why": "only what is required",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000004",
+        "name": "Alex",
+        "dateOfBirth": "1995-05-20",
+        "height": {
+          "value": 175,
+          "unit": "cm"
+        },
+        "language": "en",
+        "preferredUnits": {
+          "weight": "kg",
+          "length": "in"
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "why": "no name",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000004",
+        "dateOfBirth": "1995-05-20",
+        "height": {
+          "value": 175,
+          "unit": "cm"
+        },
+        "language": "en",
+        "preferredUnits": {
+          "weight": "kg",
+          "length": "in"
+        },
+        "measurements": [
+          "waist",
+          "biceps"
+        ],
+        "description": "Training for strength."
+      }
+    },
+    {
+      "why": "born in the future",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000004",
+        "name": "Alex",
+        "dateOfBirth": "2999-01-01",
+        "height": {
+          "value": 175,
+          "unit": "cm"
+        },
+        "language": "en",
+        "preferredUnits": {
+          "weight": "kg",
+          "length": "in"
+        },
+        "measurements": [
+          "waist",
+          "biceps"
+        ],
+        "description": "Training for strength."
+      }
+    },
+    {
+      "why": "a height out of range",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000004",
+        "name": "Alex",
+        "dateOfBirth": "1995-05-20",
+        "height": {
+          "value": 20,
+          "unit": "cm"
+        },
+        "language": "en",
+        "preferredUnits": {
+          "weight": "kg",
+          "length": "in"
+        },
+        "measurements": [
+          "waist",
+          "biceps"
+        ],
+        "description": "Training for strength."
+      }
+    },
+    {
+      "why": "an unknown language",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000004",
+        "name": "Alex",
+        "dateOfBirth": "1995-05-20",
+        "height": {
+          "value": 175,
+          "unit": "cm"
+        },
+        "language": "xx",
+        "preferredUnits": {
+          "weight": "kg",
+          "length": "in"
+        },
+        "measurements": [
+          "waist",
+          "biceps"
+        ],
+        "description": "Training for strength."
+      }
+    },
+    {
+      "why": "a system instead of two units",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000004",
+        "name": "Alex",
+        "dateOfBirth": "1995-05-20",
+        "height": {
+          "value": 175,
+          "unit": "cm"
+        },
+        "language": "en",
+        "preferredUnits": "metric",
+        "measurements": [
+          "waist",
+          "biceps"
+        ],
+        "description": "Training for strength."
+      }
+    }
+  ]
+}

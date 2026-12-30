@@ -1,0 +1,2021 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ConstancIA API",
+    "version": "1"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "description": "Answers only if the database does too.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/accounts": {
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Create Account",
+        "description": "Creates an account and logs in.",
+        "operationId": "create_account_v1_accounts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAccount"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionCreated"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions": {
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Log In",
+        "operationId": "log_in_v1_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionCreated"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/current": {
+      "delete": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Log Out",
+        "description": "Ends this session only. The data stays on the phone and on the server.",
+        "operationId": "log_out_v1_sessions_current_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/account": {
+      "get": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Get Account",
+        "operationId": "get_account_v1_account_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/account/password": {
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Change Password",
+        "description": "Ends every other session.",
+        "operationId": "change_password_v1_account_password_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/account/deletion": {
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "Delete Account",
+        "description": "Deletes the account and everything the server has of it, at once and for good.",
+        "operationId": "delete_account_v1_account_deletion_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountDeletion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/sync/changes": {
+      "get": {
+        "tags": [
+          "sync"
+        ],
+        "summary": "Pull",
+        "description": "What changed after a cursor, oldest first. From 0, it restores everything.",
+        "operationId": "pull_v1_sync_changes_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "documentsVersion",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Documentsversion"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "After"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 500,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangesPage"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Client Error"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "sync"
+        ],
+        "summary": "Push",
+        "description": "Saves the changes made on the phone, in order.",
+        "operationId": "push_v1_sync_changes_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Push"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushResults"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Client Error"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Server Error"
+          }
+        }
+      }
+    },
+    "/v1/catalog": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Get Catalog",
+        "description": "The whole catalog, without logging in. Its `ETag` is the version in quotes, as in `\"2\"`.",
+        "operationId": "get_catalog_v1_catalog_get",
+        "parameters": [
+          {
+            "name": "if-none-match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-None-Match"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Client Error"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Server Error"
+          },
+          "304": {
+            "description": "The phone already has the latest one"
+          }
+        }
+      }
+    },
+    "/v1/ai/exercise-alternatives": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Suggest Alternatives",
+        "description": "What to do when a machine is taken. Only exercises of the catalog.",
+        "operationId": "suggest_alternatives_v1_ai_exercise_alternatives_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlternativesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Alternatives"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/ai/coaching": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Coach",
+        "description": "What the last weeks show and what to try next. Never medical advice.",
+        "operationId": "coach_v1_ai_coaching_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CoachingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Coaching"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/ai/usage": {
+      "get": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Get Usage",
+        "description": "What this account used today.",
+        "operationId": "get_usage_v1_ai_usage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Usage"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Account": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "createdAt"
+        ],
+        "title": "Account"
+      },
+      "AccountDeletion": {
+        "properties": {
+          "password": {
+            "$ref": "#/components/schemas/Password"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "password"
+        ],
+        "title": "AccountDeletion"
+      },
+      "Allowance": {
+        "properties": {
+          "used": {
+            "$ref": "#/components/schemas/Count"
+          },
+          "limit": {
+            "$ref": "#/components/schemas/Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "used",
+          "limit"
+        ],
+        "title": "Allowance"
+      },
+      "Alternative": {
+        "properties": {
+          "exerciseId": {
+            "$ref": "#/components/schemas/CatalogId"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "exerciseId"
+        ],
+        "title": "Alternative"
+      },
+      "Alternatives": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "fallbackReason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FallbackReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/Alternative"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Alternatives"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "alternatives"
+        ],
+        "title": "Alternatives"
+      },
+      "AlternativesRequest": {
+        "properties": {
+          "exerciseId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CatalogId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "muscleGroup": {
+            "$ref": "#/components/schemas/MuscleGroup"
+          },
+          "excludeIds": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogId"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Excludeids",
+            "default": []
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "muscleGroup",
+          "language"
+        ],
+        "title": "AlternativesRequest"
+      },
+      "Amount": {
+        "type": "number",
+        "minimum": 0.0
+      },
+      "Applied": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "applied",
+            "title": "Status",
+            "default": "applied"
+          },
+          "seq": {
+            "$ref": "#/components/schemas/Seq"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "seq"
+        ],
+        "title": "Applied"
+      },
+      "Catalog": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Version"
+          },
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogExercise"
+            },
+            "type": "array",
+            "title": "Exercises"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "exercises"
+        ],
+        "title": "Catalog"
+      },
+      "CatalogExercise": {
+        "properties": {
+          "_id": {
+            "$ref": "#/components/schemas/CatalogId"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Description"
+          },
+          "muscleGroup": {
+            "$ref": "#/components/schemas/MuscleGroup"
+          },
+          "movement": {
+            "$ref": "#/components/schemas/Movement"
+          },
+          "equipment": {
+            "items": {
+              "$ref": "#/components/schemas/Equipment"
+            },
+            "type": "array",
+            "title": "Equipment"
+          },
+          "timed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timed"
+          },
+          "link": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Link"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "_id",
+          "name",
+          "description",
+          "muscleGroup",
+          "movement",
+          "equipment"
+        ],
+        "title": "CatalogExercise"
+      },
+      "CatalogId": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "ChangeResult": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Applied"
+          },
+          {
+            "$ref": "#/components/schemas/Conflict"
+          },
+          {
+            "$ref": "#/components/schemas/Rejected"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "status",
+          "mapping": {
+            "applied": "#/components/schemas/Applied",
+            "conflict": "#/components/schemas/Conflict",
+            "rejected": "#/components/schemas/Rejected"
+          }
+        }
+      },
+      "ChangesPage": {
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/RemoteChange"
+            },
+            "type": "array",
+            "title": "Changes"
+          },
+          "cursor": {
+            "$ref": "#/components/schemas/Seq"
+          },
+          "hasMore": {
+            "type": "boolean",
+            "title": "Hasmore"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "changes",
+          "cursor",
+          "hasMore"
+        ],
+        "title": "ChangesPage"
+      },
+      "Coaching": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "fallbackReason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FallbackReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CoachingItem"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "items"
+        ],
+        "title": "Coaching"
+      },
+      "CoachingItem": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "observation",
+              "suggestion"
+            ],
+            "title": "Kind"
+          },
+          "metric": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Metric"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exerciseIndex": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Count"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RuleCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "title": "CoachingItem"
+      },
+      "CoachingRequest": {
+        "properties": {
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "weeks": {
+            "items": {
+              "$ref": "#/components/schemas/Week"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Weeks"
+          },
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/ExerciseTrend"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Exercises",
+            "default": []
+          },
+          "goals": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Goals"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "language",
+          "weeks"
+        ],
+        "title": "CoachingRequest",
+        "description": "Only numbers calculated on the phone: no name, date of birth, notes or photos."
+      },
+      "Collection": {
+        "type": "string",
+        "enum": [
+          "profile",
+          "exercises",
+          "plans",
+          "dailyLogs",
+          "measurements",
+          "workouts"
+        ]
+      },
+      "Conflict": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "conflict",
+            "title": "Status",
+            "default": "conflict"
+          },
+          "current": {
+            "$ref": "#/components/schemas/RemoteChange"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "current"
+        ],
+        "title": "Conflict",
+        "description": "Nothing was saved. The phone merges both and sends the result."
+      },
+      "Count": {
+        "type": "integer",
+        "minimum": 0.0
+      },
+      "Credentials": {
+        "properties": {
+          "email": {
+            "$ref": "#/components/schemas/Email"
+          },
+          "password": {
+            "$ref": "#/components/schemas/Password"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "Credentials"
+      },
+      "Day": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "Description": {
+        "properties": {
+          "en": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "En"
+          },
+          "es": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Es"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "en",
+          "es"
+        ],
+        "title": "Description"
+      },
+      "Document": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "Email": {
+        "type": "string",
+        "format": "email"
+      },
+      "Equipment": {
+        "type": "string",
+        "enum": [
+          "barbell",
+          "dumbbell",
+          "machine",
+          "cable",
+          "bench",
+          "rack",
+          "pull-up-bar",
+          "box",
+          "rope"
+        ]
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "invalid_request",
+          "unauthorized",
+          "wrong_credentials",
+          "email_taken",
+          "too_many_attempts",
+          "app_outdated",
+          "cursor_invalid",
+          "not_found",
+          "not_implemented",
+          "server_error"
+        ]
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "ExerciseTrend": {
+        "properties": {
+          "exerciseId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CatalogId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "muscleGroup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MuscleGroup"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weeks": {
+            "items": {
+              "$ref": "#/components/schemas/ExerciseWeek"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Weeks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weeks"
+        ],
+        "title": "ExerciseTrend"
+      },
+      "ExerciseWeek": {
+        "properties": {
+          "start": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "sets": {
+            "$ref": "#/components/schemas/Count"
+          },
+          "bestWeightKg": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bestReps": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Count"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "sets"
+        ],
+        "title": "ExerciseWeek"
+      },
+      "FallbackReason": {
+        "type": "string",
+        "enum": [
+          "user_limit",
+          "total_limit",
+          "unavailable",
+          "disabled"
+        ]
+      },
+      "Goals": {
+        "properties": {
+          "weightTargetKg": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sleepMinutesMin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "proteinGMin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kcalMin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kcalMax": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Goals"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "ok"
+          }
+        },
+        "type": "object",
+        "title": "Health"
+      },
+      "Language": {
+        "type": "string",
+        "enum": [
+          "en",
+          "es"
+        ]
+      },
+      "Link": {
+        "type": "string",
+        "maxLength": 500
+      },
+      "LocalChange": {
+        "properties": {
+          "collection": {
+            "$ref": "#/components/schemas/Collection"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "baseSeq": {
+            "$ref": "#/components/schemas/Seq"
+          },
+          "editedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Editedat"
+          },
+          "doc": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Document"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "collection",
+          "id",
+          "baseSeq",
+          "editedAt",
+          "doc"
+        ],
+        "title": "LocalChange"
+      },
+      "Metric": {
+        "type": "string",
+        "enum": [
+          "workouts",
+          "load",
+          "exercise",
+          "body_weight",
+          "sleep",
+          "kcal",
+          "protein",
+          "steps"
+        ]
+      },
+      "Movement": {
+        "type": "string",
+        "enum": [
+          "horizontal-push",
+          "vertical-push",
+          "chest-fly",
+          "horizontal-pull",
+          "vertical-pull",
+          "shoulder-raise",
+          "rear-delt",
+          "elbow-flexion",
+          "elbow-extension",
+          "squat",
+          "lunge",
+          "hinge",
+          "knee-extension",
+          "knee-flexion",
+          "hip-extension",
+          "hip-abduction",
+          "calf-raise",
+          "core-flexion",
+          "core-stability",
+          "core-rotation",
+          "cardio"
+        ]
+      },
+      "MuscleGroup": {
+        "type": "string",
+        "enum": [
+          "chest",
+          "back",
+          "shoulders",
+          "biceps",
+          "triceps",
+          "quads",
+          "hamstrings",
+          "glutes",
+          "calves",
+          "abs",
+          "cardio"
+        ]
+      },
+      "Name": {
+        "properties": {
+          "en": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "En"
+          },
+          "es": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Es"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "en",
+          "es"
+        ],
+        "title": "Name"
+      },
+      "NewAccount": {
+        "properties": {
+          "email": {
+            "$ref": "#/components/schemas/Email"
+          },
+          "password": {
+            "$ref": "#/components/schemas/NewPassword"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "NewAccount"
+      },
+      "NewPassword": {
+        "type": "string",
+        "maxLength": 128,
+        "minLength": 10,
+        "format": "password",
+        "writeOnly": true
+      },
+      "Password": {
+        "type": "string",
+        "maxLength": 128,
+        "minLength": 1,
+        "format": "password",
+        "writeOnly": true
+      },
+      "PasswordChange": {
+        "properties": {
+          "currentPassword": {
+            "$ref": "#/components/schemas/Password"
+          },
+          "newPassword": {
+            "$ref": "#/components/schemas/NewPassword"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "currentPassword",
+          "newPassword"
+        ],
+        "title": "PasswordChange"
+      },
+      "Push": {
+        "properties": {
+          "documentsVersion": {
+            "type": "integer",
+            "title": "Documentsversion"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/LocalChange"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Changes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "documentsVersion",
+          "changes"
+        ],
+        "title": "Push"
+      },
+      "PushResults": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/ChangeResult"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "title": "PushResults"
+      },
+      "Rejected": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "rejected",
+            "title": "Status",
+            "default": "rejected"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "invalid_document",
+              "cannot_delete",
+              "plan_locked"
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "Rejected",
+        "description": "Never valid, so sending it again does not help."
+      },
+      "RemoteChange": {
+        "properties": {
+          "collection": {
+            "$ref": "#/components/schemas/Collection"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "seq": {
+            "$ref": "#/components/schemas/Seq"
+          },
+          "editedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Editedat"
+          },
+          "doc": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Document"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "collection",
+          "id",
+          "seq",
+          "editedAt",
+          "doc"
+        ],
+        "title": "RemoteChange",
+        "description": "The latest version of one document on the server."
+      },
+      "RuleCode": {
+        "type": "string",
+        "enum": [
+          "not_enough_data",
+          "workouts_below_plan",
+          "load_up",
+          "load_down",
+          "exercise_stalled",
+          "sleep_below_goal",
+          "protein_below_goal",
+          "keep_going"
+        ]
+      },
+      "Seq": {
+        "type": "integer",
+        "minimum": 0.0
+      },
+      "SessionCreated": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expiresat"
+          },
+          "account": {
+            "$ref": "#/components/schemas/Account"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "token",
+          "expiresAt",
+          "account"
+        ],
+        "title": "SessionCreated",
+        "description": "The token is only ever sent here. It is kept in the phone's secure storage."
+      },
+      "Source": {
+        "type": "string",
+        "enum": [
+          "ai",
+          "rule"
+        ]
+      },
+      "Usage": {
+        "properties": {
+          "alternatives": {
+            "$ref": "#/components/schemas/Allowance"
+          },
+          "coaching": {
+            "$ref": "#/components/schemas/Allowance"
+          },
+          "resetsAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Resetsat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "alternatives",
+          "coaching",
+          "resetsAt"
+        ],
+        "title": "Usage"
+      },
+      "Week": {
+        "properties": {
+          "start": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "workouts": {
+            "$ref": "#/components/schemas/Count"
+          },
+          "plannedWorkouts": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Count"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "totalLoadKg": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bodyWeightKg": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sleepMinutes": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kcal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "proteinG": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "workouts"
+        ],
+        "title": "Week",
+        "description": "The averages of one week, as Progress shows them. What was not logged is left out."
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "description": "The token received when logging in",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

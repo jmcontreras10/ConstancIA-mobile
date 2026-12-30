@@ -1,12 +1,13 @@
-# ConstancIA mobile
+# ConstancIA
 
-A mobile app for tracking gym progress. The first version is a fully local demo: no login, no server.
+A mobile app for tracking gym progress, in `apps/mobile`, and its server, in `apps/api`. The app works fully on the phone. The account and everything that needs the server are optional.
 
 ## Start here
 
 - `docs/SPEC.md` is the approved specification and the source of truth. Read the sections a milestone names before building it.
 - `docs/milestones/README.md` lists the 15 milestones, in order, with their status. Each one has its own file.
 - `docs/ARCHITECTURE.md` has the technical decisions. Section 7 lists the pending ones and the milestone each one blocks. Do not settle them on your own: ask, then write the answer there.
+- `docs/platform/PLAN.md` has the phases of the server work, and `contracts/` what the app and the server agree on.
 - If the code needs to differ from the spec, agree on the change and update the spec first.
 
 ## One milestone at a time
@@ -16,15 +17,21 @@ A mobile app for tracking gym progress. The first version is a fully local demo:
 3. Set its status to In review, open one pull request into `main`, say how to open the app and what to try, and **stop**.
 4. Wait for the user's review. Passing tests or CI is not approval. Never merge the pull request: the user does it, and that approves the milestone. Only then start the next one.
 
+## The platform phases
+
+The server work follows `docs/platform/PLAN.md` instead of the milestones, and does not wait for milestone 15. The user approves each phase before the next one starts. Each piece has one pull request, with steps to test it by hand, and only the user merges. Contracts change only through the lead agent, on both sides at once.
+
 ## Stack
 
 React Native with Expo SDK 58, strict TypeScript, Expo Router, SQLite, Zod, i18next, Jest, ESLint and Prettier. The full list is in `docs/ARCHITECTURE.md`. Ask before adding a library that is not there.
 
-CI runs `npm run typecheck`, `npm run lint` and `npm test` on every pull request. Run all three before opening one.
+The server uses FastAPI, MongoDB and Docker. See section 8 of `docs/ARCHITECTURE.md`.
+
+`./dev` starts the server and runs every check of both parts, the same ones as CI. Run it before opening a pull request.
 
 ## Decisions to respect
 
-Section numbers refer to `docs/SPEC.md`.
+Section numbers refer to `docs/SPEC.md`, and the paths of the app start in `apps/mobile`.
 
 - **Layers:** screen + hook, business functions, repositories, types. Only repositories touch SQLite. Calculations are plain functions without React.
 - **Folders:** by feature in `src/features/`, with common code in `src/shared/`. A feature does not import from another.

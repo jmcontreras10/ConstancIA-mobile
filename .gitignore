@@ -173,3 +173,7 @@ expo-env.d.ts
 .DS_Store
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Python
+__pycache__/
+.venv/

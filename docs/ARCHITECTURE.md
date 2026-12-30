@@ -1,6 +1,16 @@
 # ConstancIA architecture
 
-How the app is built. `SPEC.md` says what it does.
+How ConstancIA is built. `SPEC.md` says what it does.
+
+The repository has two parts. Sections 1 to 6 are about the app, and their paths start in `apps/mobile`. Section 8 is about the server.
+
+```
+apps/mobile/   the app
+apps/api/      the server
+contracts/     what both agree on
+docs/          this documentation
+dev            starts the server and checks everything
+```
 
 Decided on December 24, 2026, except where marked **pending**. A pending choice is not made in code: it is asked first, then written here.
 
@@ -114,7 +124,7 @@ src/
 - **Test data does not move.** What was logged in Expo Go does not pass to the installed app.
 - Each milestone is still reviewed in Expo Go, so use only libraries that work in it.
 
-**A new version for TestFlight.** Expo builds the app on its servers, keeps the signing files and sends the build to Apple. It needs an Expo account and a paid Apple Developer account. From an updated `main`:
+**A new version for TestFlight.** Expo builds the app on its servers, keeps the signing files and sends the build to Apple. It needs an Expo account and a paid Apple Developer account. From `apps/mobile`, in an updated `main`:
 
 ```bash
 npx eas-cli@latest build --platform ios --profile production --auto-submit
@@ -139,8 +149,29 @@ npx eas-cli@latest build --platform ios --profile production --auto-submit
 
 ## 7. Pending
 
-Each choice must be settled before the milestone in the last column starts.
+| Choice | Blocks |
+|---|---|
+| The proposed contracts, in `contracts/` | Phase 2 of [the platform plan](platform/PLAN.md) |
+| Recovering a forgotten password, which needs a service that sends email | Publishing the accounts |
+| Where the server and its database run, with HTTPS and backups | Using the server outside this computer |
 
-| # | Choice | Proposal | Blocks |
-|---|---|---|---|
-| – | How the app is installed on an Android phone. On iOS it is TestFlight | An APK file | 15 |
+A new choice goes here, with what it blocks, until it is settled.
+
+## 8. Server
+
+Decided on December 30, 2026.
+
+| Tool | Used for |
+|---|---|
+| Python 3.13 and FastAPI | The API, with its documentation written from the code |
+| Pydantic | Validating what arrives, with the same rules as the Zod schemas of the app |
+| MongoDB 8, with PyMongo | Storage, with the documents in the same shape as in the app |
+| uv | Installing packages, with exact versions in `uv.lock` |
+| pytest, Ruff and mypy | Tests, format and types |
+| Docker | Running the server and the database with nothing else to install |
+
+- **Folders:** by area in `apps/api/app`: `accounts`, `sync`, `catalog` and `ai`. `core` has the connection, the session check and the errors. `documents` has the shape of each document. An area does not import from another, except for the models of the catalog, which `ai` reads.
+- **Transactions:** MongoDB runs as a replica set of one, because only a replica set has transactions.
+- **Tests use a real MongoDB,** with a new database for each test.
+- **Settings** come from the environment. The local ones need no private value.
+- **The local server listens only to this computer.** `API_BIND=0.0.0.0 ./dev up` opens it to a phone on the same Wi-Fi.

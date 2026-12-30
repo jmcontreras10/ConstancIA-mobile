@@ -1,0 +1,82 @@
+{
+  "valid": [
+    {
+      "why": "everything",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000002",
+        "name": "Landmine press",
+        "description": "One arm at a time.",
+        "muscleGroup": "shoulders",
+        "link": "https://example.com/video"
+      }
+    },
+    {
+      "why": "only a name",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000002",
+        "name": "Landmine press"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "why": "no name",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000002",
+        "description": "One arm at a time.",
+        "muscleGroup": "shoulders",
+        "link": "https://example.com/video"
+      }
+    },
+    {
+      "why": "a blank name",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000002",
+        "name": "  ",
+        "description": "One arm at a time.",
+        "muscleGroup": "shoulders",
+        "link": "https://example.com/video"
+      }
+    },
+    {
+      "why": "a long name",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000002",
+        "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "description": "One arm at a time.",
+        "muscleGroup": "shoulders",
+        "link": "https://example.com/video"
+      }
+    },
+    {
+      "why": "an unknown muscle group",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000002",
+        "name": "Landmine press",
+        "description": "One arm at a time.",
+        "muscleGroup": "arms",
+        "link": "https://example.com/video"
+      }
+    },
+    {
+      "why": "a link that is not a web address",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000002",
+        "name": "Landmine press",
+        "description": "One arm at a time.",
+        "muscleGroup": "shoulders",
+        "link": "javascript:alert(1)"
+      }
+    },
+    {
+      "why": "a link without a dot in its host",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000002",
+        "name": "Landmine press",
+        "description": "One arm at a time.",
+        "muscleGroup": "shoulders",
+        "link": "https://localhost/video"
+      }
+    }
+  ]
+}
