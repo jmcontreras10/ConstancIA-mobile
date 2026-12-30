@@ -1,0 +1,225 @@
+{
+  "valid": [
+    {
+      "why": "everything",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-12-01",
+        "weight": {
+          "value": 74.5,
+          "unit": "kg"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {
+          "kcal": 2300,
+          "proteinG": 145
+        },
+        "steps": 9000
+      }
+    },
+    {
+      "why": "only steps",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-12-01",
+        "steps": 0
+      }
+    },
+    {
+      "why": "only protein",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-12-01",
+        "nutrition": {
+          "proteinG": 100
+        }
+      }
+    },
+    {
+      "why": "a weight in lb",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-12-01",
+        "weight": {
+          "value": 165,
+          "unit": "lb"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {
+          "kcal": 2300,
+          "proteinG": 145
+        },
+        "steps": 9000
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "why": "a day in the future",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2999-01-01",
+        "weight": {
+          "value": 74.5,
+          "unit": "kg"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {
+          "kcal": 2300,
+          "proteinG": 145
+        },
+        "steps": 9000
+      }
+    },
+    {
+      "why": "a day that does not exist",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-02-30",
+        "weight": {
+          "value": 74.5,
+          "unit": "kg"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {
+          "kcal": 2300,
+          "proteinG": 145
+        },
+        "steps": 9000
+      }
+    },
+    {
+      "why": "a weight out of range",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-12-01",
+        "weight": {
+          "value": 500,
+          "unit": "kg"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {
+          "kcal": 2300,
+          "proteinG": 145
+        },
+        "steps": 9000
+      }
+    },
+    {
+      "why": "a unit of length",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-12-01",
+        "weight": {
+          "value": 74,
+          "unit": "cm"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {
+          "kcal": 2300,
+          "proteinG": 145
+        },
+        "steps": 9000
+      }
+    },
+    {
+      "why": "negative steps",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-12-01",
+        "weight": {
+          "value": 74.5,
+          "unit": "kg"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {
+          "kcal": 2300,
+          "proteinG": 145
+        },
+        "steps": -1
+      }
+    },
+    {
+      "why": "steps as text",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-12-01",
+        "weight": {
+          "value": 74.5,
+          "unit": "kg"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {
+          "kcal": 2300,
+          "proteinG": 145
+        },
+        "steps": "9000"
+      }
+    },
+    {
+      "why": "half a step",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-12-01",
+        "weight": {
+          "value": 74.5,
+          "unit": "kg"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {
+          "kcal": 2300,
+          "proteinG": 145
+        },
+        "steps": 1.5
+      }
+    },
+    {
+      "why": "empty nutrition",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-12-01",
+        "weight": {
+          "value": 74.5,
+          "unit": "kg"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {},
+        "steps": 9000
+      }
+    },
+    {
+      "why": "null instead of left out",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000001",
+        "date": "2026-12-01",
+        "weight": {
+          "value": 74.5,
+          "unit": "kg"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {
+          "kcal": 2300,
+          "proteinG": 145
+        },
+        "steps": null
+      }
+    },
+    {
+      "why": "an id that is not a UUID",
+      "doc": {
+        "_id": "d1",
+        "date": "2026-12-01",
+        "weight": {
+          "value": 74.5,
+          "unit": "kg"
+        },
+        "sleepMinutes": 440,
+        "nutrition": {
+          "kcal": 2300,
+          "proteinG": 145
+        },
+        "steps": 9000
+      }
+    }
+  ]
+}

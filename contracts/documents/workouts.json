@@ -1,0 +1,376 @@
+{
+  "valid": [
+    {
+      "why": "a free one",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000005",
+        "date": "2026-12-01",
+        "status": "finished",
+        "startedAt": "2026-12-01T22:10:00.000Z",
+        "finishedAt": "2026-12-01T23:15:00Z",
+        "planId": null,
+        "sessionId": null,
+        "name": "Push",
+        "note": "Felt strong",
+        "exercises": [
+          {
+            "exerciseId": "bench-press",
+            "perSide": false,
+            "sets": [
+              {
+                "weight": {
+                  "value": 60,
+                  "unit": "kg"
+                },
+                "reps": 10
+              },
+              {
+                "reps": 8
+              }
+            ]
+          },
+          {
+            "exerciseId": "00000000-0000-4000-8000-000000000002",
+            "perSide": true,
+            "comment": "Hard",
+            "supersetId": "a",
+            "sets": [
+              {
+                "seconds": 45,
+                "round": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "from a plan, on an earlier day",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000005",
+        "date": "2026-12-01",
+        "status": "finished",
+        "planId": "00000000-0000-4000-8000-000000000006",
+        "sessionId": "00000000-0000-4000-8000-000000000007",
+        "exercises": [
+          {
+            "exerciseId": "bench-press",
+            "perSide": false,
+            "sets": [
+              {
+                "weight": {
+                  "value": 60,
+                  "unit": "kg"
+                },
+                "reps": 10
+              },
+              {
+                "reps": 8
+              }
+            ],
+            "replacesExerciseId": "push-up"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "why": "no exercises",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000005",
+        "date": "2026-12-01",
+        "status": "finished",
+        "startedAt": "2026-12-01T22:10:00.000Z",
+        "finishedAt": "2026-12-01T23:15:00Z",
+        "planId": null,
+        "sessionId": null,
+        "name": "Push",
+        "note": "Felt strong",
+        "exercises": []
+      }
+    },
+    {
+      "why": "an exercise without sets",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000005",
+        "date": "2026-12-01",
+        "status": "finished",
+        "startedAt": "2026-12-01T22:10:00.000Z",
+        "finishedAt": "2026-12-01T23:15:00Z",
+        "planId": null,
+        "sessionId": null,
+        "name": "Push",
+        "note": "Felt strong",
+        "exercises": [
+          {
+            "exerciseId": "bench-press",
+            "perSide": false,
+            "sets": []
+          }
+        ]
+      }
+    },
+    {
+      "why": "the same exercise twice",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000005",
+        "date": "2026-12-01",
+        "status": "finished",
+        "startedAt": "2026-12-01T22:10:00.000Z",
+        "finishedAt": "2026-12-01T23:15:00Z",
+        "planId": null,
+        "sessionId": null,
+        "name": "Push",
+        "note": "Felt strong",
+        "exercises": [
+          {
+            "exerciseId": "bench-press",
+            "perSide": false,
+            "sets": [
+              {
+                "weight": {
+                  "value": 60,
+                  "unit": "kg"
+                },
+                "reps": 10
+              },
+              {
+                "reps": 8
+              }
+            ]
+          },
+          {
+            "exerciseId": "bench-press",
+            "perSide": false,
+            "sets": [
+              {
+                "weight": {
+                  "value": 60,
+                  "unit": "kg"
+                },
+                "reps": 10
+              },
+              {
+                "reps": 8
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a plan without its session",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000005",
+        "date": "2026-12-01",
+        "status": "finished",
+        "startedAt": "2026-12-01T22:10:00.000Z",
+        "finishedAt": "2026-12-01T23:15:00Z",
+        "planId": "00000000-0000-4000-8000-000000000006",
+        "sessionId": null,
+        "name": "Push",
+        "note": "Felt strong",
+        "exercises": [
+          {
+            "exerciseId": "bench-press",
+            "perSide": false,
+            "sets": [
+              {
+                "weight": {
+                  "value": 60,
+                  "unit": "kg"
+                },
+                "reps": 10
+              },
+              {
+                "reps": 8
+              }
+            ]
+          },
+          {
+            "exerciseId": "00000000-0000-4000-8000-000000000002",
+            "perSide": true,
+            "comment": "Hard",
+            "supersetId": "a",
+            "sets": [
+              {
+                "seconds": 45,
+                "round": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a set with nothing done",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000005",
+        "date": "2026-12-01",
+        "status": "finished",
+        "startedAt": "2026-12-01T22:10:00.000Z",
+        "finishedAt": "2026-12-01T23:15:00Z",
+        "planId": null,
+        "sessionId": null,
+        "name": "Push",
+        "note": "Felt strong",
+        "exercises": [
+          {
+            "exerciseId": "bench-press",
+            "perSide": false,
+            "sets": [
+              {
+                "weight": {
+                  "value": 60,
+                  "unit": "kg"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "zero reps",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000005",
+        "date": "2026-12-01",
+        "status": "finished",
+        "startedAt": "2026-12-01T22:10:00.000Z",
+        "finishedAt": "2026-12-01T23:15:00Z",
+        "planId": null,
+        "sessionId": null,
+        "name": "Push",
+        "note": "Felt strong",
+        "exercises": [
+          {
+            "exerciseId": "bench-press",
+            "perSide": false,
+            "sets": [
+              {
+                "reps": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a weight out of range",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000005",
+        "date": "2026-12-01",
+        "status": "finished",
+        "startedAt": "2026-12-01T22:10:00.000Z",
+        "finishedAt": "2026-12-01T23:15:00Z",
+        "planId": null,
+        "sessionId": null,
+        "name": "Push",
+        "note": "Felt strong",
+        "exercises": [
+          {
+            "exerciseId": "bench-press",
+            "perSide": false,
+            "sets": [
+              {
+                "reps": 1,
+                "weight": {
+                  "value": 1001,
+                  "unit": "kg"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a time that is not in UTC",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000005",
+        "date": "2026-12-01",
+        "status": "finished",
+        "startedAt": "2026-12-01T22:10:00-05:00",
+        "finishedAt": "2026-12-01T23:15:00Z",
+        "planId": null,
+        "sessionId": null,
+        "name": "Push",
+        "note": "Felt strong",
+        "exercises": [
+          {
+            "exerciseId": "bench-press",
+            "perSide": false,
+            "sets": [
+              {
+                "weight": {
+                  "value": 60,
+                  "unit": "kg"
+                },
+                "reps": 10
+              },
+              {
+                "reps": 8
+              }
+            ]
+          },
+          {
+            "exerciseId": "00000000-0000-4000-8000-000000000002",
+            "perSide": true,
+            "comment": "Hard",
+            "supersetId": "a",
+            "sets": [
+              {
+                "seconds": 45,
+                "round": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "planId left out",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000005",
+        "date": "2026-12-01",
+        "status": "finished",
+        "startedAt": "2026-12-01T22:10:00.000Z",
+        "finishedAt": "2026-12-01T23:15:00Z",
+        "sessionId": null,
+        "name": "Push",
+        "note": "Felt strong",
+        "exercises": [
+          {
+            "exerciseId": "bench-press",
+            "perSide": false,
+            "sets": [
+              {
+                "weight": {
+                  "value": 60,
+                  "unit": "kg"
+                },
+                "reps": 10
+              },
+              {
+                "reps": 8
+              }
+            ]
+          },
+          {
+            "exerciseId": "00000000-0000-4000-8000-000000000002",
+            "perSide": true,
+            "comment": "Hard",
+            "supersetId": "a",
+            "sets": [
+              {
+                "seconds": 45,
+                "round": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1048 @@
+{
+  "valid": [
+    {
+      "why": "active",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 10
+                  },
+                  {
+                    "reps": {
+                      "min": 6,
+                      "max": 8
+                    },
+                    "drop": true
+                  }
+                ]
+              },
+              {
+                "exerciseId": "plank",
+                "method": "time",
+                "sets": 3,
+                "seconds": 45
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "scheduled",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "scheduled",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 10
+                  },
+                  {
+                    "reps": {
+                      "min": 6,
+                      "max": 8
+                    },
+                    "drop": true
+                  }
+                ]
+              },
+              {
+                "exerciseId": "plank",
+                "method": "time",
+                "sets": 3,
+                "seconds": 45
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "finished",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "finished",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": "2026-12-20",
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 10
+                  },
+                  {
+                    "reps": {
+                      "min": 6,
+                      "max": 8
+                    },
+                    "drop": true
+                  }
+                ]
+              },
+              {
+                "exerciseId": "plank",
+                "method": "time",
+                "sets": 3,
+                "seconds": 45
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "canceled, without goals",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "canceled",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": "2026-12-20",
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 10
+                  },
+                  {
+                    "reps": {
+                      "min": 6,
+                      "max": 8
+                    },
+                    "drop": true
+                  }
+                ]
+              },
+              {
+                "exerciseId": "plank",
+                "method": "time",
+                "sets": 3,
+                "seconds": 45
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "an empty draft",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "draft",
+        "sessions": []
+      }
+    },
+    {
+      "why": "a draft halfway",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "draft",
+        "startDate": "2027-02-01",
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "exercises": []
+          }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "why": "active without a name",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 10
+                  },
+                  {
+                    "reps": {
+                      "min": 6,
+                      "max": 8
+                    },
+                    "drop": true
+                  }
+                ]
+              },
+              {
+                "exerciseId": "plank",
+                "method": "time",
+                "sets": 3,
+                "seconds": 45
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "active with an end date",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": "2026-12-20",
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 10
+                  },
+                  {
+                    "reps": {
+                      "min": 6,
+                      "max": 8
+                    },
+                    "drop": true
+                  }
+                ]
+              },
+              {
+                "exerciseId": "plank",
+                "method": "time",
+                "sets": 3,
+                "seconds": 45
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "finished without an end date",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "finished",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 10
+                  },
+                  {
+                    "reps": {
+                      "min": 6,
+                      "max": 8
+                    },
+                    "drop": true
+                  }
+                ]
+              },
+              {
+                "exerciseId": "plank",
+                "method": "time",
+                "sets": 3,
+                "seconds": 45
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "ends before it starts",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2026-11-01",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 10
+                  },
+                  {
+                    "reps": {
+                      "min": 6,
+                      "max": 8
+                    },
+                    "drop": true
+                  }
+                ]
+              },
+              {
+                "exerciseId": "plank",
+                "method": "time",
+                "sets": 3,
+                "seconds": 45
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "active without sessions",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": []
+      }
+    },
+    {
+      "why": "a session without exercises",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": []
+          }
+        ]
+      }
+    },
+    {
+      "why": "an exercise twice in a session",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "reps upside down",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 12,
+                  "max": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "starts with a drop",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 8,
+                    "drop": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "an unknown method",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 74.5,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          },
+          "sleepMinutes": {
+            "min": 420,
+            "max": 480
+          },
+          "kcal": {
+            "max": 2600
+          },
+          "proteinG": {
+            "min": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "other",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a weight goal already reached",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "weight": {
+            "start": {
+              "value": 77,
+              "unit": "kg"
+            },
+            "target": {
+              "value": 77,
+              "unit": "kg"
+            }
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 10
+                  },
+                  {
+                    "reps": {
+                      "min": 6,
+                      "max": 8
+                    },
+                    "drop": true
+                  }
+                ]
+              },
+              {
+                "exerciseId": "plank",
+                "method": "time",
+                "sets": 3,
+                "seconds": 45
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a goal without limits",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "kcal": {}
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 10
+                  },
+                  {
+                    "reps": {
+                      "min": 6,
+                      "max": 8
+                    },
+                    "drop": true
+                  }
+                ]
+              },
+              {
+                "exerciseId": "plank",
+                "method": "time",
+                "sets": 3,
+                "seconds": 45
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a goal upside down",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000006",
+        "status": "active",
+        "name": "Strength",
+        "startDate": "2026-11-02",
+        "estimatedEndDate": "2027-01-24",
+        "endDate": null,
+        "goals": {
+          "proteinG": {
+            "min": 160,
+            "max": 140
+          }
+        },
+        "sessions": [
+          {
+            "_id": "00000000-0000-4000-8000-000000000007",
+            "name": "Push",
+            "exercises": [
+              {
+                "exerciseId": "bench-press",
+                "method": "classic",
+                "sets": 4,
+                "reps": {
+                  "min": 8,
+                  "max": 12
+                }
+              },
+              {
+                "exerciseId": "squat",
+                "method": "custom",
+                "supersetId": "a",
+                "sets": [
+                  {
+                    "reps": 10
+                  },
+                  {
+                    "reps": {
+                      "min": 6,
+                      "max": 8
+                    },
+                    "drop": true
+                  }
+                ]
+              },
+              {
+                "exerciseId": "plank",
+                "method": "time",
+                "sets": 3,
+                "seconds": 45
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

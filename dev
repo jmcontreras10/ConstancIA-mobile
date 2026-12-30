@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Starts the local server and checks everything. ./dev help lists the rest.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+in_api() { docker compose exec -T api "$@"; }
+
+# Runs each command at the same time, and shows the output of each one when it ends.
+together() {
+  local logs failed=0 pids=() names=() index
+  logs=$(mktemp -d)
+  for name in "$@"; do
+    "$name" >"$logs/$name" 2>&1 &
+    pids+=($!) names+=("$name")
+  done
+  for index in "${!pids[@]}"; do
+    if wait "${pids[$index]}"; then
+      echo "✓ ${names[$index]}"
+    else
+      failed=1
+      echo "✗ ${names[$index]}"
+      cat "$logs/${names[$index]}"
+    fi
+  done
+  rm -rf "$logs"
+  return "$failed"
+}
+
+api_lint() { in_api ruff check . && in_api ruff format --check .; }
+api_types() { in_api mypy app tests; }
+api_tests() { in_api pytest -q -p no:cacheprovider; }
+mobile_lint() { npm --prefix apps/mobile run lint; }
+mobile_types() { npm --prefix apps/mobile run typecheck; }
+mobile_tests() { npm --prefix apps/mobile test; }
+
+use_node() {
+  local right='const [a, b] = process.versions.node.split("."); process.exit(a > 22 || (a == 22 && b >= 13) ? 0 : 1)'
+  if ! node -e "$right" 2>/dev/null && [ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]; then
+    set +eu
+    . "${NVM_DIR:-$HOME/.nvm}/nvm.sh" --no-use
+    nvm use >/dev/null
+    set -eu
+  fi
+  node -e "$right" 2>/dev/null || { echo "Node 22.13 or newer is needed"; exit 1; }
+  [ -d apps/mobile/node_modules ] || npm --prefix apps/mobile ci
+}
+
+up() {
+  docker compose up --build --detach --wait
+  echo "The API is at http://localhost:${API_PORT:-8000}, and its documentation at /docs"
+}
+
+case "${1:-all}" in
+  all) use_node; up; together api_lint api_types api_tests mobile_lint mobile_types mobile_tests ;;
+  up) up ;;
+  check-api) up; together api_lint api_types api_tests ;;
+  check-mobile) use_node; together mobile_lint mobile_types mobile_tests ;;
+  contracts)
+    up
+    spec=$(in_api python -c 'import json; from app.main import app; print(json.dumps(app.openapi(), indent=2, ensure_ascii=False))')
+    printf '%s\n' "$spec" >contracts/openapi.json
+    ;;
+  down) docker compose down ;;
+  *)
+    cat <<'HELP'
+./dev               start the server and run every check
+./dev up            only start the server
+./dev check-api     start the server and check only the API
+./dev check-mobile  check only the app
+./dev contracts     write contracts/openapi.json again from the code
+./dev down          stop the server, and keep its data
+HELP
+    ;;
+esac

@@ -1,0 +1,121 @@
+{
+  "valid": [
+    {
+      "why": "with and without sides",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000003",
+        "date": "2026-12-01",
+        "values": [
+          {
+            "type": "waist",
+            "size": {
+              "value": 32,
+              "unit": "in"
+            }
+          },
+          {
+            "type": "biceps",
+            "side": "right",
+            "size": {
+              "value": 35,
+              "unit": "cm"
+            }
+          },
+          {
+            "type": "biceps",
+            "side": "left",
+            "size": {
+              "value": 35,
+              "unit": "cm"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "why": "nothing measured",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000003",
+        "date": "2026-12-01",
+        "values": []
+      }
+    },
+    {
+      "why": "the same one twice",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000003",
+        "date": "2026-12-01",
+        "values": [
+          {
+            "type": "biceps",
+            "side": "right",
+            "size": {
+              "value": 35,
+              "unit": "cm"
+            }
+          },
+          {
+            "type": "biceps",
+            "side": "right",
+            "size": {
+              "value": 35,
+              "unit": "cm"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "why": "a missing side",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000003",
+        "date": "2026-12-01",
+        "values": [
+          {
+            "type": "biceps",
+            "size": {
+              "value": 35,
+              "unit": "cm"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "why": "a side that does not exist",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000003",
+        "date": "2026-12-01",
+        "values": [
+          {
+            "type": "waist",
+            "side": "right",
+            "size": {
+              "value": 35,
+              "unit": "cm"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "why": "a size out of range",
+      "doc": {
+        "_id": "00000000-0000-4000-8000-000000000003",
+        "date": "2026-12-01",
+        "values": [
+          {
+            "type": "biceps",
+            "side": "right",
+            "size": {
+              "value": 5,
+              "unit": "cm"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

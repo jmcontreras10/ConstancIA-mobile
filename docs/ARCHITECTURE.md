@@ -1,6 +1,16 @@
 # ConstancIA architecture
 
-How the app is built. `SPEC.md` says what it does.
+How ConstancIA is built. `SPEC.md` says what it does.
+
+The repository has two parts. Sections 1 to 6 are about the app, and their paths start in `apps/mobile`. The server is in [platform/ARCHITECTURE.md](platform/ARCHITECTURE.md), with its own pending choices.
+
+```
+apps/mobile/   the app
+apps/api/      the server
+contracts/     what both agree on
+docs/          this documentation
+dev            starts the server and checks everything
+```
 
 Decided on December 24, 2026, except where marked **pending**. A pending choice is not made in code: it is asked first, then written here.
 
@@ -114,7 +124,7 @@ src/
 - **Test data does not move.** What was logged in Expo Go does not pass to the installed app.
 - Each milestone is still reviewed in Expo Go, so use only libraries that work in it.
 
-**A new version for TestFlight.** Expo builds the app on its servers, keeps the signing files and sends the build to Apple. It needs an Expo account and a paid Apple Developer account. From an updated `main`:
+**A new version for TestFlight.** Expo builds the app on its servers, keeps the signing files and sends the build to Apple. It needs an Expo account and a paid Apple Developer account. From `apps/mobile`, in an updated `main`:
 
 ```bash
 npx eas-cli@latest build --platform ios --profile production --auto-submit
